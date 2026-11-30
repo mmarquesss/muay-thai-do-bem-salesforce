@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Portal MTDB</masterLabel>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+        name="chavePix"
+        type="String"
+        label="Chave Pix (validada pela diretoria)"
+      />
+            <property
+        name="urlQrCode"
+        type="String"
+        label="URL da imagem do QR Code"
+      />
+            <property
+        name="instituicaoPix"
+        type="String"
+        label="Instituição bancária do Pix"
+      />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
