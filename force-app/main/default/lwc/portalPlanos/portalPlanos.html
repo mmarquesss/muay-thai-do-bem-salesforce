@@ -1,0 +1,35 @@
+<template>
+  <div class="conteudo planos">
+    <div class="planos__cab">
+      <p class="sobretitulo">Bolsa Aluno</p>
+      <h3 id="t-planos">Apoie hoje. Transforme todo mês.</h3>
+      <p class="planos__texto">
+        Escolha um plano mensal. Cada plano mantém parte ou o total da bolsa de um jovem nos treinos e no acompanhamento escolar.
+      </p>
+    </div>
+
+    <template lwc:if={temPlanos}>
+      <ul class="planos__grade" aria-labelledby="t-planos">
+        <template for:each={planos} for:item="p">
+          <li key={p.codigo} class={p.classe}>
+            <template lwc:if={p.selo}><span class="plano__selo">{p.selo}</span></template>
+            <h4 class="plano__nome">{p.rotulo}</h4>
+            <p class="plano__preco">
+              <span class="plano__moeda">R$</span>{p.valorTexto}<span class="plano__periodo">/mês</span>
+            </p>
+            <p class="plano__equivalencia">{p.equivalencia}</p>
+            <ul class="plano__beneficios">
+              <template for:each={p.beneficios} for:item="b">
+                <li key={b.chave} class={b.classe}>{b.texto}</li>
+              </template>
+            </ul>
+            <button type="button" class="plano__botao" data-codigo={p.codigo} onclick={escolher}>
+              {p.textoBotao}
+            </button>
+          </li>
+        </template>
+      </ul>
+      <p class="planos__nota">Prefere uma doação única? Use o Pix abaixo, com qualquer valor.</p>
+    </template>
+  </div>
+</template>

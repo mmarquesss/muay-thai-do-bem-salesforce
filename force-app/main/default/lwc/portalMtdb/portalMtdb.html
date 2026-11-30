@@ -77,8 +77,9 @@
         <div class="conteudo secao doacoes__topo">
           <p class="sobretitulo">Doações</p>
           <h2 id="t-doacoes">Faça parte desta história</h2>
-          <p class="secao__sub">Doe por Pix agora, ou conte como quer apoiar: doação mensal, voluntariado ou parceria.</p>
+          <p class="secao__sub">Escolha um plano mensal do Bolsa Aluno, doe por Pix agora ou conte como quer apoiar: voluntariado ou parceria.</p>
         </div>
+        <c-portal-planos onplanoescolhido={aoEscolherPlano}></c-portal-planos>
         <c-mtdb-pix-copiar chave-pix={pixChave} url-qr-code={pixQr} instituicao={pixInstituicao} tipo-chave={pixTipo}
           link-formulario="#quero-apoiar"></c-mtdb-pix-copiar>
         <div class="formulario" id="quero-apoiar" data-secao-alvo="quero-apoiar">
@@ -97,6 +98,12 @@
           <label class="campo"><span>WhatsApp com DDD</span><input name="whatsapp" type="tel" required autocomplete="tel" /></label>
           <label class="campo"><span>E-mail (opcional)</span><input name="email" type="email" autocomplete="email" /></label>
           <div class="armadilha" aria-hidden="true"><label>Site<input name="site" tabindex="-1" autocomplete="off" /></label></div>
+          <template lwc:if={planoEscolhido}>
+            <p class="plano-escolhido">
+              Plano escolhido: <strong>{planoEscolhido.rotulo} — R$ {planoEscolhido.valor}/mês</strong>
+              <button type="button" class="link" onclick={limparPlano}>trocar</button>
+            </p>
+          </template>
           <fieldset class="grupo">
             <legend>Como você quer apoiar?</legend>
             <div class="opcoes">

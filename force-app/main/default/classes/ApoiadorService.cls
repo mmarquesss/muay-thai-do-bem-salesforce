@@ -37,13 +37,10 @@ public without sharing class ApoiadorService {
     public String mensagem;
     /** URL da pagina onde o aceite aconteceu (prova do consentimento). */
     public String origem;
+    /** DeveloperName do plano Bolsa Aluno escolhido no portal (opcional). */
+    public String plano;
   }
 
-  /**
-   * Versao e texto do termo vivem no servidor de proposito: o navegador do
-   * visitante nao escolhe qual termo "aceitou". Trocar o termo = trocar a
-   * versao aqui e o texto exibido no portal (portalMtdb) no mesmo deploy.
-   */
   public static final String VERSAO_TERMO = 'v1.0-2026-11';
   public static final String TEXTO_TERMO =
     'Autorizo o Instituto Muay Thai do Bem a tratar meus dados de contato para falar comigo sobre o apoio ' +
@@ -105,11 +102,10 @@ public without sharing class ApoiadorService {
       );
     }
 
+    String planoValidado = validarPlano(dados.plano);
+
     List<String> formas = normalizarFormas(dados.formasDeApoio);
 
-    // Sem o nome da empresa toda parceria vira uma conta generica, e duas
-    // parcerias seguidas colidem na mesma. Quem marca parceria precisa dizer
-    // de quem esta falando.
     String empresa = dados.empresa == null ? '' : dados.empresa.trim();
     if (formas.contains(APOIO_PARCERIA) && String.isBlank(empresa)) {
       throw new ApoiadorException('Informe o nome da empresa da parceria.');
@@ -121,6 +117,7 @@ public without sharing class ApoiadorService {
         Status,
         Email,
         Formas_de_Apoio__c,
+        Plano_Interesse__c,
         Consentimento_LGPD__c,
         CreatedDate
       FROM Lead
@@ -136,10 +133,27 @@ public without sharing class ApoiadorService {
       if (segundosDesdeCriacao < JANELA_ANTIFLOOD_SEGUNDOS) {
         return new Resultado(true, true, mensagemDeSucesso());
       }
-      return atualizar(atual, email, empresa, formas, dados);
+      return atualizar(atual, email, empresa, formas, planoValidado, dados);
     }
 
-    return criar(nome, telefone, email, empresa, formas, dados);
+    return criar(nome, telefone, email, empresa, formas, planoValidado, dados);
+  }
+
+  private static String validarPlano(String bruto) {
+    if (String.isBlank(bruto)) {
+      return null;
+    }
+    String codigo = bruto.trim();
+    List<MTDB_Plano_Doacao__mdt> ativos = [
+      SELECT DeveloperName
+      FROM MTDB_Plano_Doacao__mdt
+      WHERE Ativo__c = true AND DeveloperName = :codigo
+      LIMIT 1
+    ];
+    if (ativos.isEmpty()) {
+      throw new ApoiadorException('Plano de apoio invalido ou indisponivel.');
+    }
+    return ativos[0].DeveloperName;
   }
 
   private static Resultado criar(
@@ -148,6 +162,7 @@ public without sharing class ApoiadorService {
     String email,
     String empresa,
     List<String> formas,
+    String planoValidado,
     Inscricao dados
   ) {
     Boolean ehEmpresa = formas.contains(APOIO_PARCERIA);
@@ -166,6 +181,7 @@ public without sharing class ApoiadorService {
       Tipo_de_Apoiador__c = ehEmpresa ? 'Empresa' : 'Pessoa_Fisica',
       Segmento__c = segmentoPara(formas),
       Formas_de_Apoio__c = String.isBlank(formasTexto) ? null : formasTexto,
+      Plano_Interesse__c = planoValidado,
       Consentimento_LGPD__c = true,
       Data_Consentimento__c = System.now(),
       Description = 'Cadastro feito pelo formulario publico Muay Thai do Bem.'
@@ -184,6 +200,7 @@ public without sharing class ApoiadorService {
     String email,
     String empresa,
     List<String> formas,
+    String planoValidado,
     Inscricao dados
   ) {
     Set<String> uniao = new Set<String>();
@@ -199,10 +216,10 @@ public without sharing class ApoiadorService {
     atual.Canal_Preferido__c = CANAL_WHATSAPP;
     atual.Segmento__c = segmentoPara(consolidadas);
 
-    // Quem se cadastrou como pessoa fisica e volta marcando parceria vira
-    // empresa - senao o lead seguiria para o funil individual, que nao tem
-    // a etapa de contrato que essa parceria vai exigir. O caminho inverso
-    // nao existe de proposito: ninguem deixa de ser empresa.
+    if (String.isNotBlank(planoValidado)) {
+      atual.Plano_Interesse__c = planoValidado;
+    }
+
     if (String.isNotBlank(empresa)) {
       atual.Company = empresa;
       atual.Tipo_de_Apoiador__c = 'Empresa';
@@ -210,7 +227,6 @@ public without sharing class ApoiadorService {
     if (String.isNotBlank(email)) {
       atual.Email = email;
     }
-    // Cada envio e um novo aceite: a prova passa a ser a do envio mais recente.
     atual.Consentimento_LGPD__c = true;
     atual.Data_Consentimento__c = System.now();
     carimbarConsentimento(atual, dados);
@@ -226,10 +242,6 @@ public without sharing class ApoiadorService {
     );
   }
 
-  /**
-   * Guest user nao pode ser dono de registro, entao o dono precisa ser a
-   * fila. Sem a fila o formulario nao tem para onde mandar o lead.
-   */
   private static Id idDaFilaDeCaptacao() {
     List<Group> filas = [
       SELECT Id
@@ -245,10 +257,6 @@ public without sharing class ApoiadorService {
     return filas[0].Id;
   }
 
-  /**
-   * A org tem regra de atribuicao ativa em Lead; se ela rodar, o lead sai
-   * da fila de captacao. Por isso ela fica explicitamente desligada aqui.
-   */
   private static Database.DMLOptions opcoesDeGravacao() {
     Database.DMLOptions opcoes = new Database.DMLOptions();
     opcoes.assignmentRuleHeader.useDefaultRule = false;
@@ -271,11 +279,6 @@ public without sharing class ApoiadorService {
     return 'PF_Pontual';
   }
 
-  /**
-   * Normaliza para um formato unico, o que tambem e o que torna a busca por
-   * duplicata confiavel: todo lead do formulario e gravado igual.
-   * Aceita com ou sem o codigo do pais.
-   */
   @TestVisible
   private static String formatarTelefone(String bruto) {
     if (String.isBlank(bruto)) {
@@ -350,7 +353,6 @@ public without sharing class ApoiadorService {
       : erros[0].getMessage();
   }
 
-  /** Grava a prova do aceite (versao, texto literal, origem) e a mensagem. */
   @TestVisible
   private static void carimbarConsentimento(Lead alvo, Inscricao dados) {
     alvo.Consentimento_Versao_Termo__c = VERSAO_TERMO;

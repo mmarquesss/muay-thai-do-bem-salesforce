@@ -6,7 +6,6 @@ import registrar from "@salesforce/apex/PortalApoioController.registrarManifesta
 import isGuest from "@salesforce/user/isGuest";
 import basePath from "@salesforce/community/basePath";
 
-/** Mesma versao de ApoiadorService.VERSAO_TERMO: o servidor grava a versao, a tela so exibe. */
 export const VERSAO_TERMO = "v1.0-2026-11";
 
 const FORMAS = [
@@ -27,24 +26,19 @@ const MENU = [
   { secao: "contato", rotulo: "Contato" }
 ];
 
-/**
- * Portal público em página única: o menu rola até cada seção (o hash normal
- * não alcança elementos dentro do shadow DOM, por isso a rolagem é feita aqui)
- * e marca a seção visível enquanto a pessoa rola.
- */
 export default class PortalMtdb extends LightningElement {
   secaoAtual = "inicio";
   menuAberto = false;
   rolou = false;
   observador;
   aoRolar;
-  /** Bloco Pix: configurado no Experience Builder pela diretoria. */
   @api chavePix = "";
   @api urlQrCode = "";
   @api instituicaoPix = "";
   icone = ICONE;
   config;
   listaHistorias = [];
+  planoEscolhido;
 
   @wire(configuracao)
   receberConfig({ data }) {
@@ -104,7 +98,6 @@ export default class PortalMtdb extends LightningElement {
       classe: `menu__link${m.secao === this.secaoAtual ? " menu__link--ativo" : ""}`
     }));
   }
-  /** Visitante vai ao login (e volta para a Minha área); quem já entrou vai direto. */
   get urlArea() {
     const base = basePath || "";
     return isGuest
@@ -161,6 +154,23 @@ export default class PortalMtdb extends LightningElement {
     } catch {
       // ambiente sem history (teste): segue
     }
+  }
+
+  aoEscolherPlano(evento) {
+    this.planoEscolhido = evento.detail;
+    if (!this.selecionadas.includes("Doacao_Mensal")) {
+      this.selecionadas = [...this.selecionadas, "Doacao_Mensal"];
+    }
+    const caixa = this.template.querySelector(
+      'input[type="checkbox"][value="Doacao_Mensal"]'
+    );
+    if (caixa) caixa.checked = true;
+    this.irPara("quero-apoiar");
+  }
+
+  limparPlano() {
+    this.planoEscolhido = undefined;
+    this.irPara("doacoes");
   }
 
   get temHistorias() {
@@ -231,7 +241,8 @@ export default class PortalMtdb extends LightningElement {
           .checked,
         armadilha: this.campo("site"),
         mensagem: this.campo("mensagem"),
-        origem: window.location.href
+        origem: window.location.href,
+        plano: this.planoEscolhido?.codigo || null
       });
       this.mensagemSucesso = r.mensagem;
     } catch (e) {

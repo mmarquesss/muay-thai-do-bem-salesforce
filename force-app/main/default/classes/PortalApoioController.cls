@@ -11,6 +11,41 @@ public without sharing class PortalApoioController {
     public String mensagem;
   }
 
+  public class Plano {
+    @AuraEnabled public String codigo;
+    @AuraEnabled public String rotulo;
+    @AuraEnabled public Decimal valor;
+    @AuraEnabled public String equivalencia;
+    @AuraEnabled public List<String> beneficios;
+    @AuraEnabled public Boolean destaque;
+    @AuraEnabled public String selo;
+  }
+
+  @AuraEnabled(cacheable=true)
+  public static List<Plano> planos() {
+    List<Plano> saida = new List<Plano>();
+    for (MTDB_Plano_Doacao__mdt p : [
+      SELECT DeveloperName, Rotulo_Portal__c, Valor_Minimo__c, Equivalencia__c,
+             Beneficios__c, Destaque__c, Selo_Destaque__c
+      FROM MTDB_Plano_Doacao__mdt
+      WHERE Ativo__c = true
+      ORDER BY Ordem__c
+    ]) {
+      Plano item = new Plano();
+      item.codigo = p.DeveloperName;
+      item.rotulo = p.Rotulo_Portal__c;
+      item.valor = p.Valor_Minimo__c;
+      item.equivalencia = p.Equivalencia__c;
+      item.beneficios = String.isBlank(p.Beneficios__c)
+        ? new List<String>()
+        : p.Beneficios__c.split('\\r?\\n');
+      item.destaque = p.Destaque__c;
+      item.selo = p.Destaque__c ? p.Selo_Destaque__c : null;
+      saida.add(item);
+    }
+    return saida;
+  }
+
   @AuraEnabled
   public static Resposta registrar(
     String nome,
@@ -30,12 +65,11 @@ public without sharing class PortalApoioController {
       consentimento,
       armadilha,
       null,
+      null,
       null
     );
   }
 
-  /** Versao do formulario com mensagem livre e a URL de origem do aceite. */
-  @AuraEnabled
   public static Resposta registrarManifestacao(
     String nome,
     String whatsapp,
@@ -47,6 +81,34 @@ public without sharing class PortalApoioController {
     String mensagem,
     String origem
   ) {
+    return registrarManifestacao(
+      nome,
+      whatsapp,
+      email,
+      empresa,
+      formasDeApoio,
+      consentimento,
+      armadilha,
+      mensagem,
+      origem,
+      null
+    );
+  }
+
+  /** Versao do formulario com mensagem livre, URL de origem do aceite e plano Bolsa Aluno. */
+  @AuraEnabled
+  public static Resposta registrarManifestacao(
+    String nome,
+    String whatsapp,
+    String email,
+    String empresa,
+    List<String> formasDeApoio,
+    Boolean consentimento,
+    String armadilha,
+    String mensagem,
+    String origem,
+    String plano
+  ) {
     ApoiadorService.Inscricao dados = new ApoiadorService.Inscricao();
     dados.nome = nome;
     dados.whatsapp = whatsapp;
@@ -57,6 +119,7 @@ public without sharing class PortalApoioController {
     dados.armadilha = armadilha;
     dados.mensagem = mensagem;
     dados.origem = origem;
+    dados.plano = plano;
     try {
       ApoiadorService.Resultado r = ApoiadorService.registrar(dados);
       Resposta saida = new Resposta();
@@ -194,7 +257,6 @@ public without sharing class PortalApoioController {
       }
       lista.add(x);
     }
-    // Progresso do caso: só caixa (doação financeira Recebida ligada à história)
     if (!casos.isEmpty()) {
       Map<Id, Decimal> somaPorCaso = new Map<Id, Decimal>();
       for (AggregateResult ar : [
