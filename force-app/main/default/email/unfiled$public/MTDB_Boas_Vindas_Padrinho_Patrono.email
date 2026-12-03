@@ -1,0 +1,14 @@
+Olá, {!npe03__Recurring_Donation__c.npe03__Donor_Name__c}!
+
+Que alegria receber você como {!npe03__Recurring_Donation__c.Faixa_Nivel__c} no programa Bolsa Aluno do Muay Thai do Bem!
+
+Seu apoio mensal de R$ {!npe03__Recurring_Donation__c.npe03__Amount__c} garante bolsa integral de treinos, material esportivo e acompanhamento socioeducativo. Nossa equipe de captação fará a vinculação e apresentação do(a) seu(sua) jovem afilhado(a) e enviará atualizações periódicas sobre a evolução dele(a) no tatame e na escola.
+
+Dados para contribuição mensal via Pix:
+- Chave Pix (CNPJ): 00.000.000/0001-91
+- Instituição: Banco de Homologacao MTDB
+
+Muito obrigado por transformar vidas conosco!
+
+Um grande abraço,
+Equipe Muay Thai do Bem

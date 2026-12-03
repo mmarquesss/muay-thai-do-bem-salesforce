@@ -1,0 +1,14 @@
+Olá, {!npe03__Recurring_Donation__c.npe03__Donor_Name__c}!
+
+Muito obrigado por fazer parte do programa Bolsa Aluno do Instituto Muay Thai do Bem!
+
+Seu plano mensal ({!npe03__Recurring_Donation__c.Faixa_Nivel__c} — R$ {!npe03__Recurring_Donation__c.npe03__Amount__c}/mês) já está ativo e ajuda diretamente a manter nossos jovens no tatame com uniforme, equipamentos, acompanhamento pedagógico e alimentação.
+
+Para realizar sua contribuição mensal via Pix:
+- Chave Pix (CNPJ): 00.000.000/0001-91
+- Instituição: Banco de Homologacao MTDB
+
+Você também passa a receber nossa Newsletter de Apoiadores com as conquistas e prestações de contas do projeto.
+
+Um grande abraço,
+Equipe Muay Thai do Bem

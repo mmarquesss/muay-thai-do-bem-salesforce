@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Afilhado_Apenas_Padrinho_Patrono</fullName>
+    <active>true</active>
+    <description>Garante que apenas os planos Padrinho (R$ 200+) e Patrono (R$ 500+) possam ter um jovem afilhado vinculado na doacao recorrente.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Jovem_Apadrinhado__c)),
+  NOT(ISPICKVAL(Faixa_Nivel__c, "Padrinho")),
+  NOT(ISPICKVAL(Faixa_Nivel__c, "Patrono"))
+)</errorConditionFormula>
+    <errorDisplayField>Jovem_Apadrinhado__c</errorDisplayField>
+    <errorMessage>A vinculação de um jovem afilhado é exclusiva para os planos Padrinho e Patrono.</errorMessage>
+</ValidationRule>
