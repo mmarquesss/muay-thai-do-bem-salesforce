@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Bolsa Aluno no Portal MTDB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens e regras copiados de portalMtdb.css e mtdbPixCopiar.css (sandbox devmtdb). */
+:root {
+  --vermelho: #e02126;
+  --vermelho-escuro: #b91c1c;
+  --laranja: #f07620;
+  --azul: #1b3a5c;
+  --tinta: #0b1120;
+  --texto: #334155;
+  --suave: #64748b;
+  --borda: #e2e8f0;
+  --largura: 72rem;
+  --respiro: clamp(1rem, 4vw, 2rem);
+  --altura-topo: 64px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #f8fafc; color: var(--texto); font-family: "Lato", system-ui, sans-serif; line-height: 1.5; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { font-family: "Poppins", "Lato", sans-serif; color: var(--tinta); }
+img { max-width: 100%; }
+.conteudo { margin-inline: auto; max-width: var(--largura); padding-inline: var(--respiro); width: 100%; }
+.secao { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.sobretitulo { margin: 0 0 .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--vermelho); }
+.secao h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2; margin-bottom: .75rem; }
+.secao__sub { margin: 0 0 1.5rem; color: var(--suave); font-size: 1.05rem; max-width: 60ch; }
+
+/* Topo */
+.topo { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--borda); box-shadow: 0 2px 12px rgba(11,17,32,.08); }
+.topo__barra { display: flex; align-items: center; gap: 1rem; min-height: var(--altura-topo); }
+.marca { display: inline-flex; align-items: center; gap: .5rem; flex: none; font-family: "Poppins", sans-serif; font-size: 1.05rem; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--azul); }
+.marca img { width: 40px; height: 40px; }
+.marca strong { color: var(--vermelho); }
+.menu { display: flex; align-items: center; margin-inline-start: auto; }
+.menu ul { display: flex; gap: .125rem; list-style: none; margin: 0; padding: 0; }
+.menu__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem; color: var(--texto); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.menu__link--ativo { color: var(--vermelho); box-shadow: inset 0 -3px 0 var(--vermelho); }
+.topo__acoes { display: flex; align-items: center; gap: .5rem; flex: none; }
+.cta, .entrar { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 44px; padding: 0 1.125rem; border-radius: 999px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cta { background: var(--vermelho); color: #fff; margin-left: .5rem; }
+.entrar { background: #fff; color: var(--azul); border: 2px solid var(--azul); }
+.entrar svg { width: 18px; height: 18px; fill: currentColor; }
+.menu-botao { display: none; width: 44px; height: 44px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; position: relative; }
+.menu-botao span, .menu-botao span::before, .menu-botao span::after { position: absolute; left: 11px; width: 20px; height: 2px; background: var(--azul); content: ""; }
+.menu-botao span { top: 21px; }
+.menu-botao span::before { top: -6px; left: 0; }
+.menu-botao span::after { top: 6px; left: 0; }
+
+/* Faixa de doações (já existente) */
+.faixa { border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+.faixa--doacao { background: #fff7f0; }
+.doacoes__topo { padding-bottom: 0; }
+
+/* ===== NOVO: planos Bolsa Aluno ===== */
+.planos { padding-bottom: clamp(2rem, 5vw, 3rem); }
+.planos__cab { margin-top: .5rem; padding-top: 1.75rem; border-top: 1px solid #f3dcc8; margin-bottom: 1.5rem; }
+.planos__cab h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.2; margin: 0 0 .5rem; }
+.planos__cab p.texto { color: var(--suave); font-size: 1.05rem; max-width: 60ch; }
+.planos__grade { display: grid; gap: 1.25rem; grid-template-columns: 1fr; list-style: none; margin: 0; padding: 1rem 0 0; }
+@media (min-width: 600px) { .planos__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; } }
+@media (min-width: 1024px) { .planos__grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.plano { position: relative; display: flex; flex-direction: column; gap: .75rem; min-width: 0; padding: 1.75rem 1.5rem 1.5rem; background: #fff; border: 1px solid var(--borda); border-top: 4px solid var(--azul); border-radius: 12px; box-shadow: 0 2px 12px rgba(11,17,32,.05); }
+.plano--destaque { border: 2px solid var(--laranja); border-top-width: 4px; box-shadow: 0 10px 28px rgba(240,118,32,.22); }
+.plano__selo { position: absolute; top: -.9rem; left: 50%; transform: translateX(-50%); padding: .3rem 1rem; border-radius: 999px; background: var(--laranja); color: var(--tinta); font: 700 .72rem/1.4 "Poppins", sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.plano__nome { margin: 0; color: var(--azul); font: 700 1.05rem/1.3 "Poppins", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+@media (min-width: 600px) { .plano__nome { min-height: 2.6em; display: flex; align-items: flex-end; } }
+.plano__preco { margin: 0; color: var(--tinta); font: 700 2.6rem/1 "Poppins", sans-serif; letter-spacing: -.02em; }
+.plano__moeda, .plano__periodo { font-size: 1rem; font-weight: 600; color: var(--suave); letter-spacing: 0; }
+.plano__moeda { margin-right: .25rem; }
+.plano__equivalencia { margin: 0; padding-bottom: .9rem; border-bottom: 1px solid var(--borda); color: var(--vermelho-escuro); font-weight: 700; }
+.plano__beneficios { display: grid; gap: .5rem; align-content: start; flex: 1; margin: 0; padding: 0; list-style: none; }
+.plano__beneficios li { position: relative; padding-left: 1.4rem; line-height: 1.45; }
+.plano__beneficios li::before { content: "+"; position: absolute; left: 0; color: var(--vermelho); font-weight: 700; }
+.plano__beneficios li.herda { font-weight: 700; color: var(--tinta); }
+.plano__botao { min-height: 46px; margin-top: .5rem; border: 0; border-radius: 999px; background: var(--vermelho); color: #fff; font: 700 .95rem "Poppins", sans-serif; }
+.plano--destaque .plano__botao { background: var(--laranja); color: var(--tinta); }
+.planos__nota { margin-top: 1.75rem; color: var(--suave); font-size: .9rem; text-align: center; }
+
+/* Bloco Pix (mtdbPixCopiar, já existente) */
+.pix { width: 100%; max-width: 72rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem); display: flex; flex-direction: column; gap: 1.5rem; }
+.pix .sobretitulo { font-size: .75rem; }
+.pix h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: .25rem 0; }
+.pix h3 { font-size: 1.125rem; }
+.subtitulo, .ajuda { color: var(--suave); }
+.alerta { padding: 1rem; border-radius: 12px; border: 1px solid #cbd5e1; border-left: 4px solid #f28c28; background: #fef1e6; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
+.grade { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cartao { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.qr { width: 180px; height: 180px; border-radius: 12px; border: 2px dashed #cbd5e1; background: #f8fafc; display: grid; place-items: center; text-align: center; color: var(--suave); font-size: .875rem; font-weight: 700; padding: 1rem; }
+.qr svg { width: 56px; height: 56px; fill: #94a3b8; display: block; margin: 0 auto .5rem; }
+.dados { margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+.dados dt { font-size: .875rem; color: var(--suave); }
+.dados dd { margin: 0; padding: .5rem 0; border-bottom: 1px solid #e2e8f0; }
+.chave { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.05rem; color: var(--tinta); }
+.botao { min-height: 44px; padding: .5rem 1rem; border-radius: 12px; font: inherit; font-weight: 600; border: 1px solid transparent; display: inline-flex; align-items: center; align-self: flex-start; text-decoration: none; }
+.botao--primario { background: #e02126; color: #fff; }
+.botao--secundario { background: #fff; color: #9a4a06; border-color: #f28c28; }
+
+/* Responsivo (mesmos pontos de quebra do portal) */
+@media (max-width: 75rem) { .menu { display: none; } .menu-botao { display: inline-block; } .topo__acoes { margin-inline-start: auto; } }
+@media (max-width: 40rem) { :root { --altura-topo: 60px; } .entrar { padding: 0 .875rem; } .grade { grid-template-columns: minmax(0, 1fr); } .botao { align-self: stretch; justify-content: center; } }
+@media (max-width: 30rem) { .marca__texto { display: none; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo__barra conteudo">
+    <span class="marca"><img src="icone.png" alt=""><span class="marca__texto">Muay Thai <strong>do Bem</strong></span></span>
+    <nav class="menu">
+      <ul>
+        <li><a class="menu__link" href="#">Início</a></li>
+        <li><a class="menu__link" href="#">Nossa história</a></li>
+        <li><a class="menu__link" href="#">Quem somos</a></li>
+        <li><a class="menu__link" href="#">Histórias</a></li>
+        <li><a class="menu__link menu__link--ativo" href="#">Doações</a></li>
+        <li><a class="menu__link" href="#">Contato</a></li>
+      </ul>
+      <a class="cta" href="#">Doar agora</a>
+    </nav>
+    <div class="topo__acoes">
+      <a class="entrar" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.2-8 5v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1c0-2.8-3.6-5-8-5Z"/></svg><span>Entrar</span></a>
+      <button class="menu-botao" type="button" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="faixa faixa--doacao">
+    <div class="conteudo secao doacoes__topo">
+      <p class="sobretitulo">Doações</p>
+      <h2>Faça parte desta história</h2>
+      <p class="secao__sub">Escolha um plano mensal do Bolsa Aluno, doe por Pix agora ou conte como quer apoiar: voluntariado ou parceria.</p>
+    </div>
+
+    <div class="conteudo planos">
+      <div class="planos__cab">
+        <p class="sobretitulo">Bolsa Aluno</p>
+        <h3>Apoie hoje. Transforme todo mês.</h3>
+        <p class="texto">Escolha um plano mensal. Cada plano mantém parte ou o total da bolsa de um jovem nos treinos e no acompanhamento escolar.</p>
+      </div>
+      <ul class="planos__grade">
+        <li class="plano">
+          <h4 class="plano__nome">Apoiador</h4>
+          <p class="plano__preco"><span class="plano__moeda">R$</span>50<span class="plano__periodo">/mês</span></p>
+          <p class="plano__equivalencia">25% de uma bolsa</p>
+          <ul class="plano__beneficios"><li>Certificado digital de apoiador</li><li>Newsletter mensal</li><li>Nome no mural digital</li></ul>
+          <button class="plano__botao" type="button">Quero ser Apoiador</button>
+        </li>
+        <li class="plano">
+          <h4 class="plano__nome">Parceiro</h4>
+          <p class="plano__preco"><span class="plano__moeda">R$</span>100<span class="plano__periodo">/mês</span></p>
+          <p class="plano__equivalencia">50% de uma bolsa</p>
+          <ul class="plano__beneficios"><li class="herda">Tudo do Apoiador</li><li>Relatório trimestral</li><li>Badge nas redes sociais</li></ul>
+          <button class="plano__botao" type="button">Quero ser Parceiro</button>
+        </li>
+        <li class="plano">
+          <h4 class="plano__nome">Padrinho / Madrinha</h4>
+          <p class="plano__preco"><span class="plano__moeda">R$</span>200<span class="plano__periodo">/mês</span></p>
+          <p class="plano__equivalencia">1 bolsa completa por mês</p>
+          <ul class="plano__beneficios"><li class="herda">Tudo do Parceiro</li><li>Conheça seu(sua) afilhado(a)</li><li>Updates mensais personalizados</li></ul>
+          <button class="plano__botao" type="button">Quero ser Padrinho</button>
+        </li>
+        <li class="plano plano--destaque">
+          <span class="plano__selo">Mais popular</span>
+          <h4 class="plano__nome">Patrono</h4>
+          <p class="plano__preco"><span class="plano__moeda">R$</span>500<span class="plano__periodo">/mês</span></p>
+          <p class="plano__equivalencia">1 bolsa + material</p>
+          <ul class="plano__beneficios"><li class="herda">Tudo do Padrinho/Madrinha</li><li>Visita ao Instituto</li><li>Placa de reconhecimento</li></ul>
+          <button class="plano__botao" type="button">Quero ser Patrono</button>
+        </li>
+      </ul>
+      <p class="planos__nota">Prefere uma doação única? Use o Pix abaixo, com qualquer valor.</p>
+    </div>
+
+    <section class="pix">
+      <header>
+        <span class="sobretitulo">Apoie o Instituto</span>
+        <h2>Doe por Pix</h2>
+        <p class="subtitulo">Leia o QR Code no app do seu banco ou copie a chave com um clique. Qualquer valor ajuda a manter os treinos.</p>
+      </header>
+      <div class="alerta">
+        <strong>Avise o Instituto depois de transferir</strong>
+        <p>A conferência é manual: conte no formulário de interesse o valor e a data para a equipe localizar o seu Pix.</p>
+        <a class="botao botao--secundario" href="#">Abrir formulário de interesse</a>
+      </div>
+      <div class="grade">
+        <div class="cartao">
+          <h3>1. Leia o QR Code</h3>
+          <div class="qr" role="img" aria-label="QR Code ilustrativo"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h2v2h-2v-2Zm2 2h2v2h-2v-2Zm2-2h2v2h-2v-2Zm2 2h2v2h-2v-2Zm-6 2h2v2h-2v-2Zm2 2h2v2h-2v-2Zm2-2h2v2h-2v-2Zm2 2h2v2h-2v-2Z"/></svg>QR Code ilustrativo</div></div>
+          <p class="ajuda">Abra o app do banco, escolha Pix por QR Code e aponte a câmera. O valor é livre e o recebedor aparece como Instituto Muay Thai do Bem.</p>
+        </div>
+        <div class="cartao">
+          <h3>2. Ou copie a chave</h3>
+          <dl class="dados">
+            <div><dt>Chave Pix (CNPJ)</dt><dd class="chave">00.000.000/0001-00</dd></div>
+            <div><dt>Recebedor</dt><dd>Instituto Muay Thai do Bem</dd></div>
+          </dl>
+          <button class="botao botao--primario" type="button">Copiar chave Pix</button>
+          <p class="ajuda"><strong>Sem baixa automática nesta fase.</strong> A equipe confere cada Pix no extrato e confirma o recebimento.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+</body>
+</html>

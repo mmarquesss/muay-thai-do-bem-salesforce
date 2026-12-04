@@ -1,0 +1,176 @@
+<template>
+  <div class="site" onirpara={irParaEvento}>
+    <header class={classeTopo}>
+      <div class="topo__barra conteudo">
+        <button type="button" class="marca" data-secao="inicio" onclick={navegar} aria-label="Instituto Muay Thai do Bem, voltar ao início">
+          <img src={icone} alt="" width="40" height="40" />
+          <span class="marca__texto">Muay Thai <strong>do Bem</strong></span>
+        </button>
+        <nav id="menu-principal" class={classeMenu} aria-label="Menu principal">
+          <ul>
+            <template for:each={menu} for:item="m">
+              <li key={m.secao}>
+                <a href={m.href} class={m.classe} data-secao={m.secao} aria-current={m.atual} onclick={navegar}>{m.rotulo}</a>
+              </li>
+            </template>
+          </ul>
+          <a href="#doacoes" class="cta" data-secao="doacoes" onclick={navegar}>Doar agora</a>
+        </nav>
+        <div class="topo__acoes">
+          <a href={urlArea} class="entrar" data-id="entrar">
+            <svg class="entrar__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.2-8 5v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1c0-2.8-3.6-5-8-5Z"/></svg>
+            <span>{rotuloArea}</span>
+          </a>
+          <button type="button" class="menu-botao" aria-expanded={ariaMenu} aria-controls="menu-principal" onclick={alternarMenu}>
+            <span class="menu-botao__icone" aria-hidden="true"></span><span class="sr">Menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="heroi" data-secao-alvo="inicio" aria-labelledby="t-inicio">
+        <div class="conteudo heroi__conteudo">
+          <img class="heroi__marca" src={icone} alt="" width="120" height="120" />
+          <div>
+            <p class="sobretitulo">Instituto Muay Thai do Bem</p>
+            <h1 id="t-inicio">Esporte, disciplina e futuro para jovens da nossa comunidade.</h1>
+            <p class="heroi__sub">Muay thai e acompanhamento escolar para jovens de Taboão da Serra e do Butantã, em São Paulo.</p>
+            <div class="heroi__acoes">
+              <a href="#historias" class="acao acao--claro" data-secao="historias" onclick={navegar}>Ver as histórias</a>
+              <a href="#doacoes" class="acao acao--doar" data-secao="doacoes" onclick={navegar}>Quero doar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="conteudo secao" data-secao-alvo="nossa-historia" aria-labelledby="t-historia">
+        <p class="sobretitulo">Nossa história</p>
+        <h2 id="t-historia">Do tatame para a vida</h2>
+        <div class="duas-colunas">
+          <p>O Instituto nasceu da convicção de que o muay thai ensina muito além da luta: respeito, disciplina, constância e cuidado com o outro. No tatame, cada jovem aprende que evolui treino a treino, e leva essa lição para a escola, para a família e para o trabalho.</p>
+          <p>Hoje o trabalho acontece em dois núcleos, Taboão da Serra e Butantã, com uma trilha de formação que vai do iniciante ao professor, certificada pela confederação, e um olhar próximo para a frequência e a continuidade dos estudos de cada jovem.</p>
+        </div>
+      </section>
+
+      <section class="faixa" data-secao-alvo="quem-somos" aria-labelledby="t-quem">
+        <div class="conteudo secao">
+          <p class="sobretitulo">Quem somos</p>
+          <h2 id="t-quem">Uma comunidade que cuida de cada jovem</h2>
+          <div class="cartoes">
+            <div class="cartao"><h3>Trilha esportiva</h3><p>Formação no muay thai, do nível iniciante até instrutor e professor, com graduações acompanhadas.</p></div>
+            <div class="cartao"><h3>Acompanhamento escolar</h3><p>Frequência e situação escolar acompanhadas de perto, com a família junto.</p></div>
+            <div class="cartao"><h3>Dois núcleos</h3><p>Taboão da Serra e Butantã, em São Paulo, abertos para jovens da comunidade.</p></div>
+            <div class="cartao"><h3>Voluntários e parceiros</h3><p>Professores, mentores, empresas e famílias que somam tempo, recursos e oportunidades.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="conteudo secao" data-secao-alvo="historias" aria-labelledby="t-historias">
+        <p class="sobretitulo">Histórias</p>
+        <h2 id="t-historias">O que está acontecendo no Instituto</h2>
+        <p class="secao__sub">Conquistas, graduações, eventos e casos que precisam da sua ajuda.</p>
+        <c-portal-timeline historias={listaHistorias} chave-pix-geral={pixChave}></c-portal-timeline>
+      </section>
+
+      <section class="faixa faixa--doacao" data-secao-alvo="doacoes" aria-labelledby="t-doacoes">
+        <div class="conteudo secao doacoes__topo">
+          <p class="sobretitulo">Doações</p>
+          <h2 id="t-doacoes">Faça parte desta história</h2>
+          <p class="secao__sub">Escolha um plano mensal do Bolsa Aluno, doe por Pix agora ou conte como quer apoiar: voluntariado ou parceria.</p>
+        </div>
+        <c-portal-planos onplanoescolhido={aoEscolherPlano}></c-portal-planos>
+        <c-mtdb-pix-copiar chave-pix={pixChave} url-qr-code={pixQr} instituicao={pixInstituicao} tipo-chave={pixTipo}
+          link-formulario="#quero-apoiar"></c-mtdb-pix-copiar>
+        <div class="formulario" id="quero-apoiar" data-secao-alvo="quero-apoiar">
+          <div class="conteudo secao painel-apoio">
+            <div class="apoio-intro">
+              <h2>Quero apoiar</h2>
+              <p>Deixe seu contato e a equipe do Instituto fala com você pelo WhatsApp. Se já fez um Pix, conte o valor e a data na mensagem.</p>
+            </div>
+            <div class="apoio-corpo">
+      <template lwc:if={mensagemSucesso}>
+        <p class="sucesso" role="status" data-id="sucesso">{mensagemSucesso}</p>
+      </template>
+      <template lwc:else>
+        <form onsubmit={enviar} data-id="form">
+          <label class="campo"><span>Nome</span><input name="nome" required maxlength="120" autocomplete="name" /></label>
+          <label class="campo"><span>WhatsApp com DDD</span><input name="whatsapp" type="tel" required autocomplete="tel" /></label>
+          <label class="campo"><span>E-mail (opcional)</span><input name="email" type="email" autocomplete="email" /></label>
+          <div class="armadilha" aria-hidden="true"><label>Site<input name="site" tabindex="-1" autocomplete="off" /></label></div>
+          <template lwc:if={planoEscolhido}>
+            <p class="plano-escolhido">
+              Plano escolhido: <strong>{planoEscolhido.rotulo} — R$ {planoEscolhido.valor}/mês</strong>
+              <button type="button" class="link" onclick={limparPlano}>trocar</button>
+            </p>
+          </template>
+          <fieldset class="grupo">
+            <legend>Como você quer apoiar?</legend>
+            <div class="opcoes">
+            <template for:each={formas} for:item="f">
+              <label class="escolha" key={f.valor}>
+                <input type="checkbox" value={f.valor} onchange={alternarForma} /><span>{f.rotulo}</span>
+              </label>
+            </template>
+            </div>
+          </fieldset>
+          <template lwc:if={parceria}>
+            <label class="campo"><span>Empresa</span><input name="empresa" required maxlength="120" autocomplete="organization" /></label>
+          </template>
+          <label class="campo campo--largo"><span>Conte mais sobre o apoio (opcional)</span>
+            <textarea name="mensagem" rows="3" maxlength="2000"
+              placeholder="Valores, prazos, materiais ou horas disponíveis ajudam a equipe a responder melhor."></textarea>
+          </label>
+          <p class="termo" data-id="termo">
+            <strong>Termo de consentimento ({versaoTermo})</strong>
+            {textoTermo}
+          </p>
+          <label class="escolha consentimento">
+            <input type="checkbox" name="consentimento" required />
+            <span>Li e autorizo o tratamento dos meus dados nos termos acima.</span>
+          </label>
+          <button class="enviar" type="submit" disabled={enviando}>{rotuloBotao}</button>
+          <template lwc:if={erro}><p class="erro" role="alert" data-id="erro">{erro}</p></template>
+        </form>
+      </template>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="conteudo secao" data-secao-alvo="contato" aria-labelledby="t-contato">
+        <p class="sobretitulo">Contato</p>
+        <h2 id="t-contato">Fale com o Instituto</h2>
+        <div class="cartoes">
+          <div class="cartao">
+            <h3>Pelo formulário</h3>
+            <p>Mande sua mensagem pelo formulário "Quero apoiar". A equipe responde pelo WhatsApp.</p>
+            <a href="#quero-apoiar" class="link" data-secao="quero-apoiar" onclick={navegar}>Ir para o formulário</a>
+          </div>
+          <template lwc:if={emailContato}>
+            <div class="cartao">
+              <h3>Por e-mail</h3>
+              <p><a class="link" href={mailtoContato}>{emailContato}</a></p>
+              <p class="pequeno">Também para pedidos sobre seus dados (LGPD).</p>
+            </div>
+          </template>
+          <div class="cartao">
+            <h3>Onde estamos</h3>
+            <p>Núcleo Taboão da Serra e Núcleo Butantã, em São Paulo.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="conteudo rodape__conteudo">
+        <img src={icone} alt="" width="32" height="32" />
+        <p>Instituto Muay Thai do Bem · Esporte e educação para transformar trajetórias.</p>
+        <div class="rodape__links">
+          <a href={urlArea} class="link link--claro">{rotuloArea}</a>
+          <a href="#inicio" class="link link--claro" data-secao="inicio" onclick={navegar}>Voltar ao topo</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</template>

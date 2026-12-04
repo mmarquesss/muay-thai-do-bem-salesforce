@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>62.0</apiVersion>
+  <choices><name>C_Vazio</name><choiceText>-- Nenhum (apenas Apoiador/Parceiro) --</choiceText><dataType>String</dataType><value><stringValue></stringValue></value></choices>
+  <dynamicChoiceSets><name>DC_Jovens</name><dataType>String</dataType><displayField>Name</displayField><filterLogic>and</filterLogic><filters><field>RecordTypeId</field><operator>EqualTo</operator><value><stringValue>01288000001onOMAAY</stringValue></value></filters><object>Contact</object><sortField>Name</sortField><sortOrder>Asc</sortOrder><valueField>Id</valueField></dynamicChoiceSets>
+  <environments>Default</environments>
+  <formulas><name>F_Dia_Mes</name><dataType>String</dataType><expression>TEXT(MIN(DAY({!$Flow.CurrentDate}), 28))</expression></formulas>
+  <formulas><name>F_Afilhado_Id</name><dataType>String</dataType><expression>IF(ISBLANK({!Jovem_Apadrinhado}), NULL, {!Jovem_Apadrinhado})</expression></formulas>
+  <interviewLabel>MTDB Ativar Plano Bolsa {!$Flow.CurrentDateTime}</interviewLabel>
+  <label>MTDB — Ativar Plano Bolsa Aluno</label>
+  <processMetadataValues><name>BuilderType</name><value><stringValue>LightningFlowBuilder</stringValue></value></processMetadataValues>
+  <processType>Flow</processType>
+  <recordCreates>
+    <name>Create_RD</name><label>Criar Doação Recorrente</label><locationX>176</locationX><locationY>242</locationY>
+    <connector><targetReference>Tela_Ok</targetReference></connector>
+    <inputAssignments><field>Exibir_no_Mural__c</field><value><elementReference>Exibir_no_Mural</elementReference></value></inputAssignments>
+    <inputAssignments><field>Jovem_Apadrinhado__c</field><value><elementReference>F_Afilhado_Id</elementReference></value></inputAssignments>
+    <inputAssignments><field>Nome_no_Mural__c</field><value><elementReference>Nome_no_Mural</elementReference></value></inputAssignments>
+    <inputAssignments><field>npe03__Amount__c</field><value><elementReference>Valor_Mensal</elementReference></value></inputAssignments>
+    <inputAssignments><field>npe03__Contact__c</field><value><elementReference>recordId</elementReference></value></inputAssignments>
+    <inputAssignments><field>npe03__Date_Established__c</field><value><elementReference>$Flow.CurrentDate</elementReference></value></inputAssignments>
+    <inputAssignments><field>npe03__Installment_Period__c</field><value><stringValue>Monthly</stringValue></value></inputAssignments>
+    <inputAssignments><field>npe03__Recurring_Donation_Campaign__c</field><value><stringValue>7018800001acOGGAA2</stringValue></value></inputAssignments>
+    <inputAssignments><field>npsp__Day_of_Month__c</field><value><elementReference>F_Dia_Mes</elementReference></value></inputAssignments>
+    <inputAssignments><field>npsp__InstallmentFrequency__c</field><value><numberValue>1.0</numberValue></value></inputAssignments>
+    <inputAssignments><field>npsp__RecurringType__c</field><value><stringValue>Open</stringValue></value></inputAssignments>
+    <inputAssignments><field>npsp__StartDate__c</field><value><elementReference>$Flow.CurrentDate</elementReference></value></inputAssignments>
+    <inputAssignments><field>npsp__Status__c</field><value><stringValue>Active</stringValue></value></inputAssignments>
+    <object>npe03__Recurring_Donation__c</object>
+    <storeOutputAutomatically>true</storeOutputAutomatically>
+  </recordCreates>
+  <screens>
+    <name>Tela_Form</name><label>Ativar Plano Bolsa Aluno</label><locationX>176</locationX><locationY>134</locationY>
+    <allowBack>false</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause>
+    <connector><targetReference>Create_RD</targetReference></connector>
+    <fields><name>Valor_Mensal</name><dataType>Currency</dataType><defaultValue><numberValue>200.0</numberValue></defaultValue><fieldText>Valor Mensal (R$)</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired><scale>2</scale></fields>
+    <fields><name>Exibir_no_Mural</name><dataType>Boolean</dataType><defaultValue><booleanValue>false</booleanValue></defaultValue><fieldText>Exibir nome no mural público?</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+    <fields><name>Nome_no_Mural</name><dataType>String</dataType><fieldText>Nome no Mural (opcional)</fieldText><fieldType>InputField</fieldType><isRequired>false</isRequired></fields>
+    <fields><name>Jovem_Apadrinhado</name><choiceReferences>C_Vazio</choiceReferences><choiceReferences>DC_Jovens</choiceReferences><dataType>String</dataType><fieldText>Jovem Apadrinhado (apenas Padrinho/Patrono)</fieldText><fieldType>DropdownBox</fieldType><isRequired>false</isRequired></fields>
+    <showFooter>true</showFooter><showHeader>true</showHeader>
+  </screens>
+  <screens>
+    <name>Tela_Ok</name><label>Plano Ativado</label><locationX>176</locationX><locationY>350</locationY>
+    <allowBack>false</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause>
+    <fields><name>Msg_Ok</name><fieldText>Plano Bolsa Aluno ativado com sucesso! A doação recorrente, a alocação na GAU Bolsa Aluno, as campanhas e as comunicações foram disparadas.</fieldText><fieldType>DisplayText</fieldType></fields>
+    <showFooter>true</showFooter><showHeader>true</showHeader>
+  </screens>
+  <start><locationX>50</locationX><locationY>0</locationY><connector><targetReference>Tela_Form</targetReference></connector></start>
+  <status>Active</status>
+  <variables><name>recordId</name><dataType>String</dataType><isInput>true</isInput><isOutput>false</isOutput></variables>
+</Flow>

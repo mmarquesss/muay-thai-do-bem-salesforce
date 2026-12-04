@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+  <actionCalls>
+    <name>Send_Mensal</name><label>Enviar Atualizacao Mensal</label><locationX>50</locationX><locationY>458</locationY>
+    <actionName>emailSimple</actionName><actionType>emailSimple</actionType>
+    <connector><targetReference>Log_Task_Mensal</targetReference></connector>
+    <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+    <inputParameters><name>emailAddresses</name><value><elementReference>Get_Padrinho.Email</elementReference></value></inputParameters>
+    <inputParameters><name>emailSubject</name><value><elementReference>F_Subj</elementReference></value></inputParameters>
+    <inputParameters><name>emailBody</name><value><elementReference>T_Mensal</elementReference></value></inputParameters>
+    <nameSegment>emailSimple</nameSegment>
+  </actionCalls>
+  <apiVersion>62.0</apiVersion>
+  <decisions>
+    <name>Check_Dia_Mes</name><label>Dia 1 apos 1o mes?</label><locationX>182</locationX><locationY>242</locationY>
+    <defaultConnectorLabel>Nao</defaultConnectorLabel>
+    <rules>
+      <name>Ok_Mensal</name><conditionLogic>and</conditionLogic>
+      <conditions><leftValueReference>F_Dia</leftValueReference><operator>EqualTo</operator><rightValue><numberValue>1.0</numberValue></rightValue></conditions>
+      <conditions><leftValueReference>F_Meses</leftValueReference><operator>GreaterThan</operator><rightValue><numberValue>0.0</numberValue></rightValue></conditions>
+      <connector><targetReference>Get_Padrinho</targetReference></connector><label>Sim</label>
+    </rules>
+  </decisions>
+  <decisions>
+    <name>Check_Email_P</name><label>Padrinho tem email?</label><locationX>182</locationX><locationY>350</locationY>
+    <defaultConnectorLabel>Sem email</defaultConnectorLabel>
+    <rules>
+      <name>Tem_Email_P</name><conditionLogic>and</conditionLogic>
+      <conditions><leftValueReference>Get_Padrinho.Email</leftValueReference><operator>IsNull</operator><rightValue><booleanValue>false</booleanValue></rightValue></conditions>
+      <connector><targetReference>Send_Mensal</targetReference></connector><label>Sim</label>
+    </rules>
+  </decisions>
+  <environments>Default</environments>
+  <formulas><name>F_Dia</name><dataType>Number</dataType><expression>DAY({!$Flow.CurrentDate})</expression><scale>0</scale></formulas>
+  <formulas><name>F_Data_Ref</name><dataType>Date</dataType><expression>BLANKVALUE({!$Record.Data_Primeira_Doacao__c}, BLANKVALUE({!$Record.Plano_Ativado_Em__c}, {!$Flow.CurrentDate}))</expression></formulas>
+  <formulas><name>F_Meses</name><dataType>Number</dataType><expression>(YEAR({!$Flow.CurrentDate}) - YEAR({!F_Data_Ref})) * 12 + (MONTH({!$Flow.CurrentDate}) - MONTH({!F_Data_Ref}))</expression><scale>0</scale></formulas>
+  <formulas><name>F_Subj</name><dataType>String</dataType><expression>"Muay Thai do Bem — acompanhamento mensal do Bolsa Aluno"</expression></formulas>
+  <interviewLabel>MTDB Update Mensal Afilhado {!$Flow.CurrentDateTime}</interviewLabel>
+  <label>MTDB — Update Mensal do Afilhado</label>
+  <processType>AutoLaunchedFlow</processType>
+  <recordCreates>
+    <name>Log_Task_Mensal</name><label>Registrar Task Mensal</label><locationX>50</locationX><locationY>566</locationY>
+    <inputAssignments><field>ActivityDate</field><value><elementReference>$Flow.CurrentDate</elementReference></value></inputAssignments>
+    <inputAssignments><field>Description</field><value><elementReference>T_Mensal</elementReference></value></inputAssignments>
+    <inputAssignments><field>Status</field><value><stringValue>Completed</stringValue></value></inputAssignments>
+    <inputAssignments><field>Subject</field><value><elementReference>F_Subj</elementReference></value></inputAssignments>
+    <inputAssignments><field>WhatId</field><value><elementReference>$Record.Id</elementReference></value></inputAssignments>
+    <inputAssignments><field>WhoId</field><value><elementReference>Get_Padrinho.Id</elementReference></value></inputAssignments>
+    <object>Task</object><storeOutputAutomatically>true</storeOutputAutomatically>
+  </recordCreates>
+  <recordLookups>
+    <name>Get_Padrinho</name><label>Buscar Padrinho</label><locationX>182</locationX><locationY>100</locationY>
+    <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+    <connector><targetReference>Check_Email_P</targetReference></connector>
+    <filterLogic>and</filterLogic>
+    <filters><field>Id</field><operator>EqualTo</operator><value><elementReference>$Record.npe03__Contact__c</elementReference></value></filters>
+    <getFirstRecordOnly>true</getFirstRecordOnly><object>Contact</object><queriedFields>Id</queriedFields><queriedFields>FirstName</queriedFields><queriedFields>Email</queriedFields><storeOutputAutomatically>true</storeOutputAutomatically>
+  </recordLookups>
+  <start>
+    <locationX>56</locationX><locationY>0</locationY>
+    <connector><targetReference>Check_Dia_Mes</targetReference></connector>
+    <filterLogic>and</filterLogic>
+    <filters><field>npsp__Status__c</field><operator>EqualTo</operator><value><stringValue>Active</stringValue></value></filters>
+    <filters><field>Jovem_Apadrinhado__c</field><operator>IsNull</operator><value><booleanValue>false</booleanValue></value></filters>
+    <object>npe03__Recurring_Donation__c</object>
+    <schedule><frequency>Daily</frequency><startDate>2026-12-03</startDate><startTime>08:00:00.000Z</startTime></schedule>
+    <triggerType>Scheduled</triggerType>
+  </start>
+  <status>Active</status>
+  <textTemplates><name>T_Mensal</name><isViewedAsPlainText>true</isViewedAsPlainText><text>Olá, {!Get_Padrinho.FirstName}!
+
+Mais um mês de dedicação no programa Bolsa Aluno do Muay Thai do Bem ({!$Record.Faixa_Nivel__c}). Seu apoio segue mantendo os treinos, o acompanhamento escolar e o desenvolvimento do(a) jovem afilhado(a).
+
+Equipe Muay Thai do Bem</text></textTemplates>
+</Flow>

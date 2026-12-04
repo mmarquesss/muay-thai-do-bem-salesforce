@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Boas-vindas aos planos Padrinho e Patrono com acompanhamento de jovem afilhado.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>MTDB - Boas-vindas Padrinho e Patrono</name>
+    <style>none</style>
+    <subject>Obrigado por apadrinhar um talento no Bolsa Aluno — Muay Thai do Bem!</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>
