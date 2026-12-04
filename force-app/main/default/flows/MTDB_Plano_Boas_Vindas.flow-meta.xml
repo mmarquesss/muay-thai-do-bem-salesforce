@@ -1,10 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Send_Welcome</name>
-        <label>Enviar Boas Vindas</label>
-        <locationX>50</locationX>
-        <locationY>100</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <connector>
@@ -29,6 +25,16 @@
                 <elementReference>T_Body</elementReference>
             </value>
         </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <label>Enviar Boas Vindas</label>
+        <locationX>50</locationX>
+        <locationY>100</locationY>
+        <name>Send_Welcome</name>
         <nameSegment>emailSimple</nameSegment>
     </actionCalls>
     <apiVersion>62.0</apiVersion>
@@ -600,6 +606,6 @@
     <textTemplates>
         <name>T_Body</name>
         <isViewedAsPlainText>false</isViewedAsPlainText>
-        <text>&lt;div style="background-color:#f3f4f6;padding:24px;font-family:Arial,Helvetica,sans-serif;color:#1f2937;"&gt;&lt;div style="max-width:600px;margin:0 auto;background-color:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;"&gt;&lt;div style="background-color:#111827;padding:24px 28px;border-bottom:4px solid #dc2626;"&gt;&lt;p style="margin:0 0 6px 0;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#f87171;"&gt;Programa Bolsa Aluno&lt;/p&gt;&lt;h1 style="margin:0;font-size:22px;color:#ffffff;"&gt;Muay Thai do Bem&lt;/h1&gt;&lt;/div&gt;&lt;div style="padding:28px;"&gt;&lt;p style="margin:0 0 16px 0;font-size:16px;line-height:1.5;"&gt;Olá, &lt;strong&gt;{!Get_Contact.FirstName}&lt;/strong&gt;!&lt;/p&gt;&lt;p style="margin:0 0 20px 0;font-size:15px;line-height:1.6;color:#374151;"&gt;Muito obrigado por apoiar o &lt;strong&gt;Bolsa Aluno do Muay Thai do Bem&lt;/strong&gt; no plano &lt;strong style="color:#b91c1c;"&gt;{!$Record.Faixa_Nivel__c}&lt;/strong&gt; (&lt;strong&gt;R$ {!$Record.npe03__Amount__c}/mês&lt;/strong&gt;).&lt;/p&gt;&lt;div style="background-color:#fef2f2;border-left:4px solid #dc2626;padding:14px 16px;border-radius:6px;margin-bottom:22px;"&gt;&lt;p style="margin:0;font-size:14px;line-height:1.55;color:#7f1d1d;"&gt;{!F_Msg}&lt;/p&gt;&lt;/div&gt;&lt;div style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:18px;margin-bottom:24px;"&gt;&lt;p style="margin:0 0 10px 0;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:0.8px;color:#111827;"&gt;Contribuição mensal via Pix&lt;/p&gt;&lt;p style="margin:0 0 6px 0;font-size:14px;color:#374151;"&gt;&lt;strong&gt;Tipo de chave:&lt;/strong&gt; {$Setup.MTDB_Configuracao__c.Tipo_Chave_Pix__c}&lt;/p&gt;&lt;p style="margin:0 0 6px 0;font-size:14px;color:#111827;"&gt;&lt;strong&gt;Chave Pix:&lt;/strong&gt; &lt;span style="font-family:monospace;background:#ffffff;padding:3px 8px;border:1px solid #d1d5db;border-radius:4px;"&gt;{$Setup.MTDB_Configuracao__c.Chave_Pix__c}&lt;/span&gt;&lt;/p&gt;&lt;p style="margin:0;font-size:14px;color:#374151;"&gt;&lt;strong&gt;Instituição:&lt;/strong&gt; {$Setup.MTDB_Configuracao__c.Instituicao_Pix__c}&lt;/p&gt;&lt;/div&gt;&lt;p style="margin:0;font-size:14px;line-height:1.6;color:#4b5563;"&gt;Seguimos juntos transformando vidas dentro e fora do tatame.&lt;br/&gt;&lt;strong&gt;Equipe Muay Thai do Bem&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;&lt;div style="background-color:#111827;padding:14px 28px;text-align:center;"&gt;&lt;p style="margin:0;font-size:12px;color:#9ca3af;"&gt;Muay Thai do Bem • Programa Bolsa Aluno&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</text>
+        <text>&lt;div style="background-color:#f3f4f6;padding:24px;font-family:Arial,Helvetica,sans-serif;color:#1f2937;"&gt;&lt;div style="max-width:600px;margin:0 auto;background-color:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;"&gt;&lt;div style="background-color:#111827;padding:24px 28px;border-bottom:4px solid #dc2626;"&gt;&lt;p style="margin:0 0 6px 0;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#f87171;"&gt;Programa Bolsa Aluno&lt;/p&gt;&lt;h1 style="margin:0;font-size:22px;color:#ffffff;"&gt;Muay Thai do Bem&lt;/h1&gt;&lt;/div&gt;&lt;div style="padding:28px;"&gt;&lt;p style="margin:0 0 16px 0;font-size:16px;line-height:1.5;"&gt;Olá, &lt;strong&gt;{!Get_Contact.FirstName}&lt;/strong&gt;!&lt;/p&gt;&lt;p style="margin:0 0 20px 0;font-size:15px;line-height:1.6;color:#374151;"&gt;Muito obrigado por apoiar o &lt;strong&gt;Bolsa Aluno do Muay Thai do Bem&lt;/strong&gt; no plano &lt;strong style="color:#b91c1c;"&gt;{!$Record.Faixa_Nivel__c}&lt;/strong&gt; (&lt;strong&gt;R$ {!$Record.npe03__Amount__c}/mês&lt;/strong&gt;).&lt;/p&gt;&lt;div style="background-color:#fef2f2;border-left:4px solid #dc2626;padding:14px 16px;border-radius:6px;margin-bottom:22px;"&gt;&lt;p style="margin:0;font-size:14px;line-height:1.55;color:#7f1d1d;"&gt;{!F_Msg}&lt;/p&gt;&lt;/div&gt;&lt;div style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:18px;margin-bottom:24px;"&gt;&lt;p style="margin:0 0 10px 0;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:0.8px;color:#111827;"&gt;Contribuição mensal via Pix&lt;/p&gt;&lt;p style="margin:0 0 6px 0;font-size:14px;color:#374151;"&gt;&lt;strong&gt;Tipo de chave:&lt;/strong&gt; {!$Setup.MTDB_Configuracao__c.Tipo_Chave_Pix__c}&lt;/p&gt;&lt;p style="margin:0 0 6px 0;font-size:14px;color:#111827;"&gt;&lt;strong&gt;Chave Pix:&lt;/strong&gt; &lt;span style="font-family:monospace;background:#ffffff;padding:3px 8px;border:1px solid #d1d5db;border-radius:4px;"&gt;{!$Setup.MTDB_Configuracao__c.Chave_Pix__c}&lt;/span&gt;&lt;/p&gt;&lt;p style="margin:0;font-size:14px;color:#374151;"&gt;&lt;strong&gt;Instituição:&lt;/strong&gt; {!$Setup.MTDB_Configuracao__c.Instituicao_Pix__c}&lt;/p&gt;&lt;/div&gt;&lt;p style="margin:0;font-size:14px;line-height:1.6;color:#4b5563;"&gt;Seguimos juntos transformando vidas dentro e fora do tatame.&lt;br/&gt;&lt;strong&gt;Equipe Muay Thai do Bem&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;&lt;div style="background-color:#111827;padding:14px 28px;text-align:center;"&gt;&lt;p style="margin:0;font-size:12px;color:#9ca3af;"&gt;Muay Thai do Bem • Programa Bolsa Aluno&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</text>
     </textTemplates>
 </Flow>
