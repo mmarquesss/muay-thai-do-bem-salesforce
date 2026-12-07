@@ -104,6 +104,10 @@ export default class PortalMtdb extends LightningElement {
       ? `${base}/login?startURL=${encodeURIComponent(`${base}/minha-area`)}`
       : `${base}/minha-area`;
   }
+  /** Página do leilão beneficente (docs/planos/leilao.md). Remover junto com ela. */
+  get urlLeilao() {
+    return `${basePath || ""}/leilao`;
+  }
   get rotuloArea() {
     return isGuest ? "Entrar" : "Minha área";
   }

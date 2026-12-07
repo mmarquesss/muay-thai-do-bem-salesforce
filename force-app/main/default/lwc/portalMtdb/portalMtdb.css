@@ -334,6 +334,16 @@ textarea:focus-visible {
 .acao--doar:hover {
   background: var(--vermelho-escuro) !important;
 }
+/* Leva à página /leilao. Mesmo laranja do plano em destaque do Bolsa Aluno;
+   texto escuro porque branco sobre laranja não passa contraste AA.
+   Remover junto com a página. */
+.acao--leilao {
+  background: var(--laranja) !important;
+  color: var(--tinta) !important;
+}
+.acao--leilao:hover {
+  background: #d9661a !important;
+}
 
 /* ===== Seções ===== */
 .duas-colunas {
