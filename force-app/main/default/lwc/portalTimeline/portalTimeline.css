@@ -1,0 +1,234 @@
+:host {
+  display: block;
+  --vermelho: #e02126;
+  --laranja: #f07620;
+  --azul: #1b3a5c;
+  color: #334155;
+}
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.75rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(var(--vermelho), var(--laranja));
+}
+.marco {
+  position: relative;
+}
+.marco__ponto {
+  position: absolute;
+  left: -1.75rem;
+  top: 1.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--vermelho);
+}
+.post {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(11, 17, 32, 0.06);
+}
+.post__imagem {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+}
+.post__corpo {
+  padding: 1.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.post__meta {
+  margin: 0;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+  color: #64748b;
+  flex-wrap: wrap;
+}
+.post__categoria {
+  background: #fdecec;
+  color: #a3201f;
+  border-radius: 999px;
+  padding: 2px 0.625rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+h3 {
+  margin: 0;
+  font-family: "Poppins", "Lato", sans-serif;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: #0b1120;
+}
+.post__resumo {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.post__conteudo p {
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+}
+.link {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--azul);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.caso {
+  margin-top: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: #fff7f0;
+  border: 1px solid #fbd5b5;
+  border-left: 4px solid var(--laranja);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.caso__chamada {
+  margin: 0;
+  line-height: 1.5;
+}
+.progresso {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.progresso__topo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+.progresso__trilho {
+  height: 12px;
+  border-radius: 999px;
+  background: #fde4cf;
+  overflow: hidden;
+}
+.progresso__barra {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--vermelho), var(--laranja));
+}
+.botao {
+  min-height: 44px;
+  padding: 0.5rem 1.125rem;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  align-self: flex-start;
+}
+.botao--doar {
+  background: var(--vermelho);
+  color: #fff;
+}
+.botao--doar:hover {
+  background: #b91c1c;
+}
+.botao--primario {
+  background: var(--azul);
+  color: #fff;
+}
+.botao--neutro {
+  background: #fff;
+  color: var(--azul);
+  border-color: #cbd5e1;
+}
+.botao:focus-visible,
+.link:focus-visible {
+  outline: 3px solid #145a8a;
+  outline-offset: 2px;
+}
+.pix {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pix__rotulo {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+.pix__chave {
+  margin: 0;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 1.05rem;
+  color: #0b1120;
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+.pix__acoes {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.pix__dica {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.pix__status {
+  margin: 0;
+  min-height: 1.25rem;
+  color: #0b6b53;
+  font-weight: 700;
+}
+.mais {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.vazio {
+  text-align: center;
+  color: #64748b;
+  padding: 2rem;
+}
+@media (max-width: 600px) {
+  .post__corpo {
+    padding: 1rem;
+  }
+  h3 {
+    font-size: 1.2rem;
+  }
+  .botao {
+    align-self: stretch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

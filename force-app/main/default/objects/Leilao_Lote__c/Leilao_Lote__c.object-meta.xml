@@ -11,5 +11,10 @@
         <type>Text</type>
     </nameField>
     <pluralLabel>Lotes do Leilão</pluralLabel>
+    <searchLayouts>
+        <listViewButtons>Abrir_Lances</listViewButtons>
+        <listViewButtons>Fechar_Lances</listViewButtons>
+        <listViewButtons>Limpar_Lances</listViewButtons>
+    </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
 </CustomObject>

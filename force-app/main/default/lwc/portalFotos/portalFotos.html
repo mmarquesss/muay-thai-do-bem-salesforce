@@ -1,0 +1,11 @@
+<template>
+  <div class="faixa" role="group" aria-label="Fotos de momentos do Instituto">
+    <ul class="trilho">
+      <template for:each={fotos} for:item="f">
+        <li key={f.chave} class="foto" aria-hidden={f.oculto}>
+          <img src={f.url} alt={f.alt} width="480" height="480" loading={f.carga} decoding="async" />
+        </li>
+      </template>
+    </ul>
+  </div>
+</template>

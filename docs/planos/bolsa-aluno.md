@@ -175,6 +175,8 @@ Ordem pensada para que cada etapa possa ser testada antes da próxima. Faça tud
 
 ### Fase 4 — Mural de apoiadores e "Meu plano" na Minha área
 
+> O diagnóstico da Minha área e o plano para liberá-la estão em `docs/planos/minha-area.md` (07/12/2026).
+
 - [ ] **4.1 Mural digital (portal público):** método `mural()` em `PortalApoioController`. Ele devolve **somente** `Nome_no_Mural__c` dos Recurring Donations ativos com `Exibir_no_Mural__c = true`, sem valor, sem e-mail e sem plano. Os nomes aparecem numa faixa simples abaixo dos planos.
 - [ ] **4.2 "Meu plano" na Minha área (`portalAreaApoiador`):** plano atual, valor, data de ativação, lista de benefícios (do CMDT), afilhado (só o primeiro nome, se houver) e o botão "Quero mudar de plano". O botão cria uma Task para a captação, sem alterar o plano direto.
 - [ ] **4.3 Badge para redes sociais:** Static Resource com a imagem do badge (Parceiro em diante), com botão de download em "Meu plano".
@@ -213,10 +215,10 @@ public static List<Plano> planos() {
   List<Plano> saida = new List<Plano>();
   for (MTDB_Plano_Doacao__mdt p : [
     SELECT DeveloperName, Rotulo_Portal__c, Valor_Minimo__c, Equivalencia__c,
-           Beneficios__c, Destaque__c, Selo_Destaque__c
+           Beneficios__c, Destaque__c, Selo_Destaque__c, Ordem__c
     FROM MTDB_Plano_Doacao__mdt
     WHERE Ativo__c = true
-    ORDER BY Ordem__c
+    ORDER BY Valor_Minimo__c, Ordem__c
   ]) {
     Plano item = new Plano();
     item.codigo = p.DeveloperName;
@@ -709,6 +711,12 @@ sf project retrieve start -o devmtdb -m "CustomObject:MTDB_Plano_Doacao__mdt" -m
 ```
 
 Use um commit por fase, por exemplo `feat(portal): planos Bolsa Aluno no portal público`.
+
+### 7.1 Ajustes de 07/12/2026 (feitos na branch `feat/leilao-portal`)
+
+- **Ordem dos cartões:** `PortalApoioController.planos()` passou a ordenar por `Valor_Minimo__c` (do menor para o maior), com `Ordem__c` como desempate. `Ordem__c` precisa estar no `SELECT`: sem ele, a org ignorava o `ORDER BY`. O teste `PortalApoioControllerTest` confere a ordem crescente.
+- **Efeito nos cartões:** `portalPlanos.css` ganhou o mesmo destaque ao passar o cursor usado nos lotes do leilão (só em telas com mouse; respeita `prefers-reduced-motion`).
+- **Portal principal:** banner novo e carrossel de fotos na seção Histórias. Detalhes em `docs/planos/leilao.md`, item 2.4e.
 
 ---
 

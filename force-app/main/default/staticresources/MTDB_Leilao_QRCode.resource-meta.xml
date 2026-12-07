@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>image/svg+xml</contentType>
+    <description>QR Code da página /leilao na devmtdb (https://institutoesportivoculturaleeducaci--devmtdb.sandbox.my.site.com/portal/leilao). Se o endereço mudar, gerar outro. Temporário (docs/planos/leilao.md).</description>
+</StaticResource>

@@ -142,28 +142,68 @@ h3 {
 
 /* ===== Abertura (mesmo fundo da abertura do portal) ===== */
 .heroi {
+  /* Celular: texto em cima, no azul; a foto aparece inteira embaixo. */
   max-width: none;
   padding-block: clamp(2.5rem, 8vw, 5rem);
+  padding-bottom: calc(66.7vw - 1.5rem);
   padding-inline: max(var(--respiro), calc((100% - var(--largura)) / 2 + var(--respiro)));
   background:
-    radial-gradient(
-      110% 120% at 100% 0%,
-      rgba(240, 118, 32, 0.35) 0,
-      transparent 55%
-    ),
-    radial-gradient(
-      90% 90% at 0% 100%,
-      rgba(224, 33, 38, 0.3) 0,
-      transparent 60%
-    ),
-    var(--azul);
+    linear-gradient(
+        180deg,
+        #14304e 0,
+        #14304e calc(100% - 66.7vw),
+        rgba(20, 48, 78, 0.55) calc(100% - 50vw),
+        rgba(20, 48, 78, 0) calc(100% - 30vw)
+      )
+      no-repeat,
+    var(--banner) no-repeat center bottom / 100% auto,
+    #14304e;
   color: #fff;
+}
+@media (min-width: 768px) {
+  /* Telas largas: foto inteira à direita, na altura do banner (::before com
+     proporção 3:2); o texto fica no azul à esquerda e um degradê na própria
+     foto funde a borda esquerda com o fundo. */
+  .heroi {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: clamp(24rem, 38vw, 32rem);
+    padding-bottom: clamp(2.5rem, 8vw, 5rem);
+    overflow: hidden;
+    background: #14304e;
+  }
+  .heroi::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    /* -1px: evita um fio da foto aparecer na borda por arredondamento. */
+    margin-left: -1px;
+    aspect-ratio: 3 / 2;
+    background:
+      linear-gradient(
+        90deg,
+        #14304e 0,
+        #14304e 3%,
+        rgba(20, 48, 78, 0.72) 20%,
+        rgba(20, 48, 78, 0.18) 42%,
+        rgba(20, 48, 78, 0) 58%
+      ),
+      var(--banner) no-repeat center / cover;
+  }
 }
 .heroi .sobretitulo {
   color: #f8b27a;
 }
 .heroi h1 {
-  max-width: 20ch;
+  max-width: 16ch;
+  text-shadow: 0 2px 14px rgba(11, 17, 32, 0.45);
   color: #fff;
   font-size: clamp(1.875rem, 4.5vw, 3.25rem);
   line-height: 1.12;
@@ -266,6 +306,31 @@ h3 {
   border-top: 4px solid var(--azul);
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(11, 17, 32, 0.05);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+/* Destaque do lote sob o cursor (só em telas com mouse) ou com foco do teclado. */
+@media (hover: hover) and (pointer: fine) {
+  .lote:hover {
+    z-index: 1;
+    transform: translateY(-8px) scale(1.03);
+    border-top-color: var(--laranja);
+    box-shadow: 0 18px 40px rgba(11, 17, 32, 0.18);
+  }
+  .lote:hover .lote__nome {
+    color: var(--vermelho);
+  }
+}
+.lote:focus-within {
+  z-index: 1;
+  transform: translateY(-8px) scale(1.03);
+  border-top-color: var(--laranja);
+  box-shadow: 0 18px 40px rgba(11, 17, 32, 0.18);
+}
+.lote__nome {
+  transition: color 0.22s ease;
 }
 .lote--meu {
   border: 2px solid var(--laranja);
@@ -336,6 +401,16 @@ h3 {
 .lote__botao:hover {
   background: var(--vermelho-escuro);
 }
+/* Peças principais (Leilao_Lote__c.Principal__c): degradê verde e amarelo.
+   Texto escuro: mantém contraste nas duas pontas do degradê. */
+.lote__botao--principal {
+  background: linear-gradient(100deg, #00963c 0%, #5fbf2a 45%, #fedd00 100%);
+  color: var(--tinta);
+  box-shadow: 0 6px 16px rgba(0, 150, 60, 0.28);
+}
+.lote__botao--principal:hover {
+  background: linear-gradient(100deg, #007f33 0%, #4fae1f 45%, #f2cf00 100%);
+}
 .lote__botao:disabled {
   opacity: 0.6;
   cursor: progress;
@@ -375,8 +450,86 @@ h3 {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
 }
+/* ===== QR Code: leva quem está na plateia direto para esta página ===== */
+.qr {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--azul);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(11, 17, 32, 0.05);
+}
+@media (min-width: 768px) {
+  .qr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+}
+.qr__sub {
+  margin-top: 0.75rem;
+  max-width: 48ch;
+  color: var(--suave);
+  font-size: 1.05rem;
+}
+.qr__passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+.qr__passos li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.4rem;
+  border-radius: 999px;
+  background: #fff7f0;
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: 0.92rem;
+  counter-increment: passo;
+}
+.qr__passos li::before {
+  content: counter(passo);
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+  font: 700 0.8rem "Poppins", sans-serif;
+}
+.qr__codigo {
+  justify-self: center;
+  margin: 0;
+  text-align: center;
+}
+.qr__codigo img {
+  display: block;
+  width: clamp(190px, 24vw, 260px);
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: #fff;
+}
+.qr__codigo figcaption {
+  margin-top: 0.6rem;
+  color: var(--suave);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
 .citacao {
-  margin-top: 1.75rem;
+  max-width: 48rem;
+  margin-top: 1.25rem;
   padding: 1rem 1.25rem;
   background: #fff;
   border: 1px solid var(--borda);
@@ -554,5 +707,6 @@ input:focus-visible {
   * {
     scroll-behavior: auto !important;
     transition: none !important;
+    transform: none !important;
   }
 }

@@ -1,212 +1,169 @@
-# Leilão beneficente — página do portal
+# Leilão Beneficente — Página `/leilao` do Portal MTDB
 
-**Plano de ação para a página `/leilao` do Portal MTDB, na sandbox `devmtdb`.**
-**Evento:** 08/12/2026, durante a apresentação do projeto · **Plano escrito em:** 07/12/2026
+- **Ambiente de execução:** Sandbox `devmtdb`
+- **URL pública:** `https://institutoesportivoculturaleeducaci--devmtdb.sandbox.my.site.com/portal/leilao`
+- **Branch de trabalho:** `feat/leilao-portal` (baseada em `feat/bolsa-aluno-portal` — PR 54)
+- **Data do evento:** 08/12/2026 · **Última atualização do plano:** 07/12/2026
 
-O público escaneia o QR Code do slide, abre a página no celular, vê os 6 lotes com o maior lance de cada um e dá lances sem login. O apresentador encerra o leilão com um clique, a página mostra os vencedores e a equipe cobra por Pix. A estrutura é descartável: depois do acerto, os lances são apagados (seção 8).
+O público escaneia o QR Code projetado no telão, abre `/portal/leilao` no celular sem login, acompanha os 8 lotes em tempo real (atualização a cada 5s) e registra lances. A equipe abre, encerra e limpa os lances pelos botões da guia **Lotes do Leilão** na org; ao encerrar, a página destaca os vencedores para cobrança via Pix. Toda a estrutura de lances é temporária e será removida até **07/01/2027** (LGPD).
 
 ---
 
-## 1. O que a página mostra
+## 1. Estrutura da Página e Lotes
 
-As três telas enviadas viram três seções, nesta ordem:
+### 1.1 Seções da página (`/portal/leilao`)
 
-| Seção | Conteúdo (dos slides) |
-| --- | --- |
-| **Como participar** | "Quatro passos. Um impacto real." 01 Acesse o link · 02 Faça seu lance · 03 Escolha seu lote · 04 Arremate & impacte |
-| **Lotes em destaque** | 6 cartões com nome, descrição, lance mínimo, **maior lance atual**, número de lances e o botão "Dar lance" |
-| **Vídeo em destaque** | Depoimento em vídeo (vertical) + citação "Histórias que inspiram" do Mestre Armando JR |
+| Ordem | Seção | Conteúdo |
+| --- | --- | --- |
+| 1 | **Topo & Hero** | Marca com retorno ao portal, selo de status (`Em breve` / `Lances abertos` / `Leilão encerrado`), chamada principal e banner com a bola e a camisa autografadas pelo Cafu (`MTDB_Leilao_Banner`) |
+| 2 | **Como participar** | 01 Acesse o link · 02 Escolha seu lote · 03 Faça seu lance · 04 Arremate & impacte |
+| 3 | **Lotes em destaque** | 8 cartões responsivos com descrição, lance mínimo ou maior lance atual, primeiro nome do líder, total de lances e modal de lance. Os lotes principais (`Principal__c`) têm botão verde e amarelo; todos os cartões reagem ao cursor |
+| 4 | **QR Code** | Código para a plateia abrir a página no celular (`MTDB_Leilao_QRCode`) |
+| 5 | **Inspiração & Vídeo** | Citação "Histórias que inspiram" (Mestre Armando JR) + bloco condicional "Vídeo em destaque" do Cafu (exibido automaticamente quando `Leilao_URL_Video__c` está preenchido) |
+| 6 | **Integração Portal** | Botão "Leilão beneficente" no hero do `portalMtdb`, link no rodapé e navegação de retorno ao Instituto |
 
-O QR Code do slide 1 não entra na página: ele fica só no slide e aponta para ela.
+*(O QR Code da página aponta para a URL pública acima. Se o endereço do evento mudar, é preciso gerar outro e republicar o site.)*
 
-### Lotes
+### 1.2 Lotes cadastrados na `devmtdb`
 
-| Ordem | Lote | Descrição | Lance mínimo |
+| Ordem | Lote | Descrição atual | Lance mínimo | Status |
+| --- | --- | --- | --- | --- |
+| 1 | BOLA AUTOGRAFADA ★ | Autografada pelo nosso magnifico Cafu | R$ 5.000 | Revisar texto (acento em "magnífico") |
+| 2 | CAMISETA AUTOGRAFADA ★ | Camiseta Autografada pelo nosso magnifica Cafu | R$ 5.000 | Revisar texto ("magnifica" → "magnífico") |
+| 3 | Kimono autografado | Assinado pelo Mestre Armando JR | R$ 500 | Validar nome da peça (Item 2.2) |
+| 4 | Aula particular | 1 hora exclusiva com Mestre Armando JR | R$ 300 | Pronto |
+| 5 | Visita ao Instituto | Tour guiado, foto com a equipe e certificado | R$ 200 | Pronto |
+| 6 | Padrinho por 1 ano | Foto no mural de honra + updates mensais | R$ 1.000 | Validar valor e foto/nome (Item 2.2) |
+| 7 | Kit Muay Thai completo | Luvas, bandagem, protetor e camiseta | R$ 350 | Pronto |
+| 8 | Naming rights de bolsa | Nome associado a um aluno por 1 ano | R$ 2.400 | Pronto |
+
+★ Lote principal (`Principal__c = true`): botão de lance verde e amarelo. Conferido na org em 07/12/2026: 8 lotes ativos, 0 lances, `Leilao_Aberto__c = true` (aberto para testes).
+
+---
+
+## 2. Arquitetura, Concorrência e Modelo de Dados
+
+### 2.1 Fluxo operacional
+1. **Entrada:** QR Code do slide -> `/portal/leilao` -> modal "Dar lance" (valor, nome, WhatsApp, e-mail opcional, aceite LGPD + honeypot anti-robô).
+2. **Trava de concorrência:** `PortalLeilaoController.darLance` aplica `FOR UPDATE` no registro `Leilao_Lote__c`, valida `Leilao_Aberto__c == true`, confere lance mínimo/incremento (R$ 50) e antiflood de 10s por WhatsApp.
+3. **Notificação de lance superado:** Cada lance retorna um UUID (`Codigo__c`) salvo no `localStorage` do navegador (`mtdb-leilao-lances`). O polling de 5s (`PortalLeilaoController.painel`, sem cache) sinaliza na tela se o visitante lidera ou foi superado. E-mail entra apenas como reforço não bloqueante.
+4. **Encerramento:** O botão **Fechar lances** desmarca `Leilao_Aberto__c`, o que fecha novos lances imediatamente no servidor e muda a interface para o modo vencedores.
+
+### 2.2 Objetos e Configurações
+
+- **`Leilao_Lote__c`:** `Name`, `Descricao__c` (Text 255), `Lance_Minimo__c` (Currency), `Ordem__c` (Number 2,0), `Ativo__c` (Checkbox), `Maior_Lance__c` (Currency), `Total_Lances__c` (Number 5,0), `Lider__c` (Text 40 — primeiro nome), `Principal__c` (Checkbox — lote principal, botão verde e amarelo).
+- **`Leilao_Lance__c` (Master-Detail -> `Leilao_Lote__c`):** `Valor__c`, `Nome__c`, `WhatsApp__c`, `Email__c`, `Consentimento_LGPD__c`, `Data_Consentimento__c`, `Versao_Termo__c`, `Codigo__c` (Text 36), `Superado__c` (Checkbox).
+- **`MTDB_Configuracao__c` (Custom Setting):**
+  - `Leilao_Aberto__c` (Checkbox): interruptor ao vivo sem republicar o site.
+  - `Leilao_Incremento__c` (Currency): incremento mínimo (R$ 50).
+  - `Leilao_URL_Video__c` (Text 255): URL do Static Resource `MTDB_Leilao_Video` (se vazio, oculta o player e o anúncio do vídeo do Cafu, exibindo apenas a citação do Mestre Armando JR).
+- **Permissões:** `MTDB_Leilao` (equipe interna, atribuído aos 10 administradores ativos da org) e `MTDB_Leilao_Visitante` (Guest User — acesso exclusivo à classe `PortalLeilaoController`, sem CRUD de objeto).
+
+### 2.3 Operação pela org (app MTDB)
+
+| Onde | O que faz | Por trás |
+| --- | --- | --- |
+| Guia **Lotes do Leilão** → exibição **Todos os lotes** | Lista os lotes com maior lance, líder e total | List view `Todos_os_Lotes` |
+| Botão **Abrir lances** | Abre o leilão (pede confirmação) | Flow `MTDB_Leilao_Abrir_Fechar` (`acao=abrir`) |
+| Botão **Fechar lances** | Encerra o leilão e mostra os vencedores na página | Flow `MTDB_Leilao_Abrir_Fechar` (`acao=fechar`) |
+| Botão **Limpar lances** | Apaga todos os lances e zera os lotes (exige digitar LIMPAR) | Flow `MTDB_Leilao_Limpar_Lances` → `LeilaoAdmin.limparLances` |
+| Guia **Lances do Leilão** → **Todos os lances** | Quem deu lance: nome, WhatsApp, e-mail, valor e lote | List view `Todos_os_Lances` |
+| Registro do lote | Lista relacionada de lances, do maior para o menor | Layout `Layout de Lote do Leilão` |
+
+Alternativas se os botões falharem: *Setup → Custom Settings → MTDB Configuração → Manage* (campo `Leilao_Aberto__c`) e `sf apex run -o devmtdb --file scripts/apex/zerar-leilao.apex`.
+
+---
+
+## 3. Decisões Consolidadas
+
+| # | Tema | Status | Definição |
 | --- | --- | --- | --- |
-| 1 | Kimono autografado | Assinado pelo Mestre Armando JR | R$ 500 |
-| 2 | Aula particular | 1 hora exclusiva com Mestre Armando JR | R$ 300 |
-| 3 | Visita ao Instituto | Tour guiado, foto com a equipe e certificado | R$ 200 |
-| 4 | Padrinho por 1 ano | Foto no mural de honra + updates mensais | R$ 1.000 |
-| 5 | Kit Muay Thai completo | Luvas, bandagem, protetor e camiseta | R$ 350 |
-| 6 | Naming rights de bolsa | Nome associado a um aluno por 1 ano | R$ 2.400 |
+| 1 | Encerramento | **Decidido** | Manual pela equipe, pelo botão **Fechar lances** (grava `Leilao_Aberto__c`) |
+| 2 | Incremento mínimo | **Decidido** | R$ 50 entre lances |
+| 3 | Exibição do líder | **Decidido** | Exibe o primeiro nome no cartão (informado no termo LGPD) |
+| 4 | Identidade visual | **Decidido** | Paleta do portal principal (azul, fundo creme `#fff7f0`, destaque laranja, botões vermelhos >= 48px, Poppins/Lato) |
+| 5 | Bloco Cafu x Mestre Armando | **Resolvido** | Separados visualmente no `portalLeilao`; anúncio do Cafu só aparece quando há `Leilao_URL_Video__c` |
+| 6 | Vídeo do depoimento | **Pendente** | Aguardando arquivo MP4 <= 5 MB para Static Resource `MTDB_Leilao_Video` |
+| 7 | Textos dos lotes | **Pendente** | Confirmar Lote 3 (Kimono vs. peça Muay Thai), Lote 6 (R$ 1.000 vs. R$ 2.400 e foto vs. nome no mural) e corrigir a grafia dos Lotes 1 e 2 |
+| 8 | Lotes principais | **Decidido** | Bola e Camiseta autografadas pelo Cafu vêm primeiro, com botão verde e amarelo |
+| 9 | QR Code | **Decidido** | Fica na própria página, depois dos lotes, além do slide |
 
 ---
 
-## 2. Como funciona
+## 4. Roteiro de Execução por Fases
 
-```
-Slide (QR Code) ──▶ /leilao no celular ──▶ escolhe o lote ──▶ "Dar lance"
-                                                                 │ nome, WhatsApp, e-mail, valor, aceite LGPD
-                                                                 ▼
-                              Apex confere: leilão aberto · valor ≥ maior lance + incremento
-                                                                 │
-                                   grava o lance ──▶ atualiza o lote ──▶ avisa quem foi superado
-                                                                 │
-                    todas as telas abertas atualizam sozinhas a cada 5 segundos
-                                                                 │
-Apresentador desmarca "Leilão aberto" ──▶ página mostra "Encerrado" e os vencedores
-                                                                 │
-Equipe cobra o Pix ──▶ registra a doação na campanha "Leilão beneficente 2026" ──▶ limpeza
-```
-
-**Dois lances ao mesmo tempo no mesmo lote:** o Apex trava o registro do lote (`FOR UPDATE`) antes de comparar os valores. O segundo lance espera o primeiro terminar e é recusado se não superar o novo valor, com a mensagem "Esse valor já foi superado. O maior lance agora é R$ …".
-
-**"Você será notificado se ele for superado":** a página guarda no próprio celular um código dos lances que a pessoa deu e mostra um aviso "Seu lance foi superado" na atualização seguinte. O e-mail é um reforço: se falhar, não bloqueia o lance.
+### Fase 1 — Construção Base (07/12) [CONCLUÍDA]
+- [x] **1.1** Branch `feat/leilao-portal` criada e sincronizada no GitHub (`origin/feat/leilao-portal`).
+- [x] **1.2** Objetos `Leilao_Lote__c` e `Leilao_Lance__c`, campos `Leilao_*` em `MTDB_Configuracao__c` e Permission Set `MTDB_Leilao`.
+- [x] **1.3** Cadastro inicial dos 6 lotes na `devmtdb` com `Leilao_Aberto__c = false`.
+- [x] **1.4** Classe `PortalLeilaoController` (`painel` e `darLance` com `FOR UPDATE`, honeypot, antiflood 10s e validações).
+- [x] **1.5** Testes `PortalLeilaoControllerTest` (11/11 passando na org; 25/25 na suíte do portal).
+- [x] **1.6** LWC `portalLeilao` com polling de 5s e identidade visual harmonizada com o portal principal.
+- [x] **1.7** Página `/leilao` integrada ao `portalMtdb` (botão "Leilão beneficente" no hero e link no rodapé).
+- [x] **1.8** Permission Set `MTDB_Leilao_Visitante` atribuído ao Guest User e site Experience Cloud publicado.
 
 ---
 
-## 3. Modelo de dados
-
-Dois objetos novos, sem ligação com o NPSP, para poderem ser apagados depois sem afetar nada.
-
-### 3.1 `Leilao_Lote__c`
-
-| Campo | Tipo | Uso |
-| --- | --- | --- |
-| `Name` | Text | Nome do lote |
-| `Descricao__c` | Text(255) | Linha abaixo do nome |
-| `Lance_Minimo__c` | Currency | Valor inicial |
-| `Ordem__c` | Number(2,0) | Ordem dos cartões |
-| `Ativo__c` | Checkbox | Esconde o lote sem apagar |
-| `Maior_Lance__c` | Currency | Atualizado pelo Apex a cada lance |
-| `Total_Lances__c` | Number | Atualizado pelo Apex |
-| `Lider__c` | Text(40) | Primeiro nome de quem está à frente (decisão 9.3) |
-
-### 3.2 `Leilao_Lance__c` (filho do lote, Master-Detail)
-
-| Campo | Tipo | Uso |
-| --- | --- | --- |
-| `Lote__c` | Master-Detail | Lote do lance |
-| `Valor__c` | Currency | Valor ofertado |
-| `Nome__c`, `WhatsApp__c`, `Email__c` | Text / Phone / Email | Para cobrar o vencedor |
-| `Consentimento_LGPD__c`, `Data_Consentimento__c`, `Versao_Termo__c` | Checkbox / DateTime / Text | Prova do aceite, no padrão do formulário "Quero apoiar" |
-| `Codigo__c` | Text(36) | Código devolvido ao celular para reconhecer "meus lances" |
-| `Superado__c` | Checkbox | Marcado quando chega um lance maior |
-
-### 3.3 `MTDB_Configuracao__c` (já existe)
-
-| Campo novo | Tipo | Uso |
-| --- | --- | --- |
-| `Leilao_Aberto__c` | Checkbox | O interruptor do apresentador |
-| `Leilao_Incremento__c` | Currency | Diferença mínima entre lances (decisão 9.2). Em branco, vale R$ 50 |
-| `Leilao_URL_Video__c` | Text(255) | Endereço do vídeo. Em branco, a seção mostra só a citação |
-
-**Por que no Custom Setting:** o Apex lê sem consulta e o valor muda em *Setup → Custom Settings → Manage*, na hora, sem publicar o site.
+### Fase 2 — Fechamento Técnico, Conteúdo e Publicação (07/12 — EM ANDAMENTO)
+- [x] **2.1 Separar vídeo do Cafu e citação do Mestre Armando no `portalLeilao`:** exibir título/subtítulo e player do Cafu somente quando `Leilao_URL_Video__c` estiver preenchido, mantendo "Histórias que inspiram" (Mestre Armando JR) independente. Deploy feito na `devmtdb` em 07/12; só entra no ar depois da republicação (2.4).
+- [ ] **2.2 Validar e ajustar textos dos lotes na `devmtdb`** (atualização direta de registro em `Leilao_Lote__c`, sem republicar site):
+  - Lotes 1 e 2: corrigir a grafia das descrições ("magnífico Cafu").
+  - Lote 3: confirmar *"Kimono autografado"* vs. peça de Muay Thai (ex.: calção/luvas).
+  - Lote 6: confirmar lance mínimo de R$ 1.000 (frente aos R$ 2.400/ano do plano Padrinho no portal) e *"Foto no mural de honra"* vs. *"Nome no mural de honra"*.
+- [ ] **2.3 Revisar `MTDB_Configuracao__c` na `devmtdb`:** gravar `Leilao_Incremento__c = 50` (em 07/12 o campo estava vazio) e confirmar se `Chave_Pix__c` deve usar o Pix real durante o evento no lugar do CNPJ de homologação (`00.000.000/0001-91`).
+- [x] **2.4 Republicar o site Experience Cloud (`Portal_MTDB1`)** para refletir o ajuste 2.1 do `portalLeilao`. Republicado em 07/12 e conferido no ar (seção "Histórias que inspiram" independente, bloco do Cafu oculto sem vídeo). **Atenção:** `Leilao_Aberto__c = true` desde 07/12 para testes de lance — limpar e fechar pelos botões **Limpar lances** e **Fechar lances** antes do evento.
+- [x] **2.4b Operação pela org (07/12, deployado na `devmtdb`, falta teste pela tela):** guia **Lances do Leilão** (liberada no permission set `MTDB_Leilao`), exibições de lista **Todos os lotes** e **Todos os lances**, lista relacionada de lances no layout do lote e botões **Abrir lances** / **Fechar lances** na lista de Lotes do Leilão (flow de tela `MTDB_Leilao_Abrir_Fechar`, que grava `MTDB_Configuracao__c.Leilao_Aberto__c`). Zerar lances continua pelo script `scripts/apex/zerar-leilao.apex`.
+- [x] **2.4c Ajustes de 07/12 na página `/leilao` (deployados e republicados na `devmtdb`):** banner com a foto da bola e camisa do Cafu (`MTDB_Leilao_Banner`), efeito de destaque nos cartões de lote, campo `Leilao_Lote__c.Principal__c` (botão verde e amarelo; marcado em Bola e Camiseta autografadas, que passaram a ser os lotes 1 e 2) e seção **QR Code** depois dos lotes (`MTDB_Leilao_QRCode`, aponta para `https://institutoesportivoculturaleeducaci--devmtdb.sandbox.my.site.com/portal/leilao`; se o endereço do evento mudar, gerar outro). Leitura do QR validada por software; falta testar com celular.
+- [x] **2.4d Botão "Limpar lances" na lista de Lotes do Leilão (07/12, deployado na `devmtdb`):** flow de tela `MTDB_Leilao_Limpar_Lances` (mostra quantos lances existem, exige digitar LIMPAR) chamando a classe `LeilaoAdmin.limparLances` (com `LeilaoAdminTest`). Substitui o script `scripts/apex/zerar-leilao.apex` no dia a dia; o script continua como alternativa. Testado só pelos testes Apex; falta um clique real pela tela.
+- [ ] **2.5 Subir vídeo do depoimento (assim que o arquivo chegar):** comprimir MP4 para até 5 MB, criar Static Resource `MTDB_Leilao_Video`, fazer deploy e preencher `/portal/sfsites/c/resource/MTDB_Leilao_Video` em `Leilao_URL_Video__c`.
+- [x] **2.4e Ajustes de 07/12 no portal principal (deployados e republicados na `devmtdb`):** banner novo (`MTDB_Portal_Banner`) no mesmo estilo do leilão, carrossel de fotos na seção Histórias (`portalFotos`, 42 fotos em `MTDB_Fotos_Historias`), frase de espera da linha do tempo removida (`portalTimeline`), cartões dos planos em ordem crescente de valor (`PortalApoioController`) e com o mesmo efeito de destaque dos lotes (`portalPlanos`).
+- [x] **2.6 Commit & Push (07/12):** tudo versionado em `feat/leilao-portal`, menos as fotos do portal (ver seção 6).
 
 ---
 
-## 4. Plano de ação
-
-### Hoje (07/12) — construir
-
-> **Situação em 07/12:** os itens 4.1 a 4.6 e 4.8 a 4.10 estão implantados e publicados na `devmtdb`, testados com um lance real de visitante anônimo e com os dados de teste já apagados. Falta o vídeo (4.7). O leilão está **fechado**.
->
-> Endereço: `https://institutoesportivoculturaleeducaci--devmtdb.sandbox.my.site.com/portal/leilao`
-
-- [x] **4.1 Branch `feat/leilao-portal`** a partir de `feat/bolsa-aluno-portal` (o PR 54 ainda está aberto e a página usa os tokens e o Pix do portal).
-- [x] **4.2 Criar os dois objetos e os campos** das seções 3.1 a 3.3. O acesso da equipe fica num Permission Set novo, **`MTDB_Leilao`**, para não mexer nos três que já existem; atribua a quem for acompanhar os lances. O usuário convidado do site **não** tem acesso de objeto.
-- [x] **4.3 Cadastrar os 6 lotes** da seção 1. Deixar `Leilao_Aberto__c` desmarcado.
-- [x] **4.4 Apex `PortalLeilaoController`** (`without sharing`, como o `PortalApoioController`):
-    - `painel(codigos)`: lotes ativos, maior lance, total de lances, líder, se o leilão está aberto e quais dos lances daquele celular ainda lideram ou foram superados. **Sem cache**, porque é a consulta do "ao vivo".
-    - `darLance(loteId, valor, nome, whatsapp, email, consentimento, armadilha)`: valida, trava o lote, grava o lance, marca o anterior como superado, atualiza o lote e devolve o `Codigo__c`.
-    - Proteções reaproveitadas do `ApoiadorService`: campo-armadilha contra robô, validação de WhatsApp e e-mail, consentimento obrigatório. Antiflood de 10 segundos por WhatsApp.
-- [x] **4.5 Apex `PortalLeilaoControllerTest`:** lance válido, abaixo do mínimo, abaixo do incremento, leilão fechado, sem consentimento, robô, e o segundo lance marcando o primeiro como superado.
-- [x] **4.6 LWC `portalLeilao`** (`isExposed = true`, alvo `lightningCommunity__Page`): as três seções, o formulário de lance em janela sobre o cartão, atualização a cada 5 segundos (pausa com a aba oculta) e o estado "Encerrado" com os vencedores.
-- [ ] **4.7 Vídeo:** comprimir o depoimento para MP4 de até 5 MB, subir como Static Resource `MTDB_Leilao_Video` e gravar o endereço dele em `Leilao_URL_Video__c`. Assim não é preciso liberar domínio externo no site.
-- [x] **4.8 Página `/leilao` no site**, com o componente `portalLeilao` e acesso público. As duas páginas estão ligadas: o `portalMtdb` tem o botão "Leilão beneficente" na abertura e um link no rodapé, e a página do leilão volta ao portal pela marca e por "Conhecer o Instituto".
-- [x] **4.9 Liberar a classe para o visitante:** Permission Set `MTDB_Leilao_Visitante` (só o acesso à classe `PortalLeilaoController`) atribuído ao usuário convidado do site.
-- [x] **4.10 Publicar o site.** Mudanças no componente só aparecem depois de publicar de novo; abrir e fechar o leilão não precisa de publicação.
-
-**Pronto quando:** em duas janelas anônimas, um lance dado numa aparece na outra em até 5 segundos, e um lance menor que o atual é recusado com mensagem clara.
-
-### Amanhã (08/12), antes do evento — ensaiar
-
-- [ ] **4.11 Gerar o QR Code definitivo** com o endereço publicado da página e trocar o do slide 1, que é só ilustrativo. Testar a leitura a partir do telão, da distância da plateia.
-- [ ] **4.12 Ensaio com 3 celulares** (Wi-Fi do local e 4G): lances simultâneos no mesmo lote, aviso de superado, encerramento.
-- [ ] **4.13 Zerar os lances de teste:** apagar os `Leilao_Lance__c` e limpar `Maior_Lance__c`, `Total_Lances__c` e `Lider__c` dos lotes.
-- [ ] **4.14 Deixar aberta a tela do interruptor** (`MTDB_Configuracao__c` → Manage) no computador de quem vai encerrar.
-- [ ] **4.15 Plano B combinado:** se a página falhar, os lances seguem por braço levantado, anotados por uma pessoa da equipe. O slide dos lotes continua valendo.
-
-### Durante o evento
-
-- [ ] **4.16** Marcar `Leilao_Aberto__c` ao mostrar o slide do QR Code.
-- [ ] **4.17** Projetar a própria página `/leilao` para a plateia acompanhar os valores.
-- [ ] **4.18** Desmarcar `Leilao_Aberto__c` para encerrar. A página passa a mostrar os vencedores.
-
-### Depois do evento
-
-- [ ] **4.19 Cobrar os vencedores** pelo WhatsApp com o Pix do Instituto.
-- [ ] **4.20 Registrar cada arremate pago** como doação (Contact + Opportunity) na campanha **"Leilão beneficente 2026"**, que já existe na org.
-- [ ] **4.21 Lotes com entrega:** Task para a equipe por lote (kimono, aula, visita, kit). "Padrinho por 1 ano" e "Naming rights" seguem o processo do Bolsa Aluno (vincular afilhado, updates mensais).
-- [ ] **4.22 Limpeza** (seção 8).
+### Fase 3 — Pré-Evento e Ensaio Geral (08/12 — Antes da Apresentação)
+- [ ] **3.1 QR Code:** testar com celular a leitura do QR Code da página (seção depois dos lotes) no telão, à distância da plateia. Se também for usado no slide 1, copiar o mesmo código (`MTDB_Leilao_QRCode.svg`).
+- [ ] **3.2 Ensaio com 3 celulares (Wi-Fi do local + 4G):** clicar em **Abrir lances**, testar lances simultâneos no mesmo lote, recusa abaixo do incremento, aviso de "Seu lance foi superado" em até 5s e encerramento (**Fechar lances**). É também o primeiro teste real dos três botões pela tela.
+- [ ] **3.3 Zerar dados do ensaio:** botão **Limpar lances** (digitar LIMPAR). Alternativa: `sf apex run -o devmtdb --file scripts/apex/zerar-leilao.apex`.
+- [ ] **3.4 Posição de comando:** deixar aberta a guia **Lotes do Leilão** (exibição **Todos os lotes**) no computador de operação, com o leilão fechado e `0` lances em `/portal/leilao`.
+- [ ] **3.5 Alinhar Plano B com a equipe:** em caso de falha de rede local, conduzir lances por braço levantado com apoio do slide dos lotes e 1 pessoa responsável por anotar lote, valor, nome e WhatsApp.
 
 ---
 
-## 5. Aparência
-
-A página usa a mesma base de cores do portal principal, para as duas ficarem harmônicas (a primeira versão seguia o preto e dourado dos slides e foi trocada em 07/12).
-
-- Abertura com o mesmo fundo azul da abertura do portal; topo branco e rodapé azul.
-- Lotes em cartões brancos com borda superior azul, sobre o creme da seção de doações (`#fff7f0`), como os planos do Bolsa Aluno. O lote em que a pessoa lidera ganha a borda laranja do plano em destaque.
-- Botões vermelhos; no portal, o botão "Leilão beneficente" é laranja com texto escuro.
-- Títulos em Poppins, texto em Lato. 1 coluna no celular, 2 no tablet, 3 no desktop.
-- A página será usada quase só no celular: botões com no mínimo 48 px de altura e o valor do maior lance em destaque.
+### Fase 4 — Operação Ao Vivo (08/12 — Durante o Evento)
+- [ ] **4.1 Abrir lances:** clicar em **Abrir lances** ao exibir o QR Code.
+- [ ] **4.2 Telão ao vivo:** projetar `/portal/leilao` para acompanhamento dos lances pela plateia.
+- [ ] **4.3 Encerrar leilão:** clicar em **Fechar lances**; anunciar os vencedores na tela.
 
 ---
 
-## 6. Testes de aceite
-
-| # | Cenário | Resultado esperado |
-| --- | --- | --- |
-| 1 | Abre `/leilao` no celular (390 px) | Três seções, 6 lotes empilhados, sem rolagem horizontal |
-| 2 | Lance de R$ 500 no Kimono, sem lances anteriores | Aceito; cartão mostra "Maior lance: R$ 500 · 1 lance" |
-| 3 | Lance de R$ 400 no Kimono | Recusado: abaixo do mínimo |
-| 4 | Lance igual ao atual, ou menor que atual + incremento | Recusado, informando o valor mínimo aceito |
-| 5 | Dois celulares enviam o mesmo valor juntos | Só um é aceito; o outro recebe "já foi superado" |
-| 6 | Segundo celular supera o primeiro | O primeiro vê "Seu lance foi superado" em até 5 segundos |
-| 7 | Envio sem marcar o consentimento | Recusado |
-| 8 | Leilão fechado | Botões desabilitados; "Encerrado" e vencedores na tela |
-| 9 | Lance com `Leilao_Aberto__c` desmarcado, chamando o Apex direto | Recusado no servidor |
+### Fase 5 — Pós-Evento, CRM e Limpeza LGPD (09/12/2026 até 07/01/2027)
+- [ ] **5.1 Cobrança:** contatar vencedores via WhatsApp com o Pix oficial do Instituto (acionar 2o colocado registrado em `Leilao_Lance__c` se houver desistência).
+- [ ] **5.2 Registro no CRM (NPSP):** registrar `Contact` + `Opportunity` pagos na campanha ativa **`Leilão beneficente 2026`** (`7018800001YZxZGAA1`).
+- [ ] **5.3 Entregas:** criar `Task` por lote (Lotes 1, 2, 3, 4, 5 e 7) e incluir vencedores dos Lotes 6 e 8 no fluxo do Bolsa Aluno.
+- [ ] **5.4 Limpeza LGPD (até 07/01/2027):** exportar CSV temporário fora do Git, apagar `Leilao_Lance__c` e `Leilao_Lote__c`, remover entradas de `portalMtdb`, página `/leilao`, LWC `portalLeilao`, classes `PortalLeilaoController*` e `LeilaoAdmin*`, flows `MTDB_Leilao_*`, Permission Sets `MTDB_Leilao*`, guias, recursos estáticos `MTDB_Leilao_*` e campos `Leilao_*` de `MTDB_Configuracao__c`.
 
 ---
 
-## 7. Riscos
+## 5. Testes de Aceite e Riscos
 
-| Risco | Como reduzir |
-| --- | --- |
-| Prazo de um dia | Escopo fechado nas seções 1 a 4; nada de login, pagamento on-line ou painel separado |
-| Evento rodando numa **sandbox** | Não atualizar a sandbox até a limpeza; o endereço é longo, por isso o acesso é só por QR Code |
-| Wi-Fi do local | Ensaio no local (4.12) e plano B (4.15) |
-| Lance falso ou de brincadeira | WhatsApp obrigatório; a equipe confirma o vencedor antes de anunciar; o segundo colocado fica registrado |
-| E-mail de "superado" cair no spam | O aviso principal é o da própria página |
-| Vídeo maior que 5 MB | Comprimir (4.7); se não couber, hospedar como vídeo não listado e liberar o domínio no site |
+### Cenários de aceite validados
+1. Mobile (390 px) em 1 coluna sem scroll horizontal e botões >= 48 px.
+2. Primeiro lance >= mínimo aceito; abaixo do mínimo ou abaixo de `atual + R$ 50` recusado.
+3. Concorrência (`FOR UPDATE`): lances simultâneos de mesmo valor aceitam apenas o primeiro.
+4. Alerta "Seu lance foi superado" exibido em até 5s no navegador superado.
+5. Bloqueio sem aceite LGPD e bloqueio server-side quando `Leilao_Aberto__c = false`.
 
----
-
-## 8. Limpeza e LGPD
-
-Os lances têm nome, WhatsApp e e-mail, coletados só para este leilão.
-
-- O texto de aceite do formulário diz isso: uso apenas para o leilão e contato com o vencedor, e exclusão em até 30 dias.
-- **Até 07/01/2027:** exportar os lances para CSV (guardado fora do Git), conferir que os arremates pagos viraram doações no CRM e apagar todos os `Leilao_Lance__c`.
-- **Em seguida:** tirar do `portalMtdb` o botão e o link do leilão (`urlLeilao` e `.acao--leilao`), tirar a página do site e apagar os objetos `Leilao_Lote__c` e `Leilao_Lance__c`, o LWC, as duas classes, os Permission Sets `MTDB_Leilao` e `MTDB_Leilao_Visitante`, a aba e os três campos `Leilao_*` do Custom Setting.
-- Os vencedores continuam no CRM como doadores, pela doação registrada, e não pelos dados do lance.
+### Mitigação de riscos
+- **Sandbox `devmtdb`:** não executar refresh até concluir a Fase 5; entrada do público apenas via QR Code.
+- **Vídeo > 5 MB:** comprimir via `ffmpeg`; se indisponível a tempo, manter `Leilao_URL_Video__c` vazio (a página exibe apenas "Histórias que inspiram" do Mestre Armando JR sem quebra visual).
 
 ---
 
-## 9. Decisões
+## 6. Fotos fora do repositório
 
-| # | Tema | Opções | Recomendação |
-| --- | --- | --- | --- |
-| 9.1 | Encerramento | Manual pelo apresentador · horário fixo | **Decidido: manual.** Acompanha o ritmo da apresentação |
-| 9.2 | Incremento mínimo | R$ 10 · R$ 50 · R$ 100 | **Decidido: R$ 50.** Os lotes vão de R$ 200 a R$ 2.400 |
-| 9.3 | Mostrar quem lidera | Primeiro nome · só o valor | **Decidido: primeiro nome**, avisado no aceite. Anima a disputa no telão |
-| 9.4 | Aparência | Preto e dourado dos slides · cores do portal | **Decidido: cores do portal** (seção 5) |
-| 9.5 | Arquivo do vídeo | — | **Em aberto.** Falta o arquivo do depoimento (item 4.7) |
+O repositório no GitHub é **público**. Por isso dois recursos estáticos estão na org `devmtdb`, mas **não foram enviados ao GitHub**: `MTDB_Portal_Banner` (colagem do banner do portal) e `MTDB_Fotos_Historias` (42 fotos do carrossel). Ambos mostram rostos de alunos, a maioria crianças.
 
-### Pontos dos slides para conferir antes de apresentar
-
-- **Slide do vídeo:** o subtítulo anuncia o depoimento do Cafu, mas a citação abaixo é assinada pelo Mestre Armando JR. Vale deixar claro na tela de quem é cada coisa.
-- **"Padrinho por 1 ano" por R$ 1.000:** o plano Padrinho do Bolsa Aluno custa R$ 200 por mês, ou R$ 2.400 por ano, o mesmo valor do lote "Naming rights". O lance mínimo de R$ 1.000 fica abaixo do plano que já está no portal.
-- **"Foto no mural de honra":** o mural previsto no Bolsa Aluno mostra só o nome. Confirmar se haverá foto.
-- **"Kimono autografado":** confirmar o nome da peça, já que o Muay Thai usa calção.
+- Os arquivos continuam na pasta local `force-app/main/default/staticresources/`, sem versionamento.
+- Efeito: quem clonar o repositório não consegue fazer deploy de `portalMtdb` e `portalFotos` sem esses dois recursos.
+- Decisão pendente: publicar as fotos no GitHub (com autorização de uso de imagem), tornar o repositório privado ou manter como está.

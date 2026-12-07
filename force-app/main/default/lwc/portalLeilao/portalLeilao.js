@@ -2,6 +2,8 @@ import { LightningElement } from "lwc";
 import buscarPainel from "@salesforce/apex/PortalLeilaoController.painel";
 import darLance from "@salesforce/apex/PortalLeilaoController.darLance";
 import ICONE from "@salesforce/resourceUrl/MTDB_Icone";
+import BANNER from "@salesforce/resourceUrl/MTDB_Leilao_Banner";
+import QRCODE from "@salesforce/resourceUrl/MTDB_Leilao_QRCode";
 import basePath from "@salesforce/community/basePath";
 
 const INTERVALO_MS = 5000;
@@ -38,6 +40,9 @@ function gravar(chave, valor) {
  */
 export default class PortalLeilao extends LightningElement {
   icone = ICONE;
+  qrcode = QRCODE;
+  // Foto do banner (bola e camisa autografadas); o CSS lê em var(--banner).
+  estiloHeroi = `--banner: url("${BANNER}")`;
   lotes = [];
   aberto = false;
   carregou = false;
@@ -122,6 +127,7 @@ export default class PortalLeilao extends LightningElement {
         detalhe,
         selo,
         classe: lidero ? "lote lote--meu" : "lote",
+        classeBotao: l.principal ? "lote__botao lote__botao--principal" : "lote__botao",
         classeSelo: lidero ? "lote__selo" : "lote__selo lote__selo--alerta",
         resumo: temLance
           ? `Maior lance: ${REAIS.format(l.maiorLance)}`

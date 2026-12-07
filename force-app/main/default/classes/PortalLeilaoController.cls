@@ -30,6 +30,8 @@ public without sharing class PortalLeilaoController {
     @AuraEnabled
     public String descricao;
     @AuraEnabled
+    public Boolean principal;
+    @AuraEnabled
     public Decimal lanceMinimo;
     @AuraEnabled
     public Decimal maiorLance;
@@ -97,7 +99,8 @@ public without sharing class PortalLeilaoController {
         Lance_Minimo__c,
         Maior_Lance__c,
         Total_Lances__c,
-        Lider__c
+        Lider__c,
+        Principal__c
       FROM Leilao_Lote__c
       WHERE Ativo__c = TRUE
       ORDER BY Ordem__c NULLS LAST, Name
@@ -107,6 +110,7 @@ public without sharing class PortalLeilaoController {
       item.id = l.Id;
       item.nome = l.Name;
       item.descricao = l.Descricao__c;
+      item.principal = l.Principal__c;
       item.lanceMinimo = l.Lance_Minimo__c;
       item.maiorLance = l.Maior_Lance__c;
       item.totalLances = l.Total_Lances__c == null

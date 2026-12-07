@@ -2,6 +2,7 @@ import { LightningElement, api, wire } from "lwc";
 import configuracao from "@salesforce/apex/PortalApoioController.configuracao";
 import historias from "@salesforce/apex/PortalApoioController.historias";
 import ICONE from "@salesforce/resourceUrl/MTDB_Icone";
+import BANNER from "@salesforce/resourceUrl/MTDB_Portal_Banner";
 import registrar from "@salesforce/apex/PortalApoioController.registrarManifestacao";
 import isGuest from "@salesforce/user/isGuest";
 import basePath from "@salesforce/community/basePath";
@@ -36,6 +37,7 @@ export default class PortalMtdb extends LightningElement {
   @api urlQrCode = "";
   @api instituicaoPix = "";
   icone = ICONE;
+  banner = BANNER;
   config;
   listaHistorias = [];
   planoEscolhido;

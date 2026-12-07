@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Principal__c</fullName>
+    <description>Marque nas peças principais do leilão: o botão de lance aparece em verde e amarelo na página /leilao.</description>
+    <label>Lote principal</label>
+    <defaultValue>false</defaultValue>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

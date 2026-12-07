@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Limpar</name>
+        <label>Limpar lances</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <actionName>LeilaoAdmin</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Tela_Pronto</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Tela_Erro</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Conta_Lances</name>
+        <label>Conta lances</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>totalLances</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Busca_Lances</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Tela_Confirmar</targetReference>
+        </connector>
+    </assignments>
+    <description>Apaga todos os lances do leilão e zera os lotes, depois de uma confirmação digitada. Chamado pelo botão "Limpar lances" da lista de Lotes do Leilão; o trabalho é feito pela classe LeilaoAdmin. Temporário (docs/planos/leilao.md).</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>EstadoAtual</name>
+        <dataType>String</dataType>
+        <expression>IF({!Busca_Config.Leilao_Aberto__c}, &quot;ABERTOS&quot;, &quot;FECHADOS&quot;)</expression>
+    </formulas>
+    <interviewLabel>Leilão: limpar lances {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>MTDB Leilão: limpar lances</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Busca_Config</name>
+        <label>Busca configuração</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Busca_Lances</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SetupOwnerId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Organization.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>MTDB_Configuracao__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Busca_Lances</name>
+        <label>Busca lances</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Conta_Lances</targetReference>
+        </connector>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Leilao_Lance__c</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Tela_Confirmar</name>
+        <label>Limpar lances</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Limpar</targetReference>
+        </connector>
+        <fields>
+            <name>Txt_Aviso</name>
+            <fieldText>&lt;p&gt;Existem &lt;strong&gt;{!totalLances} lances&lt;/strong&gt; registrados e os lances estão &lt;strong&gt;{!EstadoAtual}&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;Ao confirmar, &lt;strong&gt;todos os lances são apagados&lt;/strong&gt; e todos os lotes voltam ao lance mínimo, sem líder. Isso inclui lances de convidados, se o leilão já começou.&lt;/p&gt;&lt;p&gt;Para desistir, feche esta página ou use o botão Voltar do navegador.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Confirmacao</name>
+            <dataType>String</dataType>
+            <fieldText>Para confirmar, digite LIMPAR</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Digite a palavra LIMPAR para confirmar.&lt;/p&gt;</errorMessage>
+                <formulaExpression>UPPER(TRIM({!Confirmacao})) = &quot;LIMPAR&quot;</formulaExpression>
+            </validationRule>
+        </fields>
+        <nextOrFinishButtonLabel>Apagar todos os lances</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Tela_Erro</name>
+        <label>Não foi possível limpar</label>
+        <locationX>440</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Txt_Erro</name>
+            <fieldText>&lt;p&gt;Os lances &lt;strong&gt;não&lt;/strong&gt; foram apagados.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Voltar aos lotes</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Tela_Pronto</name>
+        <label>Pronto</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Txt_Pronto</name>
+            <fieldText>&lt;p&gt;Pronto: {!totalLances} lances apagados e lotes zerados.&lt;/p&gt;&lt;p&gt;Os lances continuam &lt;strong&gt;{!EstadoAtual}&lt;/strong&gt;; use Abrir lances ou Fechar lances para mudar.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Voltar aos lotes</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Busca_Config</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>totalLances</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+</Flow>

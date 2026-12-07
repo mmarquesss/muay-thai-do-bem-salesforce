@@ -1,0 +1,62 @@
+/*
+ * Carrossel de fotos da seção Histórias. Todas as fotos são quadradas e do
+ * mesmo tamanho; o trilho desliza sozinho e pausa com o mouse em cima.
+ */
+:host {
+  --lado: clamp(132px, 17vw, 196px);
+  --vao: 0.75rem;
+  display: block;
+  margin: 1.5rem 0 2rem;
+}
+.faixa {
+  overflow: hidden;
+  /* Esmaece as pontas para as fotos entrarem e saírem suavemente. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.trilho {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  animation: deslizar 170s linear infinite;
+}
+.faixa:hover .trilho {
+  animation-play-state: paused;
+}
+.foto {
+  flex: none;
+  width: var(--lado);
+  height: var(--lado);
+  /* margem (e não gap): as duas metades do trilho ficam idênticas e o laço
+     de -50% não dá salto. */
+  margin-right: var(--vao);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e2e8f0;
+  box-shadow: 0 2px 12px rgba(11, 17, 32, 0.08);
+}
+.foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@keyframes deslizar {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Movimento reduzido: sem deslizar; a pessoa rola a faixa com o dedo/mouse. */
+@media (prefers-reduced-motion: reduce) {
+  .faixa {
+    overflow-x: auto;
+  }
+  .trilho {
+    animation: none;
+  }
+}

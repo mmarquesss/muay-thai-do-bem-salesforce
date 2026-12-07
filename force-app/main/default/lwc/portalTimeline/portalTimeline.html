@@ -1,0 +1,69 @@
+<template>
+  <template lwc:if={vazio}>
+    <!-- Sem histórias cadastradas: não mostra nada (o carrossel de fotos fica sozinho). -->
+  </template>
+  <template lwc:else>
+    <ol class="timeline">
+      <template for:each={visiveis} for:item="h">
+        <li key={h.id} class="marco">
+          <span class="marco__ponto" aria-hidden="true"></span>
+          <article class="post" aria-labelledby={h.idTitulo}>
+            <template lwc:if={h.imagemUrl}>
+              <img class="post__imagem" src={h.imagemUrl} alt={h.textoAlternativo} loading="lazy" />
+            </template>
+            <div class="post__corpo">
+              <p class="post__meta">
+                <span class="post__categoria">{h.categoria}</span>
+                <time datetime={h.dataPublicacao}>{h.dataTexto}</time>
+              </p>
+              <h3 id={h.idTitulo}>{h.titulo}</h3>
+              <template lwc:if={h.resumo}><p class="post__resumo">{h.resumo}</p></template>
+              <template lwc:if={h.temConteudo}>
+                <template lwc:if={h.aberto}>
+                  <div class="post__conteudo">
+                    <template for:each={h.paragrafos} for:item="p">
+                      <p key={p.chave}>{p.texto}</p>
+                    </template>
+                  </div>
+                </template>
+                <button type="button" class="link" data-id={h.id} aria-expanded={h.ariaAberto} onclick={alternarTexto}>{h.rotuloLer}</button>
+              </template>
+
+              <template lwc:if={h.pedeDoacao}>
+                <section class="caso" aria-label={h.rotuloCaso}>
+                  <p class="caso__chamada"><strong>Este caso precisa de ajuda.</strong> {h.chamadaDoacao}</p>
+                  <template lwc:if={h.temMeta}>
+                    <div class="progresso">
+                      <div class="progresso__topo"><span>{h.arrecadadoTexto} de {h.metaTexto}</span><strong>{h.pctTexto}</strong></div>
+                      <div class="progresso__trilho" role="progressbar" aria-label={h.rotuloProgresso} aria-valuemin="0" aria-valuemax="100" aria-valuenow={h.pct}>
+                        <div class="progresso__barra" style={h.estiloProgresso}></div>
+                      </div>
+                    </div>
+                  </template>
+                  <template lwc:if={h.doando}>
+                    <div class="pix" data-id="pix">
+                      <p class="pix__rotulo">Chave Pix para este caso</p>
+                      <p class="pix__chave" data-id="chave">{h.chavePixTexto}</p>
+                      <div class="pix__acoes">
+                        <button type="button" class="botao botao--primario" data-id={h.id} onclick={copiar}>Copiar chave Pix</button>
+                        <button type="button" class="botao botao--neutro" onclick={avisar}>Avise que doou</button>
+                      </div>
+                      <p class="pix__dica">Na descrição do Pix, escreva <strong>{h.codigo}</strong> para a doação ir para este caso.</p>
+                      <p class="pix__status" role="status" aria-live="polite" data-id="status">{h.status}</p>
+                    </div>
+                  </template>
+                  <template lwc:else>
+                    <button type="button" class="botao botao--doar" data-id={h.id} onclick={abrirDoacao}>Faça uma doação para este caso</button>
+                  </template>
+                </section>
+              </template>
+            </div>
+          </article>
+        </li>
+      </template>
+    </ol>
+    <template lwc:if={temMais}>
+      <div class="mais"><button type="button" class="botao botao--neutro" onclick={verMais}>Ver mais histórias</button></div>
+    </template>
+  </template>
+</template>

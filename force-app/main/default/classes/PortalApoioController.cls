@@ -26,10 +26,12 @@ public without sharing class PortalApoioController {
     List<Plano> saida = new List<Plano>();
     for (MTDB_Plano_Doacao__mdt p : [
       SELECT DeveloperName, Rotulo_Portal__c, Valor_Minimo__c, Equivalencia__c,
-             Beneficios__c, Destaque__c, Selo_Destaque__c
+             Beneficios__c, Destaque__c, Selo_Destaque__c, Ordem__c
       FROM MTDB_Plano_Doacao__mdt
       WHERE Ativo__c = true
-      ORDER BY Ordem__c
+      // Do menor para o maior valor; Ordem__c só desempata. Ordem__c precisa
+      // estar no SELECT: sem ele a org devolvia os planos por nome.
+      ORDER BY Valor_Minimo__c, Ordem__c
     ]) {
       Plano item = new Plano();
       item.codigo = p.DeveloperName;

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Todos_os_Lotes</fullName>
+    <columns>Ordem__c</columns>
+    <columns>NAME</columns>
+    <columns>Lance_Minimo__c</columns>
+    <columns>Maior_Lance__c</columns>
+    <columns>Lider__c</columns>
+    <columns>Total_Lances__c</columns>
+    <columns>Principal__c</columns>
+    <columns>Ativo__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Todos os lotes</label>
+</ListView>

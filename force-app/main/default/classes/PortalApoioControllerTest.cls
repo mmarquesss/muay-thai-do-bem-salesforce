@@ -5,7 +5,13 @@ private class PortalApoioControllerTest {
     List<PortalApoioController.Plano> lista = PortalApoioController.planos();
     Assert.areEqual(4, lista.size(), 'Devem existir os 4 planos ativos do Bolsa Aluno.');
     Assert.areEqual('Apoiador', lista[0].codigo);
-    Assert.areEqual('Padrinho', lista[1].codigo);
+    // Do menor para o maior valor mensal.
+    for (Integer i = 1; i < lista.size(); i++) {
+      Assert.isTrue(
+        lista[i - 1].valor <= lista[i].valor,
+        'Os planos devem vir em ordem crescente de valor.'
+      );
+    }
     Assert.isNotNull(lista[1].rotulo);
     Assert.isTrue(lista[3].destaque);
     Assert.areEqual('Mais popular', lista[3].selo);

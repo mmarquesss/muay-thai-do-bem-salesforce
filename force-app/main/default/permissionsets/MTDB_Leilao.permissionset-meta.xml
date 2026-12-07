@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>LeilaoAdmin</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Equipe interna: gerencia lotes e lances do leilão beneficente de 08/12/2026. Temporário (docs/planos/leilao.md).</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Leilao_Lote__c.Principal__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
         <field>Leilao_Lote__c.Ativo__c</field>
@@ -81,6 +90,10 @@
         <object>Leilao_Lote__c</object>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
+    <tabSettings>
+        <tab>Leilao_Lance__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
     <tabSettings>
         <tab>Leilao_Lote__c</tab>
         <visibility>Visible</visibility>

@@ -11,7 +11,7 @@
     </header>
 
     <main>
-      <section class="conteudo heroi" aria-labelledby="t-leilao">
+      <section class="conteudo heroi" style={estiloHeroi} aria-labelledby="t-leilao">
         <p class="sobretitulo">Leilão beneficente</p>
         <h1 id="t-leilao">Arremate e transforme uma vida</h1>
         <p class="heroi__texto">100% do valor arrecadado vai para o Instituto Muay Thai do Bem.</p>
@@ -68,7 +68,7 @@
                   <p class="lote__valor">{l.valorTexto}</p>
                   <p class="lote__detalhe">{l.detalhe}</p>
                   <template lwc:if={aberto}>
-                    <button type="button" class="lote__botao" data-id={l.id} onclick={abrirLance}>
+                    <button type="button" class={l.classeBotao} data-id={l.id} onclick={abrirLance}>
                       Dar lance a partir de {l.proximoTexto}
                     </button>
                   </template>
@@ -85,24 +85,52 @@
         </div>
       </section>
 
-      <section class="conteudo secao video" aria-labelledby="t-video">
-        <div class="video__texto">
-          <h2 id="t-video">Vídeo em destaque</h2>
-          <p class="secao__sub">Confira o depoimento do nosso capitão do Penta, Cafu.</p>
-          <figure class="citacao">
-            <p class="sobretitulo">Histórias que inspiram</p>
-            <blockquote>“O esporte foi o caminho que transformou minha vida e me inspirou a transformar a de outros.”</blockquote>
-            <figcaption><strong>Mestre Armando JR</strong> · Fundador &amp; Educador Social</figcaption>
+      <section class="conteudo secao" aria-labelledby="t-qrcode">
+        <div class="qr">
+          <div class="qr__texto">
+            <p class="sobretitulo">Participe pelo celular</p>
+            <h2 id="t-qrcode">Aponte a câmera e dê o seu lance</h2>
+            <p class="qr__sub">
+              Abra a câmera do celular, aponte para o QR Code e toque no link que aparecer. Você cai direto nesta página,
+              pronto para escolher um lote.
+            </p>
+            <ol class="qr__passos">
+              <li>Escaneie o código</li>
+              <li>Escolha o lote</li>
+              <li>Confirme o seu lance</li>
+            </ol>
+          </div>
+          <figure class="qr__codigo">
+            <img src={qrcode} alt="QR Code que abre a página do leilão beneficente" width="260" height="260" />
+            <figcaption>Leilão beneficente · Muay Thai do Bem</figcaption>
           </figure>
         </div>
-        <template lwc:if={urlVideo}>
-          <div class="video__moldura">
-            <video controls playsinline preload="metadata" src={urlVideo}>
-              Seu navegador não reproduz este vídeo.
-            </video>
-          </div>
-        </template>
       </section>
+
+      <section class="conteudo secao" aria-labelledby="t-inspira">
+        <h2 id="t-inspira">Histórias que inspiram</h2>
+        <figure class="citacao">
+          <blockquote>“O esporte foi o caminho que transformou minha vida e me inspirou a transformar a de outros.”</blockquote>
+          <figcaption><strong>Mestre Armando JR</strong> · Fundador &amp; Educador Social</figcaption>
+        </figure>
+      </section>
+
+      <!-- O anúncio do vídeo só aparece quando há vídeo (Leilao_URL_Video__c). -->
+      <template lwc:if={urlVideo}>
+        <section class="faixa" aria-labelledby="t-video">
+          <div class="conteudo secao video">
+            <div class="video__texto">
+              <h2 id="t-video">Vídeo em destaque</h2>
+              <p class="secao__sub">Confira o depoimento do nosso capitão do Penta, Cafu.</p>
+            </div>
+            <div class="video__moldura">
+              <video controls playsinline preload="metadata" src={urlVideo}>
+                Seu navegador não reproduz este vídeo.
+              </video>
+            </div>
+          </div>
+        </section>
+      </template>
     </main>
 
     <footer class="rodape">

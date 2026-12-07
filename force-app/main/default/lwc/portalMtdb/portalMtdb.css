@@ -263,25 +263,101 @@ textarea:focus-visible {
 
 /* ===== Início ===== */
 .heroi {
-  background:
-    radial-gradient(
-      110% 120% at 100% 0%,
-      rgba(240, 118, 32, 0.35) 0,
-      transparent 55%
-    ),
-    radial-gradient(
-      90% 90% at 0% 100%,
-      rgba(224, 33, 38, 0.3) 0,
-      transparent 60%
-    ),
-    var(--azul);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #14304e;
   color: #fff;
-  padding-block: clamp(3rem, 8vw, 6rem);
 }
 .heroi__conteudo {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(2.5rem, 8vw, 4rem) 1.5rem;
+}
+/* Foto do banner, no mesmo espírito da página do leilão.
+   Celular e tablet: texto em cima, no azul; a foto vem embaixo e o topo dela
+   se funde com o azul. */
+.heroi__foto {
+  position: relative;
+  order: 2;
+  line-height: 0;
+}
+.heroi__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 14% center;
+}
+.heroi__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #14304e 0,
+    rgba(20, 48, 78, 0.55) 16%,
+    rgba(20, 48, 78, 0) 42%
+  );
+  pointer-events: none;
+}
+@media (min-width: 600px) {
+  .heroi__foto img {
+    aspect-ratio: 1958 / 803;
+  }
+}
+/* Telas largas: texto no azul à esquerda; a foto ocupa a direita, na altura
+   do banner, e um degradê funde a borda esquerda dela com o fundo. */
+@media (min-width: 900px) {
+  .heroi {
+    flex-direction: row;
+    align-items: center;
+    min-height: clamp(27rem, 40vw, 34rem);
+  }
+  .heroi__conteudo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  .heroi__conteudo > div {
+    max-width: 31rem;
+  }
+  .heroi .heroi__marca {
+    width: 76px;
+  }
+  .heroi .heroi__conteudo h1 {
+    font-size: clamp(2rem, 3.3vw, 2.75rem);
+    text-shadow: 0 2px 14px rgba(11, 17, 32, 0.45);
+  }
+  .heroi__foto {
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 0 auto;
+    width: 58%;
+    order: 0;
+  }
+  .heroi__foto img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 12% 35%;
+  }
+  .heroi__foto::after {
+    background: linear-gradient(
+      90deg,
+      #14304e 0,
+      #14304e 3%,
+      rgba(20, 48, 78, 0.62) 10%,
+      rgba(20, 48, 78, 0.2) 22%,
+      rgba(20, 48, 78, 0) 36%
+    );
+  }
 }
 .heroi__marca {
   width: clamp(88px, 14vw, 140px);

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Operacao do Instituto Esportivo Muay Thai do Bem sobre o modelo NPSP: do primeiro contato do doador ao acompanhamento socioeducativo do jovem e a medicao de impacto. Substitui a app Muay Thai do Bem, que ainda aponta para o objeto Jovem__c, deprecado.</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>MTDB</label>
+    <navType>Standard</navType>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Ficha_do_Jovem</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Contact</pageOrSobjectType>
+        <recordType>Contact.Beneficiario_Jovem</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <tabs>standard-home</tabs>
+    <tabs>InicioImpacto</tabs>
+    <tabs>Painel_Jovens</tabs>
+    <tabs>Painel_Captacao</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-Account</tabs>
+    <tabs>npe5__Affiliation__c</tabs>
+    <tabs>Matricula_de_Jovem</tabs>
+    <tabs>Chamada_da_Turma</tabs>
+    <tabs>Matricula__c</tabs>
+    <tabs>Graduacao_CBMT__c</tabs>
+    <tabs>NecessidadeSaude__c</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>standard-Lead</tabs>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>npe03__Recurring_Donation__c</tabs>
+    <tabs>standard-Campaign</tabs>
+    <tabs>npsp__General_Accounting_Unit__c</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>Leilao_Lote__c</tabs>
+    <tabs>Leilao_Lance__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

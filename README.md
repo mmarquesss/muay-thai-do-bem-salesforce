@@ -1,58 +1,78 @@
-# Salesforce DX Project
+# Muay Thai do Bem — Salesforce
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+Projeto Salesforce DX do **Instituto Muay Thai do Bem**: CRM em NPSP (Nonprofit Success Pack) e o **Portal MTDB**, um site Experience Cloud (LWR) onde o público conhece o Instituto, escolhe um plano de doação e participa do leilão beneficente.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+- **Org de trabalho:** sandbox `devmtdb` (passar sempre `-o devmtdb` nos comandos `sf`)
+- **Site:** `Portal MTDB` — `https://institutoesportivoculturaleeducaci--devmtdb.sandbox.my.site.com/portal`
+- **Branch ativa:** `feat/leilao-portal` (baseada em `feat/bolsa-aluno-portal`)
+- **Estado em 07/12/2026:** leilão beneficente pronto para o evento de **08/12/2026**
 
-## Prerequisites
+## O que existe hoje
 
-Before you start, make sure you have:
+### Portal público (`/portal`) — LWC `portalMtdb`
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+| Parte | Componente | Observação |
+| --- | --- | --- |
+| Banner e chamada | `portalMtdb` | Foto em `MTDB_Portal_Banner`, botão para o leilão |
+| Bolsa Aluno (planos) | `portalPlanos` | Planos vêm de `MTDB_Plano_Doacao__mdt`, em ordem crescente de valor |
+| Histórias | `portalFotos` + `portalTimeline` | Carrossel automático com 42 fotos (`MTDB_Fotos_Historias`), em ordem aleatória |
+| Formulário "Quero apoiar" e Pix | `portalMtdb` + `PortalApoioController` | Cria Lead; chave Pix em `MTDB_Configuracao__c` |
+| Minha área (`/portal/minha-area`) | só na org | Ainda sem uso: ver [plano](docs/planos/minha-area.md) |
 
-## Project Structure
+### Leilão beneficente (`/portal/leilao`) — LWC `portalLeilao`
 
-Your DX project follows this structure:
+Página sem login, com lances ao vivo (atualiza a cada 5 s), banner dos lotes principais, QR Code para a plateia e modo "vencedores" ao encerrar.
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+- **Objetos:** `Leilao_Lote__c` e `Leilao_Lance__c` (separados do NPSP, para apagar até **07/01/2027** — LGPD)
+- **Apex:** `PortalLeilaoController` (painel e lance, com trava de concorrência) e `LeilaoAdmin` (limpar lances)
+- **Operação pela org:** app **MTDB** → guia **Lotes do Leilão** → botões **Abrir lances**, **Fechar lances** e **Limpar lances**; guia **Lances do Leilão** mostra quem deu lance
+- **Permissões:** `MTDB_Leilao` (equipe) e `MTDB_Leilao_Visitante` (visitante do site)
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+### CRM (NPSP)
 
-## Get Started
+Planos Bolsa Aluno em doações recorrentes, fluxos de ativação e boas-vindas, layouts e relatórios. Detalhes em [docs/planos/bolsa-aluno.md](docs/planos/bolsa-aluno.md).
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+## Documentos
 
-## Common Salesforce CLI Commands
+| Documento | Conteúdo |
+| --- | --- |
+| [docs/planos/leilao.md](docs/planos/leilao.md) | Plano vivo do leilão: página, lotes, operação no dia e limpeza LGPD |
+| [docs/planos/bolsa-aluno.md](docs/planos/bolsa-aluno.md) | Planos de doação no portal e automação no CRM |
+| [docs/planos/minha-area.md](docs/planos/minha-area.md) | Diagnóstico e plano de estruturação da Minha área |
+| [docs/requisitos.md](docs/requisitos.md) | Histórias de usuário e requisitos do projeto |
+| [docs/plano-acao-fase1.md](docs/plano-acao-fase1.md) | Plano de ação da Fase 1 do CRM |
+| [docs/planner-fase1-passo-a-passo.md](docs/planner-fase1-passo-a-passo.md) | Passo a passo da Fase 1 |
+| [CLAUDE.md](CLAUDE.md) | Diretrizes para trabalhar no projeto com o Claude Code |
 
-Here are common CLI commands that you'll use the most:
+## Como trabalhar
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+Fazer o deploy só do que mudou, com simulação antes:
 
-## Use Agentforce Vibes to Build Lightning Apps
+```bash
+sf project deploy start -o devmtdb --source-dir force-app/main/default/lwc/portalLeilao --dry-run
+```
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+```bash
+sf project deploy start -o devmtdb --source-dir force-app/main/default/lwc/portalLeilao
+```
 
-## Additional Resources
+Mudanças em LWC ou em recursos estáticos só aparecem no site depois de republicar (leva cerca de 1 minuto):
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+```bash
+sf community publish -n "Portal MTDB" -o devmtdb
+```
 
+Rodar os testes Apex do portal:
+
+```bash
+sf apex run test -o devmtdb --class-names PortalApoioControllerTest --class-names PortalLeilaoControllerTest --class-names LeilaoAdminTest --result-format human --wait 10
+```
+
+Mudanças em registros (`Leilao_Lote__c`, `MTDB_Configuracao__c`) valem na hora, sem republicar.
+
+## Cuidados
+
+- **Não fazer deploy da pasta `layouts` inteira:** os layouts de Contato do repositório diferem dos da org. Passar o arquivo do layout que mudou.
+- **Não dar refresh na sandbox `devmtdb`** antes de concluir o pós-evento do leilão (Fase 5 do plano).
+- **Dados de teste:** a chave Pix da sandbox é de homologação; conferir antes do evento.
+- **Fotos do portal:** `MTDB_Portal_Banner` e `MTDB_Fotos_Historias` estão na org, mas não neste repositório, que é público (ver [docs/planos/leilao.md](docs/planos/leilao.md), seção 6).

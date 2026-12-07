@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Marca_Aberto</name>
+        <label>Marca aberto</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>Busca_Config.Leilao_Aberto__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Grava_Config</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Marca_Fechado</name>
+        <label>Marca fechado</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>Busca_Config.Leilao_Aberto__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Grava_Config</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Qual_Acao</name>
+        <label>Qual ação?</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>Tela_Fechar</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Fechar</defaultConnectorLabel>
+        <rules>
+            <name>Abrir</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>acao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>abrir</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Tela_Abrir</targetReference>
+            </connector>
+            <label>Abrir</label>
+        </rules>
+    </decisions>
+    <description>Abre ou fecha os lances do leilão beneficente (MTDB_Configuracao__c.Leilao_Aberto__c). Chamado pelos botões "Abrir lances" e "Fechar lances" da lista de Lotes do Leilão. Temporário (docs/planos/leilao.md).</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>EstadoAtual</name>
+        <dataType>String</dataType>
+        <expression>IF({!Busca_Config.Leilao_Aberto__c}, &quot;ABERTOS&quot;, &quot;FECHADOS&quot;)</expression>
+    </formulas>
+    <interviewLabel>Leilão: abrir ou fechar lances {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>MTDB Leilão: abrir ou fechar lances</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Busca_Config</name>
+        <label>Busca configuração</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Qual_Acao</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SetupOwnerId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Organization.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>MTDB_Configuracao__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Grava_Config</name>
+        <label>Grava configuração</label>
+        <locationX>182</locationX>
+        <locationY>650</locationY>
+        <connector>
+            <targetReference>Tela_Pronto</targetReference>
+        </connector>
+        <inputReference>Busca_Config</inputReference>
+    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>Tela_Abrir</name>
+        <label>Abrir lances</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Marca_Aberto</targetReference>
+        </connector>
+        <fields>
+            <name>Txt_Abrir</name>
+            <fieldText>&lt;p&gt;Neste momento os lances estão &lt;strong&gt;{!EstadoAtual}&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;Ao confirmar, a página do leilão passa a aceitar lances em poucos segundos.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Abrir lances</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Tela_Fechar</name>
+        <label>Fechar lances</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Marca_Fechado</targetReference>
+        </connector>
+        <fields>
+            <name>Txt_Fechar</name>
+            <fieldText>&lt;p&gt;Neste momento os lances estão &lt;strong&gt;{!EstadoAtual}&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;Ao confirmar, a página do leilão para de aceitar lances em poucos segundos. Os lances já dados são mantidos.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar lances</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Tela_Pronto</name>
+        <label>Pronto</label>
+        <locationX>182</locationX>
+        <locationY>758</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Txt_Pronto</name>
+            <fieldText>&lt;p&gt;Pronto: os lances agora estão &lt;strong&gt;{!EstadoAtual}&lt;/strong&gt;.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Voltar aos lotes</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Busca_Config</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>acao</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

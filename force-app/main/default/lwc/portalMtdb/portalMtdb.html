@@ -30,6 +30,14 @@
 
     <main>
       <section class="heroi" data-secao-alvo="inicio" aria-labelledby="t-inicio">
+        <div class="heroi__foto">
+          <img
+            src={banner}
+            alt="Educador com crianças e jovens da comunidade, turma de muay thai reunida no tatame e um abraço após o treino."
+            width="1958"
+            height="803"
+          />
+        </div>
         <div class="conteudo heroi__conteudo">
           <img class="heroi__marca" src={icone} alt="" width="120" height="120" />
           <div>
@@ -71,6 +79,7 @@
         <p class="sobretitulo">Histórias</p>
         <h2 id="t-historias">O que está acontecendo no Instituto</h2>
         <p class="secao__sub">Conquistas, graduações, eventos e casos que precisam da sua ajuda.</p>
+        <c-portal-fotos></c-portal-fotos>
         <c-portal-timeline historias={listaHistorias} chave-pix-geral={pixChave}></c-portal-timeline>
       </section>
 
