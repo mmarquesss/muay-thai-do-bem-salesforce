@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Leilao_Incremento__c</fullName>
+    <description>Diferença mínima entre um lance e o maior lance atual. Temporário (docs/planos/leilao.md).</description>
+    <label>Leilão: incremento mínimo</label>
+    <defaultValue>50</defaultValue>
+    <precision>8</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

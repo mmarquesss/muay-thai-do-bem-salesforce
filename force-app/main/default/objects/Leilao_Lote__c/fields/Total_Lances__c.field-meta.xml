@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Lances__c</fullName>
+    <description>Quantidade de lances aceitos. Atualizado pelo Apex PortalLeilaoController.</description>
+    <label>Total de lances</label>
+    <defaultValue>0</defaultValue>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,82 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Leilão",
+  "contentBody" : {
+    "component" : {
+      "children" : [
+        {
+          "children" : [
+            {
+              "attributes" : {
+                "backgroundImageConfig" : "",
+                "backgroundImageOverlay" : "rgba(0,0,0,0)",
+                "componentSpacerSize" : "",
+                "dxpStyle" : {},
+                "layoutDirectionDesktop" : "row",
+                "layoutDirectionMobile" : "column",
+                "layoutDirectionTablet" : "column",
+                "maxContentWidth" : "",
+                "sectionColumnGutterWidth" : "",
+                "sectionConfig" : "{\"UUID\":\"9da36c81-c2ea-4fe5-bc3a-2668f942e33b\",\"columns\":[{\"UUID\":\"b6cba091-d8f0-4ee3-992e-6a4201f5e52d\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                "sectionMinHeight" : "",
+                "sectionVerticalAlign" : "flex-start"
+              },
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "attributes" : {
+                        "dxpStyle" : {}
+                      },
+                      "definition" : "c:portalLeilao",
+                      "id" : "95c64eb0-c608-4cd2-9af3-e1aa1b35704b",
+                      "type" : "component"
+                    }
+                  ],
+                  "id" : "b6cba091-d8f0-4ee3-992e-6a4201f5e52d",
+                  "name" : "col1",
+                  "title" : "Coluna 1",
+                  "type" : "region"
+                }
+              ],
+              "definition" : "community_layout:section",
+              "id" : "9da36c81-c2ea-4fe5-bc3a-2668f942e33b",
+              "type" : "component"
+            }
+          ],
+          "id" : "50874e4b-f8ce-4ade-a168-e49cc8a41792",
+          "name" : "content",
+          "title" : "Conteúdo",
+          "type" : "region"
+        },
+        {
+          "children" : [
+            {
+              "attributes" : {
+                "customHeadTags" : "",
+                "description" : "Leilão beneficente do Instituto Muay Thai do Bem. 100% do valor arrecadado vai para o Instituto.",
+                "dxpStyle" : {},
+                "pageTitle" : "Leilão beneficente | Instituto Muay Thai do Bem",
+                "recordId" : "{!recordId}"
+              },
+              "definition" : "community_builder:seoAssistant",
+              "id" : "e85d9122-5d74-4c02-b13d-85348aecbae2",
+              "type" : "component"
+            }
+          ],
+          "id" : "f06b0804-842b-4c6f-8b27-5c8080b24f98",
+          "name" : "sfdcHiddenRegion",
+          "title" : "sfdcHiddenRegion",
+          "type" : "region"
+        }
+      ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "b2b33a30-447f-48da-8543-d169e857243d",
+      "type" : "component"
+    },
+    "dataProviders" : [],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-leilao"
+  },
+  "urlName" : "leilao"
+}

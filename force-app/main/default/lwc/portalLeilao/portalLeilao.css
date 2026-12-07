@@ -1,0 +1,558 @@
+/*
+ * Página do leilão, na mesma base de cores do portal principal. Tokens,
+ * largura, respiro, abertura, cartões e rodapé repetem os valores do
+ * portalMtdb.css e do portalPlanos.css: o CSS de um componente não alcança
+ * o outro.
+ *
+ * Links levam !important em cor e fundo: o tema LWR estiliza
+ * "a:link:not(.slds-button)" com mais especificidade que as classes daqui.
+ */
+:host {
+  --vermelho: #e02126;
+  --vermelho-escuro: #b91c1c;
+  --laranja: #f07620;
+  --azul: #1b3a5c;
+  --tinta: #0b1120;
+  --texto: #334155;
+  --suave: #64748b;
+  --borda: #e2e8f0;
+  --largura: 72rem;
+  --respiro: clamp(1rem, 4vw, 2rem);
+  --altura-topo: 64px;
+  display: block;
+  min-width: 0;
+  color: var(--texto);
+  font-family: "Lato", system-ui, sans-serif;
+  line-height: 1.5;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: "Poppins", "Lato", sans-serif;
+  color: var(--tinta);
+  line-height: 1.2;
+}
+.leilao {
+  min-height: 100vh;
+  background: #f8fafc;
+  overflow-x: clip;
+}
+.conteudo {
+  margin-inline: auto;
+  max-width: var(--largura);
+  padding-inline: var(--respiro);
+  width: 100%;
+}
+.secao {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+.secao h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+}
+.secao__sub {
+  margin-top: 0.35rem;
+  max-width: 60ch;
+  color: var(--suave);
+  font-size: 1.05rem;
+}
+.sobretitulo {
+  margin: 0 0 0.25rem;
+  color: var(--vermelho);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.faixa {
+  background: #fff7f0; /* mesmo creme da seção de doações do portal */
+  border-block: 1px solid var(--borda);
+  scroll-margin-top: calc(var(--altura-topo) + 8px);
+}
+
+/* ===== Topo ===== */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borda);
+}
+.topo__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--altura-topo);
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--azul) !important;
+  text-decoration: none !important;
+  font: 600 1.05rem/1 "Poppins", sans-serif;
+  white-space: nowrap;
+}
+.marca img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.marca strong {
+  color: var(--vermelho);
+}
+.estado {
+  padding: 0.3rem 0.8rem;
+  border: 2px solid var(--azul);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--azul);
+  font: 700 0.72rem/1.4 "Poppins", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.estado--aberto {
+  border-color: var(--vermelho);
+  background: var(--vermelho);
+  color: #fff;
+}
+@media (max-width: 30rem) {
+  .marca__texto {
+    display: none;
+  }
+}
+
+/* ===== Abertura (mesmo fundo da abertura do portal) ===== */
+.heroi {
+  max-width: none;
+  padding-block: clamp(2.5rem, 8vw, 5rem);
+  padding-inline: max(var(--respiro), calc((100% - var(--largura)) / 2 + var(--respiro)));
+  background:
+    radial-gradient(
+      110% 120% at 100% 0%,
+      rgba(240, 118, 32, 0.35) 0,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 90% at 0% 100%,
+      rgba(224, 33, 38, 0.3) 0,
+      transparent 60%
+    ),
+    var(--azul);
+  color: #fff;
+}
+.heroi .sobretitulo {
+  color: #f8b27a;
+}
+.heroi h1 {
+  max-width: 20ch;
+  color: #fff;
+  font-size: clamp(1.875rem, 4.5vw, 3.25rem);
+  line-height: 1.12;
+}
+.heroi__texto {
+  margin-top: 1rem;
+  max-width: 52ch;
+  color: #dbe4ee;
+  font-size: 1.15rem;
+}
+.acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 1.5rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--vermelho) !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  font-weight: 700;
+}
+.acao:hover {
+  background: var(--vermelho-escuro) !important;
+}
+
+/* ===== Como participar (cartões como os do portal) ===== */
+.passos {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1.5rem;
+  list-style: none;
+}
+@media (min-width: 600px) {
+  .passos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .passos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.passo {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--vermelho);
+  border-radius: 12px;
+}
+.passo:nth-child(2n) {
+  border-top-color: var(--laranja);
+}
+.passo__numero {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+  font: 700 0.95rem "Poppins", sans-serif;
+}
+.passo h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.125rem;
+}
+
+/* ===== Lotes (cartões como os planos do Bolsa Aluno) ===== */
+.lotes {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1.5rem;
+  padding-top: 1rem; /* espaço para o selo */
+  list-style: none;
+}
+@media (min-width: 600px) {
+  .lotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .lotes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.lote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--azul);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(11, 17, 32, 0.05);
+}
+.lote--meu {
+  border: 2px solid var(--laranja);
+  border-top-width: 4px;
+  box-shadow: 0 10px 28px rgba(240, 118, 32, 0.22);
+}
+.lote__selo {
+  position: absolute;
+  top: -0.9rem;
+  left: 1.25rem;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  background: var(--laranja);
+  color: var(--tinta); /* branco sobre laranja não passa contraste AA */
+  font: 700 0.72rem/1.4 "Poppins", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lote__selo--alerta {
+  background: var(--vermelho);
+  color: #fff;
+}
+.lote__nome {
+  color: var(--azul);
+  font: 700 1.05rem/1.3 "Poppins", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lote__descricao {
+  flex: 1;
+  margin-top: 0.4rem;
+}
+.lote__rotulo {
+  margin-top: 1rem;
+  color: var(--suave);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lote__valor {
+  color: var(--tinta);
+  font: 700 clamp(2rem, 8vw, 2.6rem)/1.1 "Poppins", sans-serif;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.lote__detalhe {
+  margin-top: 0.25rem;
+  min-height: 1.5em;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--borda);
+  color: var(--vermelho-escuro); /* laranja em texto pequeno não passa contraste AA */
+  font-weight: 700;
+}
+.lote__botao {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vermelho);
+  color: #fff;
+  font: 700 0.95rem "Poppins", sans-serif;
+  cursor: pointer;
+}
+.lote__botao:hover {
+  background: var(--vermelho-escuro);
+}
+.lote__botao:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.vazio {
+  margin-top: 1.5rem;
+  color: var(--suave);
+}
+
+/* ===== Avisos ===== */
+.aviso {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--borda);
+  border-left: 4px solid #2e844a;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--tinta);
+}
+.aviso--alerta {
+  border-left-color: var(--laranja);
+}
+.aviso--erro {
+  border-left-color: var(--vermelho);
+  color: var(--vermelho-escuro);
+  font-weight: 600;
+}
+
+/* ===== Vídeo ===== */
+.video {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .video {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}
+.citacao {
+  margin-top: 1.75rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--azul);
+  border-radius: 12px;
+}
+.citacao blockquote {
+  color: var(--tinta);
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+}
+.citacao figcaption {
+  margin-top: 0.75rem;
+  color: var(--suave);
+}
+.citacao strong {
+  color: var(--tinta);
+}
+.video__moldura {
+  justify-self: center;
+  width: min(100%, 320px);
+  border: 4px solid var(--azul);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--tinta);
+  box-shadow: 0 10px 28px rgba(11, 17, 32, 0.18);
+}
+.video__moldura video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+  padding-block: 1.5rem;
+  background: var(--azul);
+  color: #dbe4ee;
+}
+.rodape .conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.link {
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ===== Janela do lance ===== */
+.janela {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: end center;
+  background: rgba(11, 17, 32, 0.6);
+  overflow-y: auto;
+}
+@media (min-width: 600px) {
+  .janela {
+    place-items: center;
+    padding: 1.5rem;
+  }
+}
+.janela__caixa {
+  position: relative;
+  width: min(100%, 30rem);
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: 1.5rem 1.25rem;
+  background: #fff;
+  border-top: 4px solid var(--azul);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 32px rgba(11, 17, 32, 0.25);
+}
+@media (min-width: 600px) {
+  .janela__caixa {
+    border-radius: 16px;
+    padding: 2rem;
+  }
+}
+.janela__caixa h2 {
+  padding-right: 2.5rem;
+  font-size: 1.4rem;
+}
+.janela__sub {
+  margin-top: 0.25rem;
+  color: var(--vermelho-escuro);
+  font-weight: 700;
+}
+.janela__fechar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--azul);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.janela__fechar:hover {
+  background: #f1f5f9;
+}
+.formulario {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+.campo {
+  display: grid;
+  gap: 0.375rem;
+  color: var(--tinta);
+  font-weight: 600;
+}
+.campo input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 400;
+  font-size: 1rem; /* 16px: evita o zoom automático do iOS ao focar */
+}
+.campo small {
+  color: var(--suave);
+  font-weight: 400;
+}
+.aceite {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  border-left: 4px solid var(--azul);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+.aceite input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--azul);
+}
+.armadilha {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #145a8a; /* mesmo foco do portal */
+  outline-offset: 2px;
+}
+.heroi a:focus-visible,
+.rodape a:focus-visible {
+  outline-color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

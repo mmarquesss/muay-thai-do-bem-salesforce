@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Leilao_Aberto__c</fullName>
+    <description>Interruptor do leilão beneficente: marcado, a página /leilao aceita lances; desmarcado, mostra o resultado. Temporário (docs/planos/leilao.md).</description>
+    <label>Leilão aberto</label>
+    <defaultValue>false</defaultValue>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

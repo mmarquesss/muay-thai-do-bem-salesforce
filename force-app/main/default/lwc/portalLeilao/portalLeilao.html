@@ -1,0 +1,160 @@
+<template>
+  <div class="leilao">
+    <header class="topo">
+      <div class="conteudo topo__barra">
+        <a href={urlInicio} class="marca" aria-label="Instituto Muay Thai do Bem, ir para o portal">
+          <img src={icone} alt="" width="40" height="40" />
+          <span class="marca__texto">Muay Thai <strong>do Bem</strong></span>
+        </a>
+        <span class={classeEstado} role="status">{textoEstado}</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="conteudo heroi" aria-labelledby="t-leilao">
+        <p class="sobretitulo">Leilão beneficente</p>
+        <h1 id="t-leilao">Arremate e transforme uma vida</h1>
+        <p class="heroi__texto">100% do valor arrecadado vai para o Instituto Muay Thai do Bem.</p>
+        <a href="#lotes" class="acao" onclick={irParaLotes}>Ver os lotes</a>
+      </section>
+
+      <section class="conteudo secao" aria-labelledby="t-como">
+        <h2 id="t-como">Como participar</h2>
+        <p class="secao__sub">Quatro passos. Um impacto real.</p>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo__numero" aria-hidden="true">01</span>
+            <h3>Acesse o link</h3>
+            <p>Escaneie o QR Code ou acesse a página do leilão para ver os lotes.</p>
+          </li>
+          <li class="passo">
+            <span class="passo__numero" aria-hidden="true">02</span>
+            <h3>Escolha seu lote</h3>
+            <p>Conheça os itens e experiências exclusivas disponíveis.</p>
+          </li>
+          <li class="passo">
+            <span class="passo__numero" aria-hidden="true">03</span>
+            <h3>Faça seu lance</h3>
+            <p>Registre seu lance online. Você será avisado nesta página se ele for superado.</p>
+          </li>
+          <li class="passo">
+            <span class="passo__numero" aria-hidden="true">04</span>
+            <h3>Arremate &amp; impacte</h3>
+            <p>O maior lance ao final vence. 100% do valor vai para o Instituto.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="faixa" data-id="lotes" aria-labelledby="t-lotes">
+        <div class="conteudo secao">
+          <h2 id="t-lotes">Lotes em destaque</h2>
+          <p class="secao__sub">{subtituloLotes}</p>
+
+          <template lwc:if={aviso}>
+            <p class={classeAviso} role="status">{aviso.texto}</p>
+          </template>
+          <template lwc:if={semConexao}>
+            <p class="aviso aviso--alerta" role="status">Sem conexão no momento. Os valores voltam a atualizar sozinhos.</p>
+          </template>
+
+          <template lwc:if={temLotes}>
+            <ul class="lotes">
+              <template for:each={lotes} for:item="l">
+                <li key={l.id} class={l.classe}>
+                  <template lwc:if={l.selo}><span class={l.classeSelo}>{l.selo}</span></template>
+                  <h3 class="lote__nome">{l.nome}</h3>
+                  <p class="lote__descricao">{l.descricao}</p>
+                  <p class="lote__rotulo">{l.rotuloValor}</p>
+                  <p class="lote__valor">{l.valorTexto}</p>
+                  <p class="lote__detalhe">{l.detalhe}</p>
+                  <template lwc:if={aberto}>
+                    <button type="button" class="lote__botao" data-id={l.id} onclick={abrirLance}>
+                      Dar lance a partir de {l.proximoTexto}
+                    </button>
+                  </template>
+                </li>
+              </template>
+            </ul>
+          </template>
+          <template lwc:elseif={carregou}>
+            <p class="vazio">Os lotes aparecem aqui em instantes.</p>
+          </template>
+          <template lwc:else>
+            <p class="vazio">Carregando os lotes…</p>
+          </template>
+        </div>
+      </section>
+
+      <section class="conteudo secao video" aria-labelledby="t-video">
+        <div class="video__texto">
+          <h2 id="t-video">Vídeo em destaque</h2>
+          <p class="secao__sub">Confira o depoimento do nosso capitão do Penta, Cafu.</p>
+          <figure class="citacao">
+            <p class="sobretitulo">Histórias que inspiram</p>
+            <blockquote>“O esporte foi o caminho que transformou minha vida e me inspirou a transformar a de outros.”</blockquote>
+            <figcaption><strong>Mestre Armando JR</strong> · Fundador &amp; Educador Social</figcaption>
+          </figure>
+        </div>
+        <template lwc:if={urlVideo}>
+          <div class="video__moldura">
+            <video controls playsinline preload="metadata" src={urlVideo}>
+              Seu navegador não reproduz este vídeo.
+            </video>
+          </div>
+        </template>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="conteudo">
+        <p>Instituto Muay Thai do Bem</p>
+        <a href={urlInicio} class="link">Conhecer o Instituto</a>
+      </div>
+    </footer>
+
+    <template lwc:if={loteEscolhido}>
+      <div class="janela" onclick={fecharPeloFundo} onkeydown={aoTeclar}>
+        <section class="janela__caixa" role="dialog" aria-modal="true" aria-labelledby="t-lance">
+          <button type="button" class="janela__fechar" onclick={fecharLance} aria-label="Fechar">×</button>
+          <p class="sobretitulo">Dar lance</p>
+          <h2 id="t-lance">{loteEscolhido.nome}</h2>
+          <p class="janela__sub">{loteEscolhido.resumo}</p>
+
+          <form class="formulario" onsubmit={enviar} novalidate>
+            <label class="campo">
+              <span>Seu lance (R$)</span>
+              <input type="number" data-campo="valor" inputmode="decimal" min={loteEscolhido.proximoLance} step="1" required />
+              <small>Mínimo agora: {loteEscolhido.proximoTexto}</small>
+            </label>
+            <label class="campo">
+              <span>Nome completo</span>
+              <input type="text" data-campo="nome" autocomplete="name" maxlength="120" required />
+            </label>
+            <label class="campo">
+              <span>WhatsApp com DDD</span>
+              <input type="tel" data-campo="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" required />
+            </label>
+            <label class="campo">
+              <span>E-mail (opcional)</span>
+              <input type="email" data-campo="email" autocomplete="email" />
+            </label>
+            <label class="armadilha" aria-hidden="true">
+              Não preencha este campo
+              <input type="text" data-campo="armadilha" tabindex="-1" autocomplete="off" />
+            </label>
+            <label class="aceite">
+              <input type="checkbox" data-campo="consentimento" required />
+              <span>{textoTermo}</span>
+            </label>
+
+            <template lwc:if={erroFormulario}>
+              <p class="aviso aviso--erro" role="alert">{erroFormulario}</p>
+            </template>
+
+            <button type="submit" class="lote__botao" disabled={enviando}>{rotuloEnviar}</button>
+          </form>
+        </section>
+      </div>
+    </template>
+  </div>
+</template>
