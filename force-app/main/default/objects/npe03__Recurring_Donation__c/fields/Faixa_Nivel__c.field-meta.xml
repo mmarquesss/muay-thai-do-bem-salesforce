@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Faixa_Nivel__c</fullName>
+    <description>Nível do apoiador/padrinho</description>
+    <label>Faixa/Nível</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Apoiador</fullName>
+                <default>false</default>
+                <label>Apoiador</label>
+            </value>
+            <value>
+                <fullName>Parceiro</fullName>
+                <default>false</default>
+                <label>Parceiro</label>
+            </value>
+            <value>
+                <fullName>Padrinho</fullName>
+                <default>false</default>
+                <label>Padrinho / Madrinha</label>
+            </value>
+            <value>
+                <fullName>Patrono</fullName>
+                <default>false</default>
+                <label>Patrono</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

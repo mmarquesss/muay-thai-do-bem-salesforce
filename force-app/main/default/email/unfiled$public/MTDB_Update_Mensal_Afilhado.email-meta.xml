@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Template de atualizacao mensal sobre o jovem afilhado para Padrinhos e Patronos.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>MTDB - Atualização Mensal do Afilhado</name>
+    <style>none</style>
+    <subject>Novidades do Bolsa Aluno: acompanhamento mensal do seu afilhado(a)</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

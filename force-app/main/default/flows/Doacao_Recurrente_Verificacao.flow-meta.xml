@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Atualizar_Status_Doacao</name>
+        <label>Atualizar Status Da Doação</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.npsp__Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pendente Ajuste Valor</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Marcar_Comunicacao_Enviada</name>
+        <label>Marcar Comunicação Enviada</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.CommunicationSent__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Verificar_Valor_Minimo_Doacao</name>
+        <label>Verificar Valor Mínimo Da Doação</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Enviar_Email_Para_Doador</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Valor Adequado</defaultConnectorLabel>
+        <rules>
+            <name>Valor_Abaixo_Minimo</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.npe03__Installment_Amount__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <numberValue>50.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atualizar_Status_Doacao</targetReference>
+            </connector>
+            <label>Valor Abaixo do Mínimo</label>
+        </rules>
+    </decisions>
+    <description>Automação para verificar e gerenciar doações recorrentes com valor mínimo de R$50/mês</description>
+    <environments>Default</environments>
+    <interviewLabel>Doação Recorrente - Verificação de Valor Mínimo {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Doação Recorrente - Verificação de Valor Mínimo</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Enviar_Email_Para_Doador</name>
+        <label>Enviar Email Para Doador</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Marcar_Comunicacao_Enviada</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>HtmlBody</field>
+            <value>
+                <stringValue>&lt;p&gt;Olá {!$Record.npe03__Contact__r.FirstName},&lt;/p&gt;&lt;p&gt;Agradecemos por sua generosa doação mensal de R${!$Record.npe03__Installment_Amount__c} para o Muay Thai do Bem.&lt;/p&gt;&lt;p&gt;Seu apoio é fundamental para continuarmos nossa missão de transformar vidas através do esporte.&lt;/p&gt;&lt;p&gt;Atenciosamente,&lt;br&gt;Equipe Muay Thai do Bem&lt;/p&gt;</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Confirmação de Doação Recorrente - Muay Thai do Bem</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ToAddress</field>
+            <value>
+                <elementReference>$Record.npe03__Contact__r.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <object>EmailMessage</object>
+    </recordCreates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Verificar_Valor_Minimo_Doacao</targetReference>
+        </connector>
+        <object>npe03__Recurring_Donation__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Envia o relatório ao padrinho. Sem senderType: sai pelo usuário que executa o flow agendado, sem depender de Org-Wide Address configurado.</description>
+        <name>Enviar_Email_Padrinho</name>
+        <label>Enviar e-mail ao padrinho</label>
+        <locationX>176</locationX>
+        <locationY>890</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Registrar_Envio</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>Buscar_Padrinho.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>Assunto_Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>Corpo_Email</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Porteiro do agendamento. O Salesforce não tem frequência mensal: o flow roda todo dia e só prossegue no dia 1 de fechamento de trimestre do apadrinhamento.</description>
+        <name>Decisao_Fechamento_Trimestre</name>
+        <label>É fechamento de trimestre?</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <defaultConnectorLabel>Hoje não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_fecha_trimestre</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Dia_Do_Mes</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Meses_Desde_Primeira_Doacao</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Resto_Trimestre</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Buscar_Padrinho</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Só segue se o padrinho tem e-mail. Sem e-mail não há envio e o flow encerra limpo.</description>
+        <name>Decisao_Padrinho_Tem_Email</name>
+        <label>Padrinho tem e-mail?</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <defaultConnectorLabel>Sem e-mail</defaultConnectorLabel>
+        <rules>
+            <name>Tem_email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Buscar_Padrinho.Email</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Buscar_Jovem</targetReference>
+            </connector>
+            <label>Tem</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>A cada 6 meses marca o envio de carta e foto física, que a equipe providencia fora do sistema.</description>
+        <name>Decisao_Semestre</name>
+        <label>Fecha semestre?</label>
+        <locationX>176</locationX>
+        <locationY>1106</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_fecha_semestre</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Resto_Semestre</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Marcar_Carta_Foto</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>Relatório trimestral de evolução ao padrinho. Substitui Relatorio_Trimestral_Apadrinhamento, que rodava sobre Jovem__c. LGPD: envia apenas evolução escolar e esportiva qualitativa. NÃO envia CPF, endereço, dado familiar nem o percentual de frequência — percentual é dado de monitoramento interno, não de prestação de contas ao doador.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Assunto_Email</name>
+        <dataType>String</dataType>
+        <expression>&quot;Muay Thai do Bem — relatório trimestral de &quot; &amp; {!Buscar_Jovem.FirstName}</expression>
+    </formulas>
+    <formulas>
+        <name>Dia_Do_Mes</name>
+        <dataType>Number</dataType>
+        <expression>DAY({!$Flow.CurrentDate})</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <description>Graduação atual do jovem, ou aviso de que ainda não há exame registrado.</description>
+        <name>Graduacao_Atual</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Buscar_Ultima_Graduacao.Id}), &quot;ainda sem exame de graduação registrado no período&quot;, TEXT({!Buscar_Ultima_Graduacao.Nivel__c}))</expression>
+    </formulas>
+    <formulas>
+        <description>Meses inteiros entre a primeira doação e hoje.</description>
+        <name>Meses_Desde_Primeira_Doacao</name>
+        <dataType>Number</dataType>
+        <expression>(YEAR({!$Flow.CurrentDate}) - YEAR({!BLANKVALUE($Record.Data_Primeira_Doacao__c, $Record.Plano_Ativado_Em__c)})) * 12 + (MONTH({!$Flow.CurrentDate}) - MONTH({!BLANKVALUE($Record.Data_Primeira_Doacao__c, $Record.Plano_Ativado_Em__c)}))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>Resto_Semestre</name>
+        <dataType>Number</dataType>
+        <expression>MOD({!Meses_Desde_Primeira_Doacao}, 6)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>Resto_Trimestre</name>
+        <dataType>Number</dataType>
+        <expression>MOD({!Meses_Desde_Primeira_Doacao}, 3)</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>Apadrinhamento — Relatório Trimestral {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Apadrinhamento — Relatório Trimestral</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Trilha de auditoria do envio, exigida para prestação de contas.</description>
+        <name>Registrar_Envio</name>
+        <label>Registrar envio</label>
+        <locationX>176</locationX>
+        <locationY>998</locationY>
+        <connector>
+            <targetReference>Decisao_Semestre</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>Corpo_Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>Assunto_Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhoId</field>
+            <value>
+                <elementReference>Buscar_Padrinho.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>Jovem apadrinhado. Campos lidos restritos ao que entra no relatório.</description>
+        <name>Buscar_Jovem</name>
+        <label>Buscar jovem</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Buscar_Ultima_Graduacao</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Jovem_Apadrinhado__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>FirstName</queriedFields>
+        <queriedFields>Nucleo__c</queriedFields>
+        <queriedFields>Situacao_Escolar__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Padrinho: o contato doador da doação recorrente.</description>
+        <name>Buscar_Padrinho</name>
+        <label>Buscar padrinho</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Decisao_Padrinho_Tem_Email</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.npe03__Contact__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>FirstName</queriedFields>
+        <queriedFields>Email</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Graduação mais recente do jovem, pela data do exame.</description>
+        <name>Buscar_Ultima_Graduacao</name>
+        <label>Buscar última graduação</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Enviar_Email_Padrinho</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Contato__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Jovem_Apadrinhado__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Resultado__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Aprovado</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Graduacao_CBMT__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Nivel__c</queriedFields>
+        <queriedFields>Data_Exame__c</queriedFields>
+        <sortField>Data_Exame__c</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Marca para a equipe providenciar carta e foto impressas.</description>
+        <name>Marcar_Carta_Foto</name>
+        <label>Marcar carta e foto</label>
+        <locationX>176</locationX>
+        <locationY>1214</locationY>
+        <inputAssignments>
+            <field>Enviar_Carta_Foto__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decisao_Fechamento_Trimestre</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>npsp__Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Jovem_Apadrinhado__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Data_Primeira_Doacao__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>npe03__Recurring_Donation__c</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-11-01</startDate>
+            <startTime>07:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <description>Corpo do relatório. LGPD: evolução qualitativa apenas, sem CPF, endereço, dado familiar ou percentual de frequência.</description>
+        <name>Corpo_Email</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Olá, {!Buscar_Padrinho.FirstName}!
+
+Passaram-se mais três meses de apadrinhamento, e queremos contar como está {!Buscar_Jovem.FirstName}.
+
+Núcleo: {!Buscar_Jovem.Nucleo__c}
+Situação escolar: {!Buscar_Jovem.Situacao_Escolar__c}
+Graduação atual: {!Graduacao_Atual}
+
+Seu apoio mensal sustenta o treino, o material e o acompanhamento escolar desse jovem. Obrigado por seguir com a gente.
+
+Equipe Muay Thai do Bem
+
+--
+Este relatório traz apenas a evolução escolar e esportiva do jovem. Dados pessoais e familiares são protegidos e não são compartilhados.</text>
+    </textTemplates>
+</Flow>

@@ -1,0 +1,10 @@
+Olá, {!npe03__Recurring_Donation__c.npe03__Donor_Name__c}!
+
+Passando para compartilhar o acompanhamento mensal do programa Bolsa Aluno referente ao seu plano {!npe03__Recurring_Donation__c.Faixa_Nivel__c}.
+
+Jovem vinculado(a): {!npe03__Recurring_Donation__c.Jovem_Apadrinhado__c}
+
+Seguimos firmes nos treinos, na frequência escolar e nas atividades de cidadania graças ao seu apoio recorrente!
+
+Com gratidão,
+Equipe Muay Thai do Bem

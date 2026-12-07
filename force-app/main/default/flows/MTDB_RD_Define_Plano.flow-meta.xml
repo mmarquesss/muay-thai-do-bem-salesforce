@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>62.0</apiVersion>
+  <assignments>
+    <name>Set_Plano</name><label>Definir Plano</label><locationX>50</locationX><locationY>395</locationY>
+    <assignmentItems><assignToReference>$Record.Faixa_Nivel__c</assignToReference><operator>Assign</operator><value><elementReference>F_Faixa</elementReference></value></assignmentItems>
+    <assignmentItems><assignToReference>$Record.Nivel_Apadrinhamento__c</assignToReference><operator>Assign</operator><value><elementReference>F_Nivel</elementReference></value></assignmentItems>
+    <assignmentItems><assignToReference>$Record.Plano_Ativado_Em__c</assignToReference><operator>Assign</operator><value><elementReference>F_Ativado</elementReference></value></assignmentItems>
+    <assignmentItems><assignToReference>$Record.Data_Primeira_Doacao__c</assignToReference><operator>Assign</operator><value><elementReference>F_Primeira</elementReference></value></assignmentItems>
+  </assignments>
+  <assignments>
+    <name>Clear_Plano</name><label>Limpar Faixa</label><locationX>314</locationX><locationY>395</locationY>
+    <assignmentItems><assignToReference>$Record.Faixa_Nivel__c</assignToReference><operator>Assign</operator><value><stringValue></stringValue></value></assignmentItems>
+  </assignments>
+  <decisions>
+    <name>Check_Min</name><label>Valor Elegivel</label><locationX>182</locationX><locationY>287</locationY>
+    <defaultConnector><targetReference>Clear_Plano</targetReference></defaultConnector>
+    <defaultConnectorLabel>Menor</defaultConnectorLabel>
+    <rules>
+      <name>Ok_50</name><conditionLogic>and</conditionLogic>
+      <conditions><leftValueReference>F_Val</leftValueReference><operator>GreaterThanOrEqualTo</operator><rightValue><numberValue>50.0</numberValue></rightValue></conditions>
+      <connector><targetReference>Set_Plano</targetReference></connector><label>Maior Igual 50</label>
+    </rules>
+  </decisions>
+  <environments>Default</environments>
+  <formulas><name>F_Val</name><dataType>Currency</dataType><expression>BLANKVALUE({!$Record.npe03__Amount__c}, 0)</expression><scale>2</scale></formulas>
+  <formulas><name>F_Faixa</name><dataType>String</dataType><expression>IF({!F_Val} >= 500, "Patrono", IF({!F_Val} >= 200, "Padrinho", IF({!F_Val} >= 100, "Parceiro", "Apoiador")))</expression></formulas>
+  <formulas><name>F_Nivel</name><dataType>String</dataType><expression>IF({!F_Val} >= 500, "500", IF({!F_Val} >= 200, "200", IF({!F_Val} >= 100, "100", "50")))</expression></formulas>
+  <formulas><name>F_Ativado</name><dataType>Date</dataType><expression>BLANKVALUE({!$Record.Plano_Ativado_Em__c}, {!$Flow.CurrentDate})</expression></formulas>
+  <formulas><name>F_Primeira</name><dataType>Date</dataType><expression>BLANKVALUE({!$Record.Data_Primeira_Doacao__c}, {!$Flow.CurrentDate})</expression></formulas>
+  <interviewLabel>MTDB Define Plano {!$Flow.CurrentDateTime}</interviewLabel>
+  <label>MTDB — Definir Plano na Doação Recorrente</label>
+  <processType>AutoLaunchedFlow</processType>
+  <start><locationX>56</locationX><locationY>0</locationY><connector><targetReference>Check_Min</targetReference></connector><object>npe03__Recurring_Donation__c</object><recordTriggerType>CreateAndUpdate</recordTriggerType><triggerType>RecordBeforeSave</triggerType></start>
+  <status>Active</status>
+</Flow>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Patrono</label>
+    <protected>false</protected>
+    <values>
+        <field>Ativo__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Beneficios__c</field>
+        <value xsi:type="xsd:string">Tudo do Padrinho/Madrinha
+Visita ao Instituto
+Placa de reconhecimento</value>
+    </values>
+    <values>
+        <field>Destaque__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Equivalencia__c</field>
+        <value xsi:type="xsd:string">1 bolsa + material</value>
+    </values>
+    <values>
+        <field>GAU_Destino__c</field>
+        <value xsi:type="xsd:string">Bolsa Aluno</value>
+    </values>
+    <values>
+        <field>Ordem__c</field>
+        <value xsi:type="xsd:double">4.0</value>
+    </values>
+    <values>
+        <field>Rotulo_Portal__c</field>
+        <value xsi:type="xsd:string">Patrono</value>
+    </values>
+    <values>
+        <field>Selo_Destaque__c</field>
+        <value xsi:type="xsd:string">Mais popular</value>
+    </values>
+    <values>
+        <field>Valor_Minimo__c</field>
+        <value xsi:type="xsd:double">500.0</value>
+    </values>
+</CustomMetadata>

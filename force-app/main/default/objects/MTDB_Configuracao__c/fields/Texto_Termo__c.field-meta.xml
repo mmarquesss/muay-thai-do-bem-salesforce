@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Texto_Termo__c</fullName>
+    <description>Custom setting nao aceita texto longo: ate 255 caracteres.</description>
+    <label>Texto do termo LGPD</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>
