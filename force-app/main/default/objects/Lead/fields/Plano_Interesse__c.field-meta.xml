@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Plano_Interesse__c</fullName>
+    <label>Plano de Interesse</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Apoiador</fullName>
+                <default>false</default>
+                <label>Apoiador</label>
+            </value>
+            <value>
+                <fullName>Parceiro</fullName>
+                <default>false</default>
+                <label>Parceiro</label>
+            </value>
+            <value>
+                <fullName>Padrinho</fullName>
+                <default>false</default>
+                <label>Padrinho</label>
+            </value>
+            <value>
+                <fullName>Patrono</fullName>
+                <default>false</default>
+                <label>Patrono</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

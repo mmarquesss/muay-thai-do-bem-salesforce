@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Montar_Relatorio_Para_Padrinho</name>
+        <label>Montar Relatório Para Padrinho</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>conteudoRelatorio</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Formatar_Linha_Relatorio</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Jovens_Apadrinhados</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Verificar_Se_Ha_Jovens</name>
+        <label>Verificar Se Há Jovens</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Nenhum Jovem</defaultConnectorLabel>
+        <rules>
+            <name>Ha_Jovens</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>getJovensApadrinhados</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Jovens_Apadrinhados</targetReference>
+            </connector>
+            <label>Há Jovens</label>
+        </rules>
+    </decisions>
+    <description>Envia relatório trimestral de apadrinhamento para padrinhos com informações sobre evolução dos jovens</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Formatar_Linha_Relatorio</name>
+        <dataType>String</dataType>
+        <expression>&quot;&lt;p&gt;&lt;b&gt;&quot; &amp; {!Loop_Jovens_Apadrinhados.Name} &amp; &quot;&lt;/b&gt;&lt;/p&gt;&quot; &amp;
+&quot;&lt;p&gt;Idade: &quot; &amp; TEXT({!Loop_Jovens_Apadrinhados.Idade__c}) &amp; &quot; anos&lt;/p&gt;&quot; &amp;
+&quot;&lt;p&gt;Situação Escolar: &quot; &amp; TEXT({!Loop_Jovens_Apadrinhados.Situacao_Escolar__c}) &amp; &quot;&lt;/p&gt;&quot; &amp;
+&quot;&lt;p&gt;Nível na Trilha: &quot; &amp; TEXT({!Loop_Jovens_Apadrinhados.Nivel_Trilha__c}) &amp; &quot;&lt;/p&gt;&quot; &amp;
+&quot;&lt;p&gt;Frequência Média: &quot; &amp; TEXT({!Loop_Jovens_Apadrinhados.Frequencia_Mensal__c}) &amp; &quot;%&lt;/p&gt;&quot; &amp;
+&quot;&lt;p&gt;------------------------&lt;/p&gt;&quot;</expression>
+    </formulas>
+    <formulas>
+        <name>Formatar_Subject_Email</name>
+        <dataType>String</dataType>
+        <expression>&quot;Relatório Trimestral - Jovens Apadrinhados - &quot; &amp; TEXT(MONTH(TODAY())) &amp; &quot;/&quot; &amp; TEXT(YEAR(TODAY()))</expression>
+    </formulas>
+    <formulas>
+        <name>Montar_Cabecalho_Relatorio</name>
+        <dataType>String</dataType>
+        <expression>&quot;&lt;p&gt;Prezado(a) Padrinho(a),&lt;/p&gt;&quot; &amp;
+&quot;&lt;p&gt;Segue abaixo o relatório trimestral dos jovens que você apadrinha:&lt;/p&gt;&quot; &amp;
+&quot;&lt;p&gt;&lt;b&gt;RELATÓRIO TRIMESTRAL&lt;/b&gt;&lt;/p&gt;&quot;</expression>
+    </formulas>
+    <formulas>
+        <name>Montar_Rodape_Relatorio</name>
+        <dataType>String</dataType>
+        <expression>&quot;&lt;p&gt;Atenciosamente,&lt;br&gt;Equipe Muay Thai do Bem&lt;/p&gt;&quot; &amp;
+&quot;&lt;p&gt;---&lt;br&gt;Este é um e-mail automático. Por favor, não responda.&lt;/p&gt;&quot;</expression>
+    </formulas>
+    <interviewLabel>Relatório Trimestral de Apadrinhamento {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Relatório Trimestral de Apadrinhamento</label>
+    <loops>
+        <name>Loop_Jovens_Apadrinhados</name>
+        <label>Loop Jovens Apadrinhados</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>getJovensApadrinhadosOutput</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Montar_Relatorio_Para_Padrinho</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Enviar_Email_Relatorio</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Enviar_Email_Relatorio</name>
+        <label>Enviar Email Relatório</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>HtmlBody</field>
+            <value>
+                <stringValue>{!Montar_Cabecalho_Relatorio}{!conteudoRelatorio}{!Montar_Rodape_Relatorio}</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>Formatar_Subject_Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ToAddress</field>
+            <value>
+                <stringValue>example@example.com</stringValue>
+            </value>
+        </inputAssignments>
+        <object>EmailMessage</object>
+    </recordCreates>
+    <recordLookups>
+        <name>getJovensApadrinhados</name>
+        <label>Obter Jovens Apadrinhados</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Verificar_Se_Ha_Jovens</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Padrinho__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Jovem__c</object>
+        <outputReference>getJovensApadrinhadosOutput</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Idade__c</queriedFields>
+        <queriedFields>Situacao_Escolar__c</queriedFields>
+        <queriedFields>Nivel_Trilha__c</queriedFields>
+        <queriedFields>Frequencia_Mensal__c</queriedFields>
+        <queriedFields>Padrinho__c</queriedFields>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>getJovensApadrinhados</targetReference>
+        </connector>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2024-01-01</startDate>
+            <startTime>01:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <name>conteudoRelatorio</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>getJovensApadrinhadosOutput</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Jovem__c</objectType>
+    </variables>
+</Flow>
