@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Só segue para beneficiários. O record type não pode ser filtrado no start do flow, por isso a checagem vem aqui.</description>
+        <name>Decisao_E_Beneficiario</name>
+        <label>É beneficiário?</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_e_beneficiario</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Beneficiario_Jovem</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Buscar_Caso_Aberto</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Guarda contra duplicidade: não abre Caso novo se já existe um aberto do mesmo tipo nos últimos 30 dias.</description>
+        <name>Decisao_Sem_Caso_Recente</name>
+        <label>Não há caso aberto recente?</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <defaultConnectorLabel>Já existe</defaultConnectorLabel>
+        <rules>
+            <name>Nao_ha_caso_aberto</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Buscar_Caso_Aberto</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Buscar_Fila_Socioeducativo</targetReference>
+            </connector>
+            <label>Não há</label>
+        </rules>
+    </decisions>
+    <description>Abre Caso de risco de evasão quando a frequência escolar do jovem beneficiário ativo cai abaixo de 75%. Substitui Jovem_em_Risco_Cria_Tarefa, que rodava sobre Jovem__c e criava Task.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Assunto do caso com nome do jovem e o percentual apurado.</description>
+        <name>Assunto_Caso</name>
+        <dataType>String</dataType>
+        <expression>&quot;Risco de evasão: &quot; &amp; {!$Record.FirstName} &amp; &quot; &quot; &amp; {!$Record.LastName} &amp; &quot; — frequência de &quot; &amp; TEXT({!$Record.Frequencia_Escolar__c}) &amp; &quot;%&quot;</expression>
+    </formulas>
+    <formulas>
+        <description>Recorte de 30 dias para a guarda de duplicidade.</description>
+        <name>Data_Corte_30_Dias</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} - 30</expression>
+    </formulas>
+    <interviewLabel>Jovem — Frequência Baixa Abre Caso {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Jovem — Frequência Baixa Abre Caso</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Caso de risco de evasão, na fila de acompanhamento socioeducativo.</description>
+        <name>Criar_Caso_Risco_Evasao</name>
+        <label>Criar caso de risco de evasão</label>
+        <locationX>176</locationX>
+        <locationY>782</locationY>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>Assunto_Caso</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Monitoramento Escolar</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Buscar_Fila_Socioeducativo.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>Assunto_Caso</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Risco de Evasao</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>Procura caso aberto do mesmo tipo para o mesmo jovem nos últimos 30 dias.</description>
+        <name>Buscar_Caso_Aberto</name>
+        <label>Buscar caso aberto recente</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Decisao_Sem_Caso_Recente</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ContactId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Risco de Evasao</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>Data_Corte_30_Dias</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Resolve o Id da fila em runtime: o Id não existe em tempo de deploy.</description>
+        <name>Buscar_Fila_Socioeducativo</name>
+        <label>Buscar fila socioeducativo</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Caso_Risco_Evasao</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Acompanhamento_Socioeducativo</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decisao_E_Beneficiario</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status_Beneficiario__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Frequencia_Escolar__c</field>
+            <operator>LessThan</operator>
+            <value>
+                <numberValue>75.0</numberValue>
+            </value>
+        </filters>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

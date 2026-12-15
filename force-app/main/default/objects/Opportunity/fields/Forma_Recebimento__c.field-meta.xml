@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Forma_Recebimento__c</fullName>
+    <label>Forma de recebimento</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pix</fullName>
+                <default>false</default>
+                <label>Pix</label>
+            </value>
+            <value>
+                <fullName>Transferencia</fullName>
+                <default>false</default>
+                <label>Transferência</label>
+            </value>
+            <value>
+                <fullName>Dinheiro em evento</fullName>
+                <default>false</default>
+                <label>Dinheiro em evento</label>
+            </value>
+            <value>
+                <fullName>Boleto</fullName>
+                <default>false</default>
+                <label>Boleto</label>
+            </value>
+            <value>
+                <fullName>Especie ou material</fullName>
+                <default>false</default>
+                <label>Espécie / material</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

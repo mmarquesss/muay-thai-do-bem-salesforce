@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Graduacao_CBMT__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Report type versionado: Graduacao_CBMT__c nao expoe report type padrao.</description>
+    <label>MTDB — Graduacoes CBMT</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Nivel__c</field>
+            <table>Graduacao_CBMT__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Resultado__c</field>
+            <table>Graduacao_CBMT__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Data_Exame__c</field>
+            <table>Graduacao_CBMT__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Data_Certificado__c</field>
+            <table>Graduacao_CBMT__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Certificado_Emitido__c</field>
+            <table>Graduacao_CBMT__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Contato__c</field>
+            <table>Graduacao_CBMT__c</table>
+        </columns>
+        <masterLabel>Graduacao</masterLabel>
+    </sections>
+</ReportType>

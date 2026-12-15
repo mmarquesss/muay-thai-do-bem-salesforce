@@ -1,0 +1,760 @@
+<template>
+  <div class="slds-var-p-around_medium painel">
+    <!-- ================================================= Cabeçalho -->
+    <header
+      class="slds-grid slds-grid_align-spread slds-wrap slds-var-m-bottom_medium"
+    >
+      <div class="slds-col">
+        <p class="slds-text-title_caps slds-text-color_weak">MTDB Gestão</p>
+        <h1 class="slds-text-heading_large slds-var-m-top_xx-small">
+          Início &amp; Impacto
+        </h1>
+        <p
+          class="slds-text-body_regular slds-text-color_weak slds-var-m-top_xx-small"
+        >
+          {subtitulo}
+        </p>
+      </div>
+      <div
+        class="slds-col slds-grid slds-grid_vertical-align-center slds-gutters_x-small"
+      >
+        <template lwc:if={painel.periodo}>
+          <span class="slds-badge slds-var-m-right_x-small"
+            >{painel.periodo}</span
+          >
+        </template>
+        <lightning-button
+          variant="brand"
+          label="Acionar famílias em alerta"
+          data-action="acionarFamiliasEmAlerta"
+          onclick={handleAction}
+          disabled={semAlertas}
+        ></lightning-button>
+      </div>
+    </header>
+
+    <!-- ================================================= Carregando -->
+    <template lwc:if={showLoading}>
+      <div class="slds-align_absolute-center slds-var-p-around_xx-large">
+        <lightning-spinner
+          alternative-text="Carregando o painel"
+          size="medium"
+          variant="brand"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <!-- ================================================= Erro -->
+    <template lwc:elseif={showError}>
+      <div
+        class="slds-illustration slds-illustration_small slds-var-p-around_large slds-text-align_center"
+      >
+        <h2 class="slds-text-heading_medium">
+          Não foi possível carregar o painel
+        </h2>
+        <p
+          class="slds-text-body_regular slds-text-color_weak slds-var-m-vertical_small"
+        >
+          {mensagemErro}
+        </p>
+        <lightning-button
+          variant="neutral"
+          label="Tentar novamente"
+          data-action="tentarNovamente"
+          onclick={handleAction}
+        ></lightning-button>
+      </div>
+    </template>
+
+    <!-- ================================================= Conteúdo -->
+    <template lwc:else>
+      <!-- Blocos que a permissão do usuário escondeu. Dizer isso é
+                 melhor do que desenhar zero: zero parece um fato. -->
+      <template lwc:if={temRestricoes}>
+        <div
+          class="slds-box slds-theme_warning slds-var-m-bottom_medium"
+          role="status"
+        >
+          <p>
+            <strong>Parte do painel não aparece com as suas permissões.</strong>
+            Sem acesso a: {restricoesTexto}. Procure um administrador se
+            precisar desses números.
+          </p>
+        </div>
+      </template>
+
+      <!-- Resultado da última ação. Só existe depois de algo acontecer. -->
+      <template lwc:if={aviso}>
+        <div class={avisoClasse} role="status">
+          <p>{aviso}</p>
+        </div>
+      </template>
+
+      <!-- ------------------------------------- Painel de impacto -->
+      <section class="slds-var-m-bottom_large" aria-label="Painel de impacto">
+        <h2 class="slds-text-heading_medium slds-var-m-bottom_small">
+          Painel de impacto
+        </h2>
+
+        <div class="slds-grid slds-wrap slds-gutters_small">
+          <template for:each={metricas} for:item="m">
+            <div
+              key={m.chave}
+              class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-var-m-bottom_small"
+            >
+              <article class="slds-box slds-box_small slds-height_full metrica">
+                <div
+                  class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center metrica__cabecalho"
+                >
+                  <span class="slds-text-title slds-text-color_weak"
+                    >{m.rotulo}</span
+                  >
+                  <template lwc:if={m.semaforo}>
+                    <lightning-badge
+                      label={m.semaforo}
+                      class={m.classeBadge}
+                    ></lightning-badge>
+                  </template>
+                </div>
+
+                <p class="slds-text-heading_large slds-var-m-top_x-small">
+                  {m.valorTexto}
+                </p>
+
+                <p class="slds-text-body_small slds-var-m-top_xx-small">
+                  <template lwc:if={m.temDelta}>
+                    <span class={m.classeDelta}>
+                      <span aria-hidden="true">{m.seta}</span>
+                      {m.deltaTexto}
+                      <span class="slds-assistive-text">{m.direcaoLeitor}</span>
+                    </span>
+                  </template>
+                  <template lwc:else>
+                    <!-- O travessão sozinho não explica nada. O motivo vai no
+                                             title (mouse) e no texto assistivo (leitor de tela). -->
+                    <span class="slds-text-color_weak" title={m.motivoSemDelta}
+                      >—</span
+                    >
+                    <span class="slds-assistive-text">{m.motivoSemDelta}</span>
+                  </template>
+                </p>
+
+                <p
+                  class="slds-text-body_small slds-text-color_weak slds-var-m-top_xx-small metrica__rodape"
+                >
+                  {m.rodape}
+                </p>
+              </article>
+            </div>
+          </template>
+        </div>
+
+        <!-- Demais indicadores -->
+        <article
+          class="slds-card slds-var-m-top_small"
+          aria-label="Demais indicadores acompanhados"
+        >
+          <div class="slds-card__header">
+            <h3 class="slds-text-heading_small">
+              Demais indicadores acompanhados
+            </h3>
+          </div>
+          <div class="slds-card__body slds-card__body_inner">
+            <template lwc:if={temIndicadores}>
+              <table
+                class="slds-table slds-table_cell-buffer slds-table_bordered slds-max-medium-table_stacked"
+              >
+                <thead>
+                  <tr class="slds-line-height_reset">
+                    <th scope="col">
+                      <div class="slds-truncate" title="Indicador">
+                        Indicador
+                      </div>
+                    </th>
+                    <th scope="col" class="slds-text-align_right">
+                      <div class="slds-truncate" title="Valor">Valor</div>
+                    </th>
+                    <th scope="col" class="slds-text-align_right">
+                      <div class="slds-truncate" title="Meta">Meta</div>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="Período">Período</div>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="Semáforo">Semáforo</div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={indicadores} for:item="i">
+                    <tr key={i.id} class="slds-hint-parent">
+                      <th scope="row" data-label="Indicador">
+                        <div class="slds-truncate" title={i.indicador}>
+                          {i.indicador}
+                        </div>
+                      </th>
+                      <td data-label="Valor" class="slds-text-align_right">
+                        {i.valor}
+                      </td>
+                      <td data-label="Meta" class="slds-text-align_right">
+                        {i.meta}
+                      </td>
+                      <td data-label="Período">{i.periodo}</td>
+                      <td data-label="Semáforo">
+                        <template lwc:if={i.temSemaforo}>
+                          <lightning-badge
+                            label={i.semaforo}
+                            class={i.classeBadge}
+                          ></lightning-badge>
+                        </template>
+                        <template lwc:else>
+                          <span
+                            class="slds-text-color_weak"
+                            title="Sem meta definida para este indicador"
+                            >—</span
+                          >
+                        </template>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </template>
+            <template lwc:else>
+              <p class="slds-text-color_weak slds-var-p-around_small">
+                Nenhum indicador acompanhado ainda.
+              </p>
+            </template>
+          </div>
+        </article>
+      </section>
+
+      <!-- ------------------------------------ Arrecadação do mês -->
+      <section class="slds-var-m-bottom_large" aria-label="Arrecadação do mês">
+        <h2 class="slds-text-heading_medium slds-var-m-bottom_small">
+          Arrecadação do mês
+        </h2>
+
+        <div class="slds-grid slds-wrap slds-gutters_small">
+          <!-- Arrecadado -->
+          <div
+            class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-var-m-bottom_small"
+          >
+            <article
+              class="slds-card slds-height_full cartao-arrecadacao"
+              aria-label={tituloArrecadado}
+            >
+              <div class="slds-card__header">
+                <h3 class="slds-text-heading_small">{tituloArrecadado}</h3>
+              </div>
+              <div class="slds-card__body slds-card__body_inner">
+                <span class="slds-text-title slds-text-color_weak"
+                  >Total do mês</span
+                >
+                <p class="slds-text-heading_large slds-var-m-top_xx-small">
+                  {arrecadado.valorTexto}
+                </p>
+                <p class="slds-text-body_small slds-var-m-top_xx-small">
+                  <template lwc:if={arrecadado.temDelta}>
+                    <span class={arrecadado.classeDelta}>
+                      <span aria-hidden="true">{arrecadado.seta}</span>
+                      {arrecadado.deltaTexto}
+                      <span class="slds-assistive-text"
+                        >{arrecadado.direcaoLeitor}</span
+                      >
+                    </span>
+                  </template>
+                  <template lwc:else>
+                    <span
+                      class="slds-text-color_weak"
+                      title={arrecadado.motivoSemDelta}
+                      >—</span
+                    >
+                    <span class="slds-assistive-text"
+                      >{arrecadado.motivoSemDelta}</span
+                    >
+                  </template>
+                </p>
+                <p
+                  class="slds-text-body_small slds-text-color_weak slds-var-m-top_xx-small"
+                >
+                  {arrecadado.rodape}
+                </p>
+
+                <!-- Avanço da meta -->
+                <div class="slds-var-m-top_medium bloco-fecho">
+                  <div class="slds-grid slds-grid_align-spread">
+                    <span id="rot-avanco" class="slds-text-title"
+                      >Avanço da meta do mês</span
+                    >
+                    <strong>{avancoTexto}</strong>
+                  </div>
+                  <div
+                    class="slds-progress-bar slds-var-m-top_xx-small"
+                    role="progressbar"
+                    aria-labelledby="rot-avanco"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow={avancoAria}
+                  >
+                    <span class="slds-progress-bar__value" style={estiloAvanco}>
+                      <span class="slds-assistive-text"
+                        >{avancoTexto} da meta</span
+                      >
+                    </span>
+                  </div>
+                  <p
+                    class="slds-text-body_small slds-text-color_weak slds-var-m-top_xx-small"
+                  >
+                    {legendaAvanco}
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Receita por origem -->
+          <div
+            class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-var-m-bottom_small"
+          >
+            <article
+              class="slds-card slds-height_full cartao-arrecadacao"
+              aria-label="Receita por origem"
+            >
+              <div class="slds-card__header">
+                <h3 class="slds-text-heading_small">Receita por origem</h3>
+              </div>
+              <div class="slds-card__body slds-card__body_inner">
+                <template lwc:if={temOrigens}>
+                  <table
+                    class="slds-table slds-table_cell-buffer slds-table_bordered slds-max-medium-table_stacked"
+                  >
+                    <thead>
+                      <tr class="slds-line-height_reset">
+                        <th scope="col">
+                          <div class="slds-truncate" title="Origem">Origem</div>
+                        </th>
+                        <th scope="col" class="slds-text-align_right">
+                          <div class="slds-truncate" title="Arrecadado (R$)">
+                            Arrecadado (R$)
+                          </div>
+                        </th>
+                        <th scope="col" class="slds-text-align_right">
+                          <div class="slds-truncate" title="Doações">
+                            Doações
+                          </div>
+                        </th>
+                        <th scope="col" class="slds-text-align_right">
+                          <div class="slds-truncate" title="% do total">
+                            % do total
+                          </div>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <template for:each={origens} for:item="o">
+                        <tr key={o.id} class="slds-hint-parent">
+                          <th scope="row" data-label="Origem">
+                            <div class="slds-truncate" title={o.origem}>
+                              {o.origem}
+                            </div>
+                          </th>
+                          <td
+                            data-label="Arrecadado (R$)"
+                            class="slds-text-align_right"
+                          >
+                            {o.valorTexto}
+                          </td>
+                          <td
+                            data-label="Doações"
+                            class="slds-text-align_right"
+                          >
+                            {o.doacoes}
+                          </td>
+                          <td
+                            data-label="% do total"
+                            class="slds-text-align_right"
+                          >
+                            {o.percentualTexto}
+                          </td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </template>
+                <template lwc:else>
+                  <p class="slds-text-color_weak slds-var-p-around_small">
+                    Nenhuma doação recebida neste mês.
+                  </p>
+                </template>
+
+                <!-- Mini-métricas -->
+                <div
+                  class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-top_medium bloco-fecho"
+                >
+                  <div class="slds-col slds-size_1-of-2">
+                    <span
+                      class="slds-text-title slds-text-color_weak mini-metrica__rotulo"
+                      >Falta para a meta</span
+                    >
+                    <p class="slds-text-heading_small slds-var-m-top_xx-small">
+                      {faltaParaMetaTexto}
+                    </p>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                      {legendaDiasRestantes}
+                    </p>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2">
+                    <span
+                      class="slds-text-title slds-text-color_weak mini-metrica__rotulo"
+                      >{rotuloAnoAnterior}</span
+                    >
+                    <p class="slds-text-heading_small slds-var-m-top_xx-small">
+                      {anoAnteriorTexto}
+                    </p>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                      {legendaAnoAnterior}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- --------------------------------------- Alertas de evasão -->
+      <section aria-label={tituloAlertas}>
+        <h2 class="slds-text-heading_medium slds-var-m-bottom_small">
+          {tituloAlertas}
+        </h2>
+
+        <article class="slds-card" aria-label="Fila de acionamento">
+          <div class="slds-card__header">
+            <h3 class="slds-text-heading_small">Fila de acionamento</h3>
+          </div>
+          <div class="slds-card__body slds-card__body_inner">
+            <!-- Filtros -->
+            <div
+              class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-bottom_small"
+              role="search"
+            >
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                <!-- O rótulo fica visível de propósito: ao lado de três
+                     comboboxes rotulados, esconder só este o levanta a altura
+                     de um rótulo e quebra a linha de base da barra de filtros. -->
+                <lightning-input
+                  type="search"
+                  label="Buscar"
+                  placeholder="Buscar jovem"
+                  data-filtro="busca"
+                  value={filtroBusca}
+                  onchange={handleBusca}
+                ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                <lightning-combobox
+                  label="Núcleo"
+                  value={filtroNucleo}
+                  options={painel.opcoesNucleo}
+                  data-filtro="nucleo"
+                  onchange={handleNucleo}
+                ></lightning-combobox>
+              </div>
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                <lightning-combobox
+                  label="Situação"
+                  value={filtroSituacao}
+                  options={painel.opcoesSituacao}
+                  data-filtro="situacao"
+                  onchange={handleSituacao}
+                ></lightning-combobox>
+              </div>
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                <lightning-combobox
+                  label="Último contato"
+                  value={filtroContato}
+                  options={opcoesContato}
+                  data-filtro="contato"
+                  onchange={handleContato}
+                ></lightning-combobox>
+              </div>
+            </div>
+
+            <div
+              class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-var-m-bottom_x-small"
+            >
+              <p
+                class="slds-text-body_small slds-text-color_weak"
+                aria-live="polite"
+              >
+                {contagemAlertas}
+              </p>
+              <lightning-button
+                variant="neutral"
+                label="Acionar famílias selecionadas"
+                data-action="acionarSelecionadas"
+                onclick={handleAction}
+                disabled={semSelecao}
+              ></lightning-button>
+            </div>
+
+            <template lwc:if={temAlertasVisiveis}>
+              <table
+                class="slds-table slds-table_cell-buffer slds-table_bordered slds-max-medium-table_stacked"
+              >
+                <thead>
+                  <tr class="slds-line-height_reset">
+                    <th scope="col" class="coluna-selecao">
+                      <lightning-input
+                        type="checkbox"
+                        label="Selecionar todos"
+                        variant="label-hidden"
+                        checked={todosSelecionados}
+                        data-selecao="todos"
+                        onchange={handleSelecionarTodos}
+                      ></lightning-input>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="Jovem">
+                        Jovem (abre a ficha)
+                      </div>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="Núcleo">Núcleo</div>
+                    </th>
+                    <th scope="col" class="slds-text-align_right">
+                      <div class="slds-truncate" title="Frequência">
+                        Frequência
+                      </div>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="Situação">Situação</div>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="Último contato">
+                        Último contato
+                      </div>
+                    </th>
+                    <th scope="col">
+                      <span class="slds-assistive-text">Ações</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={alertasVisiveis} for:item="a">
+                    <tr key={a.id} data-id={a.id} class="slds-hint-parent">
+                      <td data-label="Selecionar" class="coluna-selecao">
+                        <lightning-input
+                          type="checkbox"
+                          label={a.rotuloSelecao}
+                          variant="label-hidden"
+                          data-id={a.id}
+                          checked={a.selecionado}
+                          onchange={handleSelecionarLinha}
+                        ></lightning-input>
+                      </td>
+                      <th scope="row" data-label="Jovem">
+                        <a
+                          href="#"
+                          data-id={a.id}
+                          onclick={handleAbrirFicha}
+                          title={a.jovem}
+                          >{a.jovem}</a
+                        >
+                      </th>
+                      <td data-label="Núcleo">{a.nucleoTexto}</td>
+                      <td data-label="Frequência" class="slds-text-align_right">
+                        {a.frequenciaTexto}
+                      </td>
+                      <td data-label="Situação">
+                        <lightning-badge
+                          label={a.situacao}
+                          class={a.classeBadge}
+                        ></lightning-badge>
+                      </td>
+                      <td data-label="Último contato">
+                        {a.ultimoContatoTexto}
+                      </td>
+                      <td data-label="Ações">
+                        <lightning-button
+                          variant="neutral"
+                          label="Acionar família"
+                          data-id={a.id}
+                          onclick={handleAcionarUm}
+                        ></lightning-button>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </template>
+
+            <template lwc:else>
+              <div class="slds-var-p-around_large slds-text-align_center">
+                <h4 class="slds-text-heading_small">{tituloVazio}</h4>
+                <p
+                  class="slds-text-body_regular slds-text-color_weak slds-var-m-top_xx-small"
+                >
+                  {mensagemVazio}
+                </p>
+              </div>
+            </template>
+          </div>
+        </article>
+
+        <!-- Evidência da afirmação -->
+        <template lwc:if={painel.evidenciaAlertas}>
+          <div class="slds-box slds-box_x-small slds-var-m-top_small evidencia">
+            <div
+              class="slds-grid slds-wrap slds-grid_vertical-align-center slds-gutters_x-small"
+            >
+              <span class="slds-col slds-text-body_regular"
+                >{painel.afirmacaoAlertas}</span
+              >
+              <lightning-button
+                class="slds-col"
+                variant="base"
+                label="Ver evidência"
+                icon-name="utility:info"
+                aria-haspopup="dialog"
+                aria-expanded={evidenciaAberta}
+                data-action="verEvidencia"
+                onclick={handleAbrirEvidencia}
+              ></lightning-button>
+              <span class="slds-col slds-text-body_small slds-text-color_weak">
+                · {painel.evidenciaAlertas.fonte}
+              </span>
+            </div>
+          </div>
+        </template>
+      </section>
+    </template>
+
+    <!-- ============================================ Gaveta de evidência -->
+    <template lwc:if={mostrarEvidencia}>
+      <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        aria-labelledby="ev-titulo"
+        class="slds-modal slds-fade-in-open slds-modal_medium"
+      >
+        <div class="slds-modal__container">
+          <header class="slds-modal__header">
+            <lightning-button-icon
+              class="slds-modal__close"
+              icon-name="utility:close"
+              variant="bare-inverse"
+              alternative-text="Fechar evidência"
+              onclick={handleFecharEvidencia}
+            ></lightning-button-icon>
+            <h2 id="ev-titulo" class="slds-text-heading_medium">
+              Base da frequência
+            </h2>
+          </header>
+
+          <div class="slds-modal__content slds-var-p-around_medium">
+            <div class="slds-box slds-box_x-small slds-var-m-bottom_medium">
+              <p class="slds-text-title_caps slds-text-color_weak">Afirmação</p>
+              <p class="slds-var-m-top_xx-small">
+                {painel.evidenciaAlertas.afirmacao}
+              </p>
+            </div>
+
+            <dl class="slds-dl_horizontal">
+              <dt class="slds-dl_horizontal__label slds-text-color_weak">
+                Fonte
+              </dt>
+              <dd class="slds-dl_horizontal__detail">
+                {painel.evidenciaAlertas.fonte}
+              </dd>
+
+              <dt class="slds-dl_horizontal__label slds-text-color_weak">
+                Referência
+              </dt>
+              <dd class="slds-dl_horizontal__detail referencia">
+                {painel.evidenciaAlertas.referencia}
+              </dd>
+
+              <dt class="slds-dl_horizontal__label slds-text-color_weak">
+                Considerados
+              </dt>
+              <dd class="slds-dl_horizontal__detail">
+                {painel.evidenciaAlertas.considerados}
+              </dd>
+
+              <dt class="slds-dl_horizontal__label slds-text-color_weak">
+                Coletado em
+              </dt>
+              <dd class="slds-dl_horizontal__detail">
+                {painel.evidenciaAlertas.coletadoEm}
+              </dd>
+
+              <dt class="slds-dl_horizontal__label slds-text-color_weak">
+                Coletado por
+              </dt>
+              <dd class="slds-dl_horizontal__detail">
+                {painel.evidenciaAlertas.coletadoPor}
+              </dd>
+            </dl>
+
+            <h3
+              class="slds-text-heading_small slds-var-m-top_medium slds-var-m-bottom_x-small"
+            >
+              Dado bruto
+            </h3>
+            <template lwc:if={temLinhasEvidencia}>
+              <table
+                class="slds-table slds-table_cell-buffer slds-table_bordered"
+              >
+                <caption class="slds-assistive-text">
+                  Dado bruto
+                </caption>
+                <thead>
+                  <tr class="slds-line-height_reset">
+                    <th scope="col">
+                      <div class="slds-truncate" title="Campo">Campo</div>
+                    </th>
+                    <th scope="col">
+                      <div class="slds-truncate" title="Valor">Valor</div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template
+                    for:each={painel.evidenciaAlertas.linhas}
+                    for:item="l"
+                  >
+                    <tr key={l.id} class="slds-hint-parent">
+                      <th scope="row">
+                        <div class="slds-truncate" title={l.campo}>
+                          {l.campo}
+                        </div>
+                      </th>
+                      <td>{l.valor}</td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </template>
+            <template lwc:else>
+              <p class="slds-text-color_weak">
+                Nenhum jovem entrou na conta — não há linha para mostrar.
+              </p>
+            </template>
+          </div>
+
+          <footer class="slds-modal__footer">
+            <lightning-button
+              variant="neutral"
+              label="Fechar"
+              onclick={handleFecharEvidencia}
+            ></lightning-button>
+          </footer>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+  </div>
+</template>

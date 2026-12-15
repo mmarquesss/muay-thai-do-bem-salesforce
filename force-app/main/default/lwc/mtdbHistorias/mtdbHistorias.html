@@ -1,0 +1,106 @@
+<template>
+  <div class="layout">
+    <section class="cartao lista" aria-labelledby="his-titulo">
+      <header class="cabeca">
+        <div>
+          <h2 id="his-titulo">Histórias do portal</h2>
+          <p class="sub">{resumoContagem}</p>
+        </div>
+        <lightning-button variant="brand" label="Nova história" icon-name="utility:add" onclick={nova}></lightning-button>
+      </header>
+      <div class="filtro" role="radiogroup" aria-label="Filtrar histórias">
+        <template for:each={filtros} for:item="f">
+          <button key={f.valor} type="button" role="radio" aria-checked={f.marcado} class={f.classe} data-valor={f.valor} onclick={filtrar}>{f.rotulo}</button>
+        </template>
+      </div>
+      <template lwc:if={erro}><div class="alerta alerta--erro" role="alert">{erro}</div></template>
+      <template lwc:if={temItens}>
+        <ul class="itens">
+          <template for:each={itensVisiveis} for:item="h">
+            <li key={h.id}>
+              <button type="button" class={h.classe} data-id={h.id} onclick={selecionar} aria-current={h.atual}>
+                <span class="item__titulo">{h.titulo}</span>
+                <span class="item__meta">{h.categoria} · {h.dataTexto}</span>
+                <span class={h.seloClasse}>{h.status}</span>
+              </button>
+            </li>
+          </template>
+        </ul>
+      </template>
+      <template lwc:else><p class="vazio">Nenhuma história aqui ainda. Conte a primeira conquista dos jovens.</p></template>
+    </section>
+
+    <section class="cartao editor" aria-label="Editor da história">
+      <template lwc:if={editando}>
+        <header class="cabeca">
+          <h2>{tituloEditor}</h2>
+          <div class="acoes">
+            <template lwc:if={selecionadaId}>
+              <lightning-button label={rotuloPublicar} variant={variantePublicar} onclick={alternarPublicacao} disabled={salvando}></lightning-button>
+            </template>
+            <lightning-button label="Fechar" onclick={fechar}></lightning-button>
+          </div>
+        </header>
+        <div class="alerta alerta--aviso" role="note">
+          ECA: história que identifica um jovem só é publicada com a autorização de imagem do responsável confirmada.
+        </div>
+        <lightning-record-edit-form object-api-name="Historia__c" record-id={selecionadaId} onsuccess={salvo} onerror={falhou} onsubmit={enviando}>
+          <lightning-messages></lightning-messages>
+          <div class="grade">
+            <lightning-input-field field-name="Titulo__c"></lightning-input-field>
+            <lightning-input-field field-name="Categoria__c"></lightning-input-field>
+          </div>
+          <lightning-input-field field-name="Publico__c"></lightning-input-field>
+          <lightning-input-field field-name="Resumo__c"></lightning-input-field>
+          <lightning-input-field field-name="Conteudo__c"></lightning-input-field>
+          <fieldset class="bloco">
+            <legend>Imagem</legend>
+            <template lwc:if={selecionadaId}>
+              <div class="imagem">
+                <template lwc:if={imagemAtual}>
+                  <img class="imagem__previa" src={imagemAtual} alt="Prévia da imagem da história" />
+                </template>
+                <template lwc:else>
+                  <div class="imagem__vazia">Sem imagem</div>
+                </template>
+                <div class="imagem__acoes">
+                  <lightning-file-upload label="Enviar imagem (JPG, PNG ou WEBP)" name="imagemHistoria" accept={tiposImagem}
+                    record-id={selecionadaId} onuploadfinished={imagemEnviada}></lightning-file-upload>
+                  <p class="dica">A imagem ganha um link público para o portal. Foto de jovem só com a autorização de imagem confirmada.</p>
+                </div>
+              </div>
+            </template>
+            <template lwc:else>
+              <p class="dica">Salve o rascunho para poder enviar a imagem.</p>
+            </template>
+            <lightning-input-field field-name="Texto_Alternativo__c"></lightning-input-field>
+          </fieldset>
+          <div class="grade">
+            <lightning-input-field field-name="Mostra_Jovem__c"></lightning-input-field>
+            <lightning-input-field field-name="Autorizacao_Imagem_Confirmada__c"></lightning-input-field>
+            <lightning-input-field field-name="Destaque__c"></lightning-input-field>
+          </div>
+          <fieldset class="bloco bloco--doacao">
+            <legend>Pedido de doação para este caso</legend>
+            <p class="dica">Ex.: campeonato, jovem precisando de ajuda. Aparece embaixo da história no portal, com o Pix.</p>
+            <div class="grade">
+              <lightning-input-field field-name="Pede_Doacao__c"></lightning-input-field>
+              <lightning-input-field field-name="Meta_Doacao__c"></lightning-input-field>
+            </div>
+            <lightning-input-field field-name="Chamada_Doacao__c"></lightning-input-field>
+            <lightning-input-field field-name="Chave_Pix_Caso__c"></lightning-input-field>
+          </fieldset>
+          <div class="rodape">
+            <lightning-button type="submit" variant="brand" label="Salvar rascunho" disabled={salvando}></lightning-button>
+          </div>
+        </lightning-record-edit-form>
+      </template>
+      <template lwc:else>
+        <div class="vazio vazio--grande">
+          <strong>Escolha uma história ou crie uma nova</strong>
+          <p>O que for publicado aparece na seção "Histórias" do portal público, com os destaques primeiro.</p>
+        </div>
+      </template>
+    </section>
+  </div>
+</template>

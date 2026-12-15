@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Isenta da regra Exige_canal_de_captacao. Somente para quem roda o NPSP Health Check. Não atribuir à equipe.</description>
+    <isLicensed>false</isLicensed>
+    <label>Ignorar exigência de campanha</label>
+</CustomPermission>

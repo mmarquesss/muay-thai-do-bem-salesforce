@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consentimento_LGPD__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Para menor de idade, quem assina e o responsavel legal. A matricula ativa exige este campo.</description>
+    <label>Consentimento LGPD assinado</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

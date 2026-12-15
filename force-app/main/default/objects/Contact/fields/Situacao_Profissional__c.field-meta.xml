@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Situacao_Profissional__c</fullName>
+    <description>Situacao de trabalho. Acompanhada no monitoramento do egresso.</description>
+    <label>Situacao Profissional</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Estudante</fullName>
+                <default>false</default>
+                <label>Estudante</label>
+            </value>
+            <value>
+                <fullName>Estagio</fullName>
+                <default>false</default>
+                <label>Estagio</label>
+            </value>
+            <value>
+                <fullName>Aprendiz</fullName>
+                <default>false</default>
+                <label>Aprendiz</label>
+            </value>
+            <value>
+                <fullName>Empregado CLT</fullName>
+                <default>false</default>
+                <label>Empregado CLT</label>
+            </value>
+            <value>
+                <fullName>Autonomo</fullName>
+                <default>false</default>
+                <label>Autonomo</label>
+            </value>
+            <value>
+                <fullName>Desempregado</fullName>
+                <default>false</default>
+                <label>Desempregado</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

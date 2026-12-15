@@ -1,0 +1,63 @@
+<template>
+  <main class="pagina">
+    <header class="cabecalho">
+      <div>
+        <span class="sobretitulo">{sobretitulo}</span>
+        <h1>{titulo}</h1>
+        <p class="subtitulo">{subtitulo}</p>
+      </div>
+      <div class="filtros"><slot name="filtros"></slot></div>
+    </header>
+
+    <template lwc:if={erro}><div class="alerta" role="alert">{erro}</div></template>
+    <template lwc:if={carregando}><lightning-spinner alternative-text="Carregando o painel" size="small"></lightning-spinner></template>
+
+    <template lwc:if={painel}>
+      <section class="kpis" aria-label="Indicadores principais">
+        <template for:each={painel.kpis} for:item="k">
+          <div key={k.chave} class={k.classe}>
+            <span class="kpi__rotulo">{k.rotulo}</span>
+            <strong class="kpi__valor">{k.valorTexto}</strong>
+            <span class="kpi__legenda">{k.legenda}</span>
+            <template lwc:if={k.url}><a class="kpi__link" href={k.url}>Ver detalhe</a></template>
+          </div>
+        </template>
+      </section>
+
+      <section class="graficos" aria-label="Gráficos">
+        <template for:each={painel.graficos} for:item="g">
+          <div key={g.chave} class="cartao">
+            <c-mtdb-grafico-barras titulo={g.titulo} subtitulo={g.subtitulo} formato={g.formato}
+              barras={g.barras} url-relatorio={g.url}></c-mtdb-grafico-barras>
+          </div>
+        </template>
+      </section>
+
+      <section class="listas" aria-label="Listas de acompanhamento">
+        <template for:each={painel.listas} for:item="l">
+          <div key={l.chave} class="cartao">
+            <div class="lista__cabeca">
+              <h2>{l.titulo}</h2>
+              <template lwc:if={l.url}><a class="link" href={l.url}>Ver relatório</a></template>
+            </div>
+            <template lwc:if={l.temLinhas}>
+              <ul class="lista">
+                <template for:each={l.linhas} for:item="x">
+                  <li key={x.id} class="item">
+                    <div class="item__texto">
+                      <a href={x.url}>{x.titulo}</a>
+                      <span>{x.subtitulo}</span>
+                    </div>
+                    <span class={x.classe}>{x.valor}</span>
+                  </li>
+                </template>
+              </ul>
+            </template>
+            <template lwc:else><p class="vazio">{l.vazio}</p></template>
+          </div>
+        </template>
+      </section>
+      <p class="rodape">Atualizado em {geradoEmTexto} · números calculados com o seu acesso.</p>
+    </template>
+  </main>
+</template>

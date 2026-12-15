@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>npe03__Recurring_Donation__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Report type versionado: npe03__Recurring_Donation__c nao expoe report type padrao.</description>
+    <label>MTDB — Doacoes Recorrentes</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>npe03__Amount__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>npsp__Status__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Nivel_Apadrinhamento__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Canal_Pagamento__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Data_Primeira_Doacao__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>npe03__Contact__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Jovem_Apadrinhado__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <masterLabel>Doacao Recorrente</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Exibir_no_Mural__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Nome_no_Mural__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Plano_Ativado_Em__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <masterLabel>Doações recorrentes</masterLabel>
+    </sections>
+</ReportType>

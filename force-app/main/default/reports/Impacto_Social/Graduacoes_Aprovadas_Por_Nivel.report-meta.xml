@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Graduacao_CBMT__c$Data_Exame__c</field>
+    </columns>
+    <columns>
+        <field>Graduacao_CBMT__c$Certificado_Emitido__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>Graduacao_CBMT__c$Resultado__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>Aprovado</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Graduacao_CBMT__c$Nivel__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Graduacoes aprovadas por nivel</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>MTDB_Graduacoes_CBMT__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Graduacao_CBMT__c$Data_Exame__c</dateColumn>
+        <interval>INTERVAL_CURRENT</interval>
+    </timeFrameFilter>
+</Report>

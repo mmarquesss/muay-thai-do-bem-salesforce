@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Frequencia_Escolar__c</fullName>
+    <description>Percentual de frequencia escolar do mes de referencia. Abaixo de 75% dispara o Flow de alerta de evasao.</description>
+    <inlineHelpText>Informe de 0 a 100. Valores abaixo de 75 abrem Caso automatico de risco de evasao.</inlineHelpText>
+    <label>Frequencia Escolar (%)</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Percent</type>
+</CustomField>

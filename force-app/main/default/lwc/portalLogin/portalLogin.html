@@ -1,0 +1,63 @@
+<template>
+  <div class="tela">
+    <aside class="marca-painel">
+      <a class="voltar" href={urlPortal}>← Voltar ao portal</a>
+      <div class="marca-painel__conteudo">
+        <img class="marca-painel__icone" src={icone} alt="" width="88" height="88" />
+        <p class="sobretitulo">Instituto Muay Thai do Bem</p>
+        <p class="marca-painel__titulo">Minha área</p>
+        <ul class="beneficios">
+          <li>Acompanhe suas doações e o apadrinhamento</li>
+          <li>Registre suas horas de voluntariado</li>
+          <li>Receba os comunicados da equipe</li>
+          <li>Veja a transparência do Instituto</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="formulario">
+      <div class="cartao">
+        <template lwc:if={emEntrar}>
+          <h1>Entrar</h1>
+          <p class="sub">Acesso de voluntários e doadores.</p>
+          <form onsubmit={enviarLogin} data-id="form-entrar" novalidate>
+            <label class="campo"><span>E-mail de acesso</span>
+              <input name="usuario" type="email" autocomplete="username" inputmode="email" required />
+            </label>
+            <label class="campo"><span>Senha</span>
+              <span class="senha">
+                <input name="senha" type={tipoSenha} autocomplete="current-password" required />
+                <button type="button" class="senha__mostrar" aria-pressed={ariaMostrar} onclick={alternarSenha}>{rotuloMostrar}</button>
+              </span>
+            </label>
+            <template lwc:if={erro}><p class="erro" role="alert" data-id="erro">{erro}</p></template>
+            <button class="botao" type="submit" disabled={enviando}>{rotuloEntrar}</button>
+          </form>
+          <p class="rodape-form">
+            <a href="#esqueci" class="link" onclick={irEsqueci} data-id="ir-esqueci">Esqueci minha senha</a>
+          </p>
+          <p class="ajuda">Ainda não tem acesso? Fale com a equipe pelo formulário <a class="link" href={urlPortal}>Quero apoiar</a> do portal.</p>
+        </template>
+
+        <template lwc:if={emEsqueci}>
+          <h1>Nova senha</h1>
+          <p class="sub">Informe o e-mail de acesso e enviaremos um link para criar uma nova senha.</p>
+          <form onsubmit={enviarEsqueci} data-id="form-esqueci" novalidate>
+            <label class="campo"><span>E-mail de acesso</span>
+              <input name="usuario" type="email" autocomplete="username" inputmode="email" required />
+            </label>
+            <template lwc:if={erro}><p class="erro" role="alert" data-id="erro">{erro}</p></template>
+            <button class="botao" type="submit" disabled={enviando}>{rotuloEnviarLink}</button>
+          </form>
+          <p class="rodape-form"><a href="#entrar" class="link" onclick={irEntrar}>Voltar para o login</a></p>
+        </template>
+
+        <template lwc:if={emEnviado}>
+          <h1>Confira seu e-mail</h1>
+          <p class="sub" role="status" data-id="enviado">Se o e-mail tiver acesso ao portal, você vai receber um link para criar a nova senha. Veja também a caixa de spam.</p>
+          <p class="rodape-form"><a href="#entrar" class="link" onclick={irEntrar}>Voltar para o login</a></p>
+        </template>
+      </div>
+    </main>
+  </div>
+</template>

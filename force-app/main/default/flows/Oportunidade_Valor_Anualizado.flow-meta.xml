@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Gravar_Valor_Anual</name>
+        <label>Gravar o valor anualizado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Amount</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Valor_Anual</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Transforma o valor mensal do apoio no valor anualizado do campo padrao Valor.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Valor_Anual</name>
+        <dataType>Currency</dataType>
+        <expression>{!$Record.Valor_Mensal__c} * 12</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Oportunidade valor anualizado {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Oportunidade valor anualizado</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Gravar_Valor_Anual</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Valor_Mensal__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

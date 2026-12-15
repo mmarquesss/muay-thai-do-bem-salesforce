@@ -1,0 +1,71 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Minha área",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "dxpStyle" : { },
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"e8bca2e3-638d-431b-bc92-2519bde89bfd\",\"columns\":[{\"UUID\":\"a9e94eba-721e-434b-bdf7-1f7b84ce5eda\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : {
+                "dxpStyle" : { }
+              },
+              "definition" : "c:portalAreaApoiador",
+              "id" : "8d328c63-a389-46e4-8d1c-ed786a5b3d60",
+              "type" : "component"
+            } ],
+            "id" : "a9e94eba-721e-434b-bdf7-1f7b84ce5eda",
+            "name" : "col1",
+            "title" : "Coluna 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "e8bca2e3-638d-431b-bc92-2519bde89bfd",
+          "type" : "component"
+        } ],
+        "id" : "af41cb8c-ffdb-4884-8aed-e9d03fd9b8dd",
+        "name" : "content",
+        "title" : "Conteúdo",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "dxpStyle" : { },
+            "pageTitle" : "Minha área | Instituto Muay Thai do Bem",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "36ed9ce5-3b39-4e27-96f7-f4b3a0cc4288",
+          "type" : "component"
+        } ],
+        "id" : "bf75eb72-4706-4a66-80cf-b33ad2af76df",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "b1e44e0d-189f-44d8-b7eb-e35bd1af4902",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-minha-area"
+  },
+  "urlName" : "minha-area"
+}

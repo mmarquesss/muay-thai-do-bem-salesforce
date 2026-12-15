@@ -1,0 +1,99 @@
+<template>
+  <main class="pagina">
+    <header class="cabecalho">
+      <div>
+        <span class="sobretitulo">Programa socioesportivo</span>
+        <h1>Matrícula de jovem</h1>
+        <p class="subtitulo">Cadastre o jovem, o responsável legal e registre o consentimento LGPD antes de ativar a matrícula.</p>
+      </div>
+      <div class="acoes">
+        <span class={classeSelo}>{rotuloSelo}</span>
+        <lightning-button variant="brand" label="Ativar matrícula" onclick={ativar} disabled={bloqueado}></lightning-button>
+      </div>
+    </header>
+
+    <template lwc:if={concluido}>
+      <div class="alerta alerta--sucesso" role="status">
+        <strong>Matrícula {concluido.numeroMatricula} ativada.</strong>
+        <p>{nomeCompletoJovem} já aparece na chamada da turma {dados.turma}.</p>
+        <lightning-button variant="neutral" label="Nova matrícula" onclick={novaMatricula}></lightning-button>
+      </div>
+    </template>
+    <template lwc:else>
+      <template lwc:if={semConsentimento}>
+        <div class="alerta alerta--aviso" role="status">
+          <strong>Consentimento LGPD pendente</strong>
+          <p>A matrícula só pode ser ativada depois que o responsável legal aceitar o termo {versaoTermo}.</p>
+        </div>
+      </template>
+      <template lwc:if={erro}>
+        <div class="alerta alerta--erro" role="alert">{erro}</div>
+      </template>
+
+      <section class="progresso" aria-label="Andamento do cadastro">
+        <template for:each={etapas} for:item="e">
+          <div key={e.rotulo} class="etapa">
+            <div class="etapa__topo"><span>{e.rotulo}</span><strong>{e.pct}%</strong></div>
+            <div class="trilho" role="progressbar" aria-label={e.rotulo} aria-valuemin="0" aria-valuemax="100" aria-valuenow={e.pct}>
+              <div class={e.classe} style={e.estilo}></div>
+            </div>
+            <span class="legenda">{e.legenda}</span>
+          </div>
+        </template>
+      </section>
+
+      <lightning-tabset active-tab-value={abaAtiva}>
+        <lightning-tab label="Jovem" value="jovem" onactive={trocarAba}>
+          <div class="cartao grade">
+            <lightning-input label="Nome" name="jovemNome" required value={dados.jovemNome} onchange={mudar}></lightning-input>
+            <lightning-input label="Sobrenome" name="jovemSobrenome" required value={dados.jovemSobrenome} onchange={mudar}></lightning-input>
+            <lightning-input type="date" label="Data de nascimento" name="nascimento" required value={dados.nascimento} onchange={mudar}
+              field-level-help="Menores de 18 anos exigem responsável legal com consentimento."></lightning-input>
+            <lightning-input label="CPF" name="jovemCpf" value={dados.jovemCpf} onchange={mudar} placeholder="000.000.000-00"></lightning-input>
+            <lightning-combobox label="Núcleo" name="nucleo" required options={opcoesNucleo} value={dados.nucleo} onchange={mudar}></lightning-combobox>
+            <lightning-input label="Escola" name="escola" value={dados.escola} onchange={mudar}></lightning-input>
+            <lightning-combobox label="Situação escolar" name="situacaoEscolar" options={opcoesSituacao} value={dados.situacaoEscolar} onchange={mudar}></lightning-combobox>
+          </div>
+        </lightning-tab>
+        <lightning-tab label="Responsável legal" value="responsavel" onactive={trocarAba}>
+          <div class="cartao">
+            <div class="busca">
+              <lightning-input label="CPF do responsável" name="responsavelCpf" value={dados.responsavelCpf} onchange={mudar} placeholder="000.000.000-00"></lightning-input>
+              <lightning-button label="Buscar cadastro" onclick={buscarResponsavel}></lightning-button>
+            </div>
+            <template lwc:if={responsavelEncontrado}>
+              <div class="alerta alerta--info" role="status">
+                Responsável já cadastrado: <strong>{responsavelEncontrado.FirstName} {responsavelEncontrado.LastName}</strong>. Ele será vinculado, sem criar outro cadastro.
+                <lightning-button variant="base" label="Não é esta pessoa" onclick={descartarResponsavel}></lightning-button>
+              </div>
+            </template>
+            <template lwc:else>
+              <div class="grade">
+                <lightning-input label="Nome" name="responsavelNome" value={dados.responsavelNome} onchange={mudar}></lightning-input>
+                <lightning-input label="Sobrenome" name="responsavelSobrenome" required value={dados.responsavelSobrenome} onchange={mudar}></lightning-input>
+                <lightning-input type="tel" label="Telefone / WhatsApp" name="responsavelTelefone" value={dados.responsavelTelefone} onchange={mudar}></lightning-input>
+                <lightning-input type="email" label="E-mail" name="responsavelEmail" value={dados.responsavelEmail} onchange={mudar}></lightning-input>
+                <lightning-input label="Parentesco" name="parentesco" value={dados.parentesco} onchange={mudar} placeholder="Mãe, pai, avó, tutor..."></lightning-input>
+              </div>
+            </template>
+          </div>
+        </lightning-tab>
+        <lightning-tab label="Consentimento LGPD" value="consentimento" onactive={trocarAba}>
+          <div class="cartao">
+            <p class="termo"><strong>Termo de consentimento ({versaoTermo})</strong><br />
+              Autorizo o Instituto Muay Thai do Bem a tratar os dados do jovem sob minha responsabilidade para matrícula,
+              acompanhamento esportivo e escolar e contato com a família, conforme a LGPD e o ECA. Posso revogar a qualquer momento.</p>
+            <lightning-input type="checkbox" label="O responsável legal leu e aceitou o termo" name="consentimento" checked={dados.consentimento} onchange={mudar}></lightning-input>
+            <lightning-input type="checkbox" label="Autoriza o uso de imagem do jovem (site, redes sociais, materiais)" name="autorizacaoImagem" checked={dados.autorizacaoImagem} onchange={mudar}></lightning-input>
+          </div>
+        </lightning-tab>
+        <lightning-tab label="Matrícula" value="matricula" onactive={trocarAba}>
+          <div class="cartao grade">
+            <lightning-input label="Turma" name="turma" value={dados.turma} onchange={mudar} placeholder="Ex.: Turma A - 14h"></lightning-input>
+            <lightning-input type="date" label="Data de início" name="dataInicio" required value={dados.dataInicio} onchange={mudar}></lightning-input>
+          </div>
+        </lightning-tab>
+      </lightning-tabset>
+    </template>
+  </main>
+</template>

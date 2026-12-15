@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>MTDB - Bloco Pix</masterLabel>
+    <description
+  >QR Code e botão copiar chave Pix. Não integra pagamento, não chama Apex e não lê dado da org.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+        name="titulo"
+        type="String"
+        label="Título"
+        default="Doe por Pix"
+      />
+            <property
+        name="chavePix"
+        type="String"
+        label="Chave Pix (validada pela diretoria)"
+      />
+            <property
+        name="tipoChave"
+        type="String"
+        label="Tipo da chave (CNPJ, e-mail...)"
+        default="CNPJ"
+      />
+            <property
+        name="recebedor"
+        type="String"
+        label="Recebedor"
+        default="Instituto Muay Thai do Bem"
+      />
+            <property
+        name="instituicao"
+        type="String"
+        label="Instituição bancária"
+      />
+            <property
+        name="urlQrCode"
+        type="String"
+        label="URL da imagem do QR Code (CMS ou static resource)"
+      />
+            <property
+        name="linkFormulario"
+        type="String"
+        label="Link do formulário de interesse"
+        default="#quero-apoiar"
+      />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

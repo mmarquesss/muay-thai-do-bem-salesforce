@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Responsavel_Legal__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Atalho de leitura para o responsavel principal. O vinculo formal fica em npe4__Relationship__c (NPSP).</description>
+    <label>Responsável legal</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Jovens sob responsabilidade</relationshipLabel>
+    <relationshipName>Jovens_sob_Responsabilidade</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Lookup</type>
+</CustomField>

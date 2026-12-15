@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consentimento_Texto__c</fullName>
+    <description>Copia literal do termo que a pessoa leu ao aceitar. Prova auditavel.</description>
+    <label>Texto do consentimento aceito</label>
+    <length>5000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

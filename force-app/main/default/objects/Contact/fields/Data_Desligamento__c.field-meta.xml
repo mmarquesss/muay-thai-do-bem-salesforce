@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Desligamento__c</fullName>
+    <description>Quando o jovem deixou o programa. Sem esta data a taxa de evasao do trimestre nao tem como ser apurada - o Status_Beneficiario__c diz QUE saiu, nao QUANDO.</description>
+    <label>Data de Desligamento</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Date</type>
+</CustomField>

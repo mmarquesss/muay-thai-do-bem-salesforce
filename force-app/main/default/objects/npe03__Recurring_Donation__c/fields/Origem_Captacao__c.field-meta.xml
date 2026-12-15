@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Origem_Captacao__c</fullName>
+    <description>Complemento ao Primary Campaign Source do NPSP. Sustenta o criterio de identificar a origem de 80% das doacoes recorrentes.</description>
+    <inlineHelpText>A fonte primaria e a campanha. Use este campo quando a doacao nao vier de campanha.</inlineHelpText>
+    <label>Origem da Captacao</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Site</fullName>
+                <default>false</default>
+                <label>Site / Experience Cloud</label>
+            </value>
+            <value>
+                <fullName>Indicacao</fullName>
+                <default>false</default>
+                <label>Indicacao</label>
+            </value>
+            <value>
+                <fullName>Evento</fullName>
+                <default>false</default>
+                <label>Evento</label>
+            </value>
+            <value>
+                <fullName>Rede Social</fullName>
+                <default>false</default>
+                <label>Rede Social</label>
+            </value>
+            <value>
+                <fullName>Empresa Parceira</fullName>
+                <default>false</default>
+                <label>Empresa Parceira</label>
+            </value>
+            <value>
+                <fullName>Campanha Email</fullName>
+                <default>false</default>
+                <label>Campanha de E-mail</label>
+            </value>
+            <value>
+                <fullName>Contato Direto</fullName>
+                <default>false</default>
+                <label>Contato Direto</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

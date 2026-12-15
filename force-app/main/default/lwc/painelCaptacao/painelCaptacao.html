@@ -1,0 +1,8 @@
+<template>
+  <c-mtdb-painel sobretitulo="Captação de recursos" titulo="Painel Captação"
+    subtitulo="Caixa recebido x meta, canais, promessas, apadrinhamento e parceiros"
+    painel={painel} carregando={carregando} erro={erro}>
+    <lightning-combobox slot="filtros" label="Período" options={opcoesPeriodo} value={periodo} onchange={mudarPeriodo}></lightning-combobox>
+    <lightning-button slot="filtros" label="Atualizar" icon-name="utility:refresh" onclick={atualizar}></lightning-button>
+  </c-mtdb-painel>
+</template>

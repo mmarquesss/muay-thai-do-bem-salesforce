@@ -1,0 +1,71 @@
+/* Cor e espaço vêm dos design tokens do SLDS: trocar o tema do app muda o
+   painel junto, sem deploy de código. Nada de hex aqui. */
+
+.painel {
+  background-color: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+/* O grid já iguala a ALTURA dos cartões de uma mesma linha, mas não distribui
+   o conteúdo dentro deles: o selo só existe em alguns e o rodapé ocupa uma ou
+   duas linhas. Sem a coluna flex, o número grande e o rodapé caem em alturas
+   diferentes em cada cartão. */
+.metrica {
+  background-color: var(--slds-g-color-neutral-base-100, #fff);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Reserva a altura do selo para que o número comece na mesma linha nos
+   cartões com e sem semáforo. */
+.metrica__cabecalho {
+  min-height: 1.5rem;
+  gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+/* Empurra o rodapé para a base: rodapés de uma e de duas linhas terminam na
+   mesma altura. */
+.metrica__rodape {
+  margin-top: auto;
+}
+
+/* Os dois cartões da arrecadação têm conteúdo de alturas muito diferentes
+   (um bloco de meta à esquerda, uma tabela à direita). Fazer o corpo crescer
+   junto com o cartão alinha os blocos de fecho dos dois na mesma base. */
+.cartao-arrecadacao,
+.cartao-arrecadacao .slds-card__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.cartao-arrecadacao .slds-card__body {
+  flex: 1;
+}
+
+.bloco-fecho {
+  margin-top: auto;
+}
+
+/* Rótulo de uma linha ao lado de rótulo de duas desalinha os números. */
+.mini-metrica__rotulo {
+  display: block;
+  min-height: 2rem;
+}
+
+.evidencia {
+  background-color: var(--slds-g-color-neutral-base-100, #fff);
+  border-left: var(--slds-g-sizing-border-3, 3px) solid
+    var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+/* A consulta que sustenta a afirmação é texto técnico: fonte monoespaçada e
+   quebra de linha para não estourar a gaveta. */
+.referencia {
+  font-family: var(--slds-g-font-family-monospace, monospace);
+  font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+  overflow-wrap: anywhere;
+}
+
+.coluna-selecao {
+  width: 2.5rem;
+}

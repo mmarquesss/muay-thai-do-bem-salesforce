@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Telefone_Responsavel__c</fullName>
+    <description>WhatsApp do responsavel. E por ele que o instituto avisa falta, treino extra e reuniao.</description>
+    <label>WhatsApp do responsável</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Phone</type>
+</CustomField>

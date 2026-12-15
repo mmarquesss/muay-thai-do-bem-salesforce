@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Ativa</fullName>
+                <default>true</default>
+                <label>Ativa</label>
+            </value>
+            <value>
+                <fullName>Em pausa</fullName>
+                <default>false</default>
+                <label>Em pausa</label>
+            </value>
+            <value>
+                <fullName>Encerrada</fullName>
+                <default>false</default>
+                <label>Encerrada</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

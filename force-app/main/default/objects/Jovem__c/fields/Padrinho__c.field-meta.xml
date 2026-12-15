@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Padrinho__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Quem banca a bolsa deste jovem hoje. Preenchido pelo fluxo quando a oportunidade de apadrinhamento chega a Apoio confirmado, e nao a mao - apadrinhamento que vale e o que foi confirmado no funil.</description>
+    <label>Padrinho / Madrinha</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Jovens apadrinhados</relationshipLabel>
+    <relationshipName>Jovens_Apadrinhados</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

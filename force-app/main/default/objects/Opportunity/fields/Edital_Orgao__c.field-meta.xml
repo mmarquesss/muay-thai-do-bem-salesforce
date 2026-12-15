@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Edital_Orgao__c</fullName>
+    <description>Orgao ou lei de incentivo do edital. Usado no record type Edital / Lei de Incentivo.</description>
+    <label>Orgao do Edital</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>FIA</fullName>
+                <default>false</default>
+                <label>FIA</label>
+            </value>
+            <value>
+                <fullName>ProAC Esporte</fullName>
+                <default>false</default>
+                <label>ProAC Esporte</label>
+            </value>
+            <value>
+                <fullName>Snear</fullName>
+                <default>false</default>
+                <label>Ministerio do Esporte / Snear</label>
+            </value>
+            <value>
+                <fullName>Lei 11438</fullName>
+                <default>false</default>
+                <label>Lei 11.438 Esporte</label>
+            </value>
+            <value>
+                <fullName>Outro</fullName>
+                <default>false</default>
+                <label>Outro</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

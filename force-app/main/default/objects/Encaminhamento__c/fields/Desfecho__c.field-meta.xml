@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Desfecho__c</fullName>
+    <label>Desfecho</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Atendido</fullName>
+                <default>false</default>
+                <label>Atendido</label>
+            </value>
+            <value>
+                <fullName>Nao compareceu</fullName>
+                <default>false</default>
+                <label>Não compareceu</label>
+            </value>
+            <value>
+                <fullName>Em espera</fullName>
+                <default>false</default>
+                <label>Em espera</label>
+            </value>
+            <value>
+                <fullName>Encerrado</fullName>
+                <default>false</default>
+                <label>Encerrado</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

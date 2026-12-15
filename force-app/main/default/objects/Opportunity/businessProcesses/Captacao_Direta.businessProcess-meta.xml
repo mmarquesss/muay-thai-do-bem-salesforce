@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Captacao_Direta</fullName>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Closed Lost</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Closed Won</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Contato Feito</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Negociacao</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Proposta Enviada</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Prospeccao</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

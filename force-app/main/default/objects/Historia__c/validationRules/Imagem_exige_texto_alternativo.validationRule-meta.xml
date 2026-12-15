@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Imagem_exige_texto_alternativo</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Publicado__c, NOT(ISBLANK(Imagem_URL__c)), ISBLANK(Texto_Alternativo__c))</errorConditionFormula>
+    <errorDisplayField>Texto_Alternativo__c</errorDisplayField>
+    <errorMessage>Descreva a imagem no texto alternativo antes de publicar (acessibilidade).</errorMessage>
+</ValidationRule>

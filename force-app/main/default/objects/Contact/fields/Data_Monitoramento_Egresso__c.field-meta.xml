@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Monitoramento_Egresso__c</fullName>
+    <description>Ultimo contato de monitoramento pos-desligamento. Acompanhamento previsto: 2 anos.</description>
+    <label>Data do Monitoramento do Egresso</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Date</type>
+</CustomField>

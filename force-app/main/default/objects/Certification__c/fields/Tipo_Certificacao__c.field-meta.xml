@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo_Certificacao__c</fullName>
+    <description>Tipo de certificação emitida (Faixa, Formação, Curso, etc.)</description>
+    <label>Tipo de Certificação</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Faixa_Amarela</fullName>
+                <default>false</default>
+                <label>Faixa Amarela</label>
+            </value>
+            <value>
+                <fullName>Faixa_Vermelha</fullName>
+                <default>false</default>
+                <label>Faixa Vermelha</label>
+            </value>
+            <value>
+                <fullName>Faixa_Preta</fullName>
+                <default>false</default>
+                <label>Faixa Preta</label>
+            </value>
+            <value>
+                <fullName>Instrutor_Assistente</fullName>
+                <default>false</default>
+                <label>Instrutor Assistente</label>
+            </value>
+            <value>
+                <fullName>Instrutor</fullName>
+                <default>false</default>
+                <label>Instrutor</label>
+            </value>
+            <value>
+                <fullName>Professor</fullName>
+                <default>false</default>
+                <label>Professor</label>
+            </value>
+            <value>
+                <fullName>Formacao_CBMT</fullName>
+                <default>false</default>
+                <label>Formação CBMT</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

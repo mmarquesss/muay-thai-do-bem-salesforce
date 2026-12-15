@@ -1,0 +1,8 @@
+<template>
+  <c-mtdb-painel sobretitulo="Programa socioesportivo" titulo="Painel Jovens"
+    subtitulo="Cobertura do KPI de 100% dos jovens ativos, cadastro, frequência e evasão"
+    painel={painel} carregando={carregando} erro={erro}>
+    <lightning-combobox slot="filtros" label="Núcleo" options={opcoesNucleo} value={nucleo} onchange={mudarNucleo}></lightning-combobox>
+    <lightning-button slot="filtros" label="Atualizar" icon-name="utility:refresh" onclick={atualizar}></lightning-button>
+  </c-mtdb-painel>
+</template>

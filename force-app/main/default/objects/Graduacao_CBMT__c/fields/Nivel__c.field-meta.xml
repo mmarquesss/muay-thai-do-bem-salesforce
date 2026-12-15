@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nivel__c</fullName>
+    <description>Nivel da trilha tecnico-esportiva oficial CBMT.</description>
+    <label>Nivel</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Iniciante</fullName>
+                <default>true</default>
+                <label>Iniciante (6m)</label>
+            </value>
+            <value>
+                <fullName>Intermediario</fullName>
+                <default>false</default>
+                <label>Intermediario (12m)</label>
+            </value>
+            <value>
+                <fullName>Atleta</fullName>
+                <default>false</default>
+                <label>Atleta (12m+)</label>
+            </value>
+            <value>
+                <fullName>Instrutor</fullName>
+                <default>false</default>
+                <label>Instrutor (6m)</label>
+            </value>
+            <value>
+                <fullName>Professor</fullName>
+                <default>false</default>
+                <label>Professor (12m)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

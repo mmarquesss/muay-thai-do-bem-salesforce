@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pedido_exige_chamada</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Publicado__c, Pede_Doacao__c, ISBLANK(Chamada_Doacao__c))</errorConditionFormula>
+    <errorDisplayField>Chamada_Doacao__c</errorDisplayField>
+    <errorMessage>Escreva a chamada da doação (para que o dinheiro vai) antes de publicar um pedido de doação.</errorMessage>
+</ValidationRule>

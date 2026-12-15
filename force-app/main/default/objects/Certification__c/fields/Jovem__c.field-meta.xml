@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Jovem__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Jovem que recebeu a certificação</description>
+    <label>Jovem</label>
+    <referenceTo>Jovem__c</referenceTo>
+    <relationshipLabel>Certificações</relationshipLabel>
+    <relationshipName>Certifications</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

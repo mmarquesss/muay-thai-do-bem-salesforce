@@ -1,0 +1,42 @@
+<template>
+  <section class={classePix} aria-labelledby="pix-titulo">
+    <header class="cabecalho">
+      <div>
+        <span class="sobretitulo">Apoie o Instituto</span>
+        <h2 id="pix-titulo">{titulo}</h2>
+        <p class="subtitulo">Leia o QR Code no app do seu banco ou copie a chave com um clique. Qualquer valor ajuda a manter os treinos.</p>
+      </div>
+    </header>
+
+    <div class="alerta" role="note">
+      <strong>Avise o Instituto depois de transferir</strong>
+      <p>A conferência é manual: conte no formulário de interesse o valor e a data para a equipe localizar o seu Pix.</p>
+      <a class="botao botao--secundario" href={linkFormulario} onclick={irFormulario}>Abrir formulário de interesse</a>
+    </div>
+
+    <div class="grade">
+      <div class="cartao">
+        <h3>1. Leia o QR Code</h3>
+        <template lwc:if={urlQrCode}>
+          <img class="qr" src={urlQrCode} alt="QR Code Pix do Instituto Muay Thai do Bem" data-id="qr" />
+        </template>
+        <template lwc:else>
+          <p class="vazio">QR Code ainda não publicado. Use a chave ao lado.</p>
+        </template>
+        <p class="ajuda">Abra o app do banco, escolha Pix por QR Code e aponte a câmera. O valor é livre e o recebedor aparece como {recebedor}.</p>
+      </div>
+
+      <div class="cartao">
+        <h3>2. Ou copie a chave</h3>
+        <dl class="dados">
+          <div><dt>Chave Pix ({tipoChave})</dt><dd class="chave" data-id="chave">{chaveExibida}</dd></div>
+          <div><dt>Recebedor</dt><dd>{recebedor}</dd></div>
+          <template lwc:if={instituicao}><div><dt>Instituição</dt><dd>{instituicao}</dd></div></template>
+        </dl>
+        <button type="button" class="botao botao--primario" onclick={copiarChave} aria-describedby="pix-status">Copiar chave Pix</button>
+        <p id="pix-status" class="status" role="status" aria-live="polite" data-id="status">{mensagemStatus}</p>
+        <p class="ajuda"><strong>Sem baixa automática nesta fase.</strong> A equipe confere cada Pix no extrato e confirma o recebimento.</p>
+      </div>
+    </div>
+  </section>
+</template>

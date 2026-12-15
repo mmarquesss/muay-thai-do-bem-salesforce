@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Jovem_exige_autorizacao</fullName>
+    <active>true</active>
+    <description>ECA: imagem de menor so com autorizacao.</description>
+    <errorConditionFormula>AND(Publicado__c, Mostra_Jovem__c, NOT(Autorizacao_Imagem_Confirmada__c))</errorConditionFormula>
+    <errorDisplayField>Autorizacao_Imagem_Confirmada__c</errorDisplayField>
+    <errorMessage>Não é possível publicar história que identifica um jovem sem confirmar a autorização de imagem do responsável legal.</errorMessage>
+</ValidationRule>

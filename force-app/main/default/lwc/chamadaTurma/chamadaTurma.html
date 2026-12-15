@@ -1,0 +1,80 @@
+<template>
+  <main class="pagina">
+    <header class="cabecalho">
+      <div>
+        <span class="sobretitulo">{contexto}</span>
+        <h1>Chamada da turma</h1>
+        <p class="subtitulo">{subtitulo}</p>
+      </div>
+      <div class="acoes">
+        <lightning-button variant="brand" label="Salvar chamada" onclick={salvar} disabled={naoPodeSalvar}></lightning-button>
+        <lightning-button label="Marcar todos presentes" onclick={todosPresentes} disabled={semLinhas}></lightning-button>
+      </div>
+    </header>
+
+    <section class="filtros" aria-label="Escolha da turma">
+      <lightning-combobox label="Núcleo" options={opcoesNucleo} value={nucleo} onchange={mudarNucleo}></lightning-combobox>
+      <lightning-combobox label="Turma" options={opcoesTurma} value={turma} onchange={mudarTurma} disabled={semNucleo}
+        placeholder="Escolha a turma"></lightning-combobox>
+      <lightning-input type="date" label="Data da aula" value={dataAula} max={hoje} onchange={mudarData}></lightning-input>
+    </section>
+
+    <template lwc:if={erro}><div class="alerta alerta--erro" role="alert">{erro}</div></template>
+    <template lwc:if={mensagem}><div class="alerta alerta--sucesso" role="status">{mensagem}</div></template>
+
+    <template lwc:if={carregando}><lightning-spinner alternative-text="Carregando a turma"></lightning-spinner></template>
+
+    <template lwc:if={temChamada}>
+      <div class="metricas">
+        <div class="metrica metrica--sucesso"><span>Presentes</span><strong>{presentes} de {linhas.length}</strong></div>
+        <div class="metrica metrica--aviso"><span>Faltas</span><strong>{faltas}</strong></div>
+      </div>
+
+      <section aria-label="Jovens da turma">
+        <h2>Jovens da turma</h2>
+        <lightning-input type="search" label="Buscar jovem pelo nome" variant="label-hidden" placeholder="Buscar jovem pelo nome"
+          value={busca} onchange={mudarBusca}></lightning-input>
+        <ul class="lista">
+          <template for:each={linhasVisiveis} for:item="l">
+            <li key={l.matriculaId} class="item">
+              <div class="item__nome"><strong>{l.nomeJovem}</strong><span>{l.numeroMatricula}</span></div>
+              <div class="marcacao" role="radiogroup" aria-label={l.rotuloGrupo}>
+                <template for:each={l.botoes} for:item="b">
+                  <button key={b.valor} type="button" class={b.classe} role="radio" aria-checked={b.marcado}
+                    data-id={l.matriculaId} data-valor={b.valor} onclick={marcar}>{b.rotulo}</button>
+                </template>
+              </div>
+            </li>
+          </template>
+        </ul>
+        <template lwc:if={nenhumNaTurma}>
+          <p class="vazio"><strong>Nenhum jovem com matrícula ativa nesta turma.</strong></p>
+        </template>
+      </section>
+
+      <section aria-label="Aulas anteriores">
+        <h2>Aulas anteriores</h2>
+        <template lwc:if={temFrequencia}>
+          <div class="progresso">
+            <div class="progresso__topo"><span>Frequência do mês</span><strong>{chamada.frequenciaMesPct}%</strong></div>
+            <div class="trilho" role="progressbar" aria-label="Frequência do mês" aria-valuemin="0" aria-valuemax="100" aria-valuenow={chamada.frequenciaMesPct}>
+              <div class="barra" style={estiloFrequencia}></div>
+            </div>
+            <span class="legenda">{chamada.justificadasMes} faltas justificadas no mês</span>
+          </div>
+        </template>
+        <div class="tabela">
+          <table>
+            <thead><tr><th scope="col">Data da aula</th><th scope="col">Jovem</th><th scope="col">Presença</th></tr></thead>
+            <tbody>
+              <template for:each={historico} for:item="h">
+                <tr key={h.chave}><td data-label="Data da aula">{h.data}</td><td data-label="Jovem">{h.nomeJovem}</td>
+                  <td data-label="Presença"><span class={h.classe}>{h.rotulo}</span></td></tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+  </main>
+</template>

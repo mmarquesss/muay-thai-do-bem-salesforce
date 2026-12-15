@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Historia__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Doacao feita para um caso publicado no portal. Soma no progresso do caso.</description>
+    <label>História (caso)</label>
+    <referenceTo>Historia__c</referenceTo>
+    <relationshipLabel>Doações do caso</relationshipLabel>
+    <relationshipName>Doacoes</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Lookup</type>
+</CustomField>

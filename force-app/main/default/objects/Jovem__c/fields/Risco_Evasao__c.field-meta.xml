@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Risco_Evasao__c</fullName>
+    <description>Jovem ativo com frequencia abaixo de setenta e cinco por cento. E formula, e nao um campo que alguem marca, porque evasao nao se detecta por lembranca: quem some do tatame tambem some da lista de tarefas.</description>
+    <formula>AND(
+  ISPICKVAL(Status__c, &quot;Ativo&quot;),
+  NOT(ISBLANK(Frequencia_Mensal__c)),
+  Frequencia_Mensal__c &lt; 0.75
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Risco de evasão</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

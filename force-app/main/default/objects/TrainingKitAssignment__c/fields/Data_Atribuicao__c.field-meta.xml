@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Atribuicao__c</fullName>
+    <description>Data em que o kit de treinamento foi atribuído ao jovem</description>
+    <label>Data de Atribuição</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

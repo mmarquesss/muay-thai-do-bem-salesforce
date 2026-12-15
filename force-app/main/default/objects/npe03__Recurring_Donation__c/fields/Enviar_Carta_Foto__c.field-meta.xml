@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enviar_Carta_Foto__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Marcado pelo Flow semestral para a equipe providenciar o material fisico ao padrinho.</description>
+    <inlineHelpText>Desmarque depois que a carta e a foto forem enviadas.</inlineHelpText>
+    <label>Enviar Carta e Foto</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,72 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Login",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "dxpStyle" : { },
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"d05de62b-bbce-4d57-9ae0-c34a2aa17320\",\"columns\":[{\"UUID\":\"37d82312-f14e-4bfa-8d6a-9e51131cb4b9\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : {
+                "dxpStyle" : { },
+                "modo" : "entrar"
+              },
+              "definition" : "c:portalLogin",
+              "id" : "68c22af4-5413-436b-915d-3e5aafb50c10",
+              "type" : "component"
+            } ],
+            "id" : "37d82312-f14e-4bfa-8d6a-9e51131cb4b9",
+            "name" : "col1",
+            "title" : "Coluna 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "d05de62b-bbce-4d57-9ae0-c34a2aa17320",
+          "type" : "component"
+        } ],
+        "id" : "a798f014-f985-4cbc-9c96-fc0c76d4d948",
+        "name" : "content",
+        "title" : "Conteúdo",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "dxpStyle" : { },
+            "pageTitle" : "Entrar | Instituto Muay Thai do Bem",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "0fffd169-dc4f-4c6c-b5a1-ecc6cfe8e5f8",
+          "type" : "component"
+        } ],
+        "id" : "7b79263c-863d-41ff-b5d5-dc80c213c4d0",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "351fc939-6ed7-409f-9ee7-e29bbaf8c560",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "login-main"
+  },
+  "urlName" : "login"
+}

@@ -1,0 +1,39 @@
+/* Cor e espaço vêm dos tokens do SLDS, como no painel Início & Impacto. */
+.grade {
+  display: grid;
+  gap: var(--slds-g-spacing-4, 1rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.cartao {
+  background-color: var(--slds-g-color-neutral-base-100, #fff);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem);
+  min-width: 0;
+}
+
+.iniciais {
+  align-items: center;
+  background-color: var(--slds-g-color-brand-base-50, #0176d3);
+  border-radius: 50%;
+  color: var(--slds-g-color-neutral-base-100, #fff);
+  display: flex;
+  flex-shrink: 0;
+  font-weight: 700;
+  height: 3rem;
+  justify-content: center;
+  width: 3rem;
+}
+
+.campos dt {
+  color: var(--slds-g-color-neutral-base-30, #444);
+  font-size: 0.75rem;
+}
+
+.campos dd {
+  margin-bottom: var(--slds-g-spacing-2, 0.5rem);
+  overflow-wrap: anywhere;
+}
+
+.tabela {
+  overflow-x: auto;
+}

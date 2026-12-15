@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nucleo__c</fullName>
+    <description>Nucleo de atendimento do jovem. Espelha a GAU usada no rateio de doacoes.</description>
+    <label>Nucleo</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Taboao da Serra</fullName>
+                <default>false</default>
+                <label>Taboao da Serra</label>
+            </value>
+            <value>
+                <fullName>Butanta</fullName>
+                <default>false</default>
+                <label>Butanta</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

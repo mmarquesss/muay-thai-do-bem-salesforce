@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Acompanhamento_Socioeducativo_Case</fullName>
+    <filterScope>Queue</filterScope>
+    <label>Acompanhamento Socioeducativo</label>
+    <queue>Acompanhamento_Socioeducativo</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,126 @@
+<template>
+  <template lwc:if={carregando}>
+    <div class="slds-is-relative slds-p-around_xx-large">
+      <lightning-spinner alternative-text="Carregando a ficha" size="medium"></lightning-spinner>
+    </div>
+  </template>
+
+  <template lwc:if={erro}>
+    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert" data-id="erro">{erro}</div>
+  </template>
+
+  <template lwc:if={ficha}>
+    <article class="cartao slds-p-around_medium slds-m-bottom_medium">
+      <div class="slds-grid slds-grid_vertical-align-center slds-wrap">
+        <div class="iniciais slds-m-right_small" aria-hidden="true">{cab.iniciais}</div>
+        <div class="slds-col slds-has-flexi-truncate">
+          <h1 class="slds-text-heading_medium" data-id="nome">{cab.nome}</h1>
+          <p class="slds-text-color_weak">{subtitulo}</p>
+        </div>
+        <span class={classeStatus} data-id="status">{statusTexto}</span>
+      </div>
+    </article>
+
+    <template lwc:if={temOcultos}>
+      <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_medium" role="status" data-id="ocultos">
+        Você não tem permissão para ver: {textoOcultos}.
+      </div>
+    </template>
+
+    <div class="grade">
+      <template lwc:if={nivel}>
+        <article class="cartao slds-p-around_medium" data-id="nivel">
+          <h2 class="slds-text-heading_small slds-m-bottom_small">Nível CBMT</h2>
+          <p class="slds-text-heading_large">{nivel.atual}</p>
+          <template lwc:if={nivel.delta}><p class="slds-text-color_success">{nivel.delta}</p></template>
+          <template lwc:elseif={nivel.motivo}><p class="slds-text-color_weak">{nivel.motivo}</p></template>
+          <template lwc:if={nivel.emAvaliacao}>
+            <span class="slds-badge slds-theme_warning slds-m-vertical_x-small">Exame em avaliação · {nivel.dataAvaliacao}</span>
+          </template>
+          <dl class="campos slds-m-top_small">
+            <dt>Último exame aprovado</dt><dd>{nivel.exame}</dd>
+            <dt>Certificado</dt><dd>{nivel.certificado}</dd>
+            <dt>Instrutor avaliador</dt><dd>{nivel.instrutor}</dd>
+          </dl>
+        </article>
+      </template>
+
+      <template lwc:if={escolar}>
+        <article class="cartao slds-p-around_medium" data-id="escolar">
+          <h2 class="slds-text-heading_small slds-m-bottom_small">Dados escolares</h2>
+          <dl class="campos">
+            <dt>Frequência escolar</dt><dd><span class={escolar.classe}>{escolar.frequencia}</span></dd>
+            <dt>Situação</dt><dd>{escolar.situacao}</dd>
+            <dt>Nível escolar</dt><dd>{escolar.nivel}</dd>
+            <dt>Curso superior</dt><dd>{escolar.curso}</dd>
+          </dl>
+          <template lwc:if={escolar.alerta}><p class="slds-text-color_error" data-id="alerta">{escolar.alerta}</p></template>
+        </article>
+      </template>
+
+      <template lwc:if={profissional}>
+        <article class="cartao slds-p-around_medium" data-id="profissional">
+          <h2 class="slds-text-heading_small slds-m-bottom_small">Dados profissionais</h2>
+          <dl class="campos">
+            <dt>Situação</dt><dd>{profissional.situacao}</dd>
+            <dt>Cargo</dt><dd>{profissional.cargo}</dd>
+          </dl>
+          <template lwc:if={profissional.colocado}><span class="slds-badge slds-theme_success">Conta como colocado</span></template>
+        </article>
+      </template>
+
+      <template lwc:if={domicilio}>
+        <article class="cartao slds-p-around_medium" data-id="domicilio">
+          <h2 class="slds-text-heading_small slds-m-bottom_small">Domicílio</h2>
+          <dl class="campos">
+            <dt>Família</dt><dd>{domicilio.nome}</dd>
+            <dt>Endereço</dt><dd>{domicilio.endereco}</dd>
+            <dt>Pessoas na casa</dt><dd>{domicilio.pessoas}</dd>
+          </dl>
+        </article>
+      </template>
+
+      <article class="cartao slds-p-around_medium" data-id="responsaveis">
+        <h2 class="slds-text-heading_small slds-m-bottom_small">Responsáveis</h2>
+        <template lwc:if={temResponsaveis}>
+          <ul>
+            <template for:each={responsaveis} for:item="r">
+              <li key={r.id} class="slds-m-bottom_small">
+                <a href="#" data-id={r.id} onclick={abrirContato}>{r.nome}</a>
+                <span class="slds-text-color_weak"> · {r.parentesco}</span>
+                <p>{r.telefone} · {r.email}</p>
+              </li>
+            </template>
+          </ul>
+        </template>
+        <template lwc:else><p class="slds-text-color_weak">Nenhum responsável vinculado.</p></template>
+      </article>
+    </div>
+
+    <article class="cartao slds-p-around_medium slds-m-top_medium" data-id="trilha">
+      <h2 class="slds-text-heading_small slds-m-bottom_small">Trilha CBMT</h2>
+      <template lwc:if={temGraduacoes}>
+        <div class="tabela">
+          <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+              <tr>
+                <th scope="col">Nível</th><th scope="col">Exame</th><th scope="col">Resultado</th>
+                <th scope="col">Instrutor</th><th scope="col">Certificado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={graduacoes} for:item="g">
+                <tr key={g.id}>
+                  <td>{g.nivel}</td><td>{g.data}</td>
+                  <td><span class={g.classe}>{g.resultado}</span></td>
+                  <td>{g.instrutor}</td><td>{g.certificado}</td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+      <template lwc:else><p class="slds-text-color_weak">Nenhuma graduação registrada.</p></template>
+    </article>
+  </template>
+</template>

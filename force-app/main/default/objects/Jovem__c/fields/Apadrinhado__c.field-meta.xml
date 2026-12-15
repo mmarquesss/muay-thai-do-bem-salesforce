@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Apadrinhado__c</fullName>
+    <description>Deriva do campo Padrinho. E formula para nao existir jovem marcado como apadrinhado sem padrinho apontado - o relatorio que a ONG manda ao doador nao sobrevive a essa divergencia.</description>
+    <formula>NOT(ISBLANK(Padrinho__c))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Apadrinhado</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

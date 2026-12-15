@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>npe03__Recurring_Donation__c$npe03__Amount__c</field>
+    </columns>
+    <columns>
+        <field>npe03__Recurring_Donation__c$Canal_Pagamento__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>npe03__Recurring_Donation__c$npsp__Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>Active</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>npe03__Recurring_Donation__c$Nivel_Apadrinhamento__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Receita recorrente ativa</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>MTDB_Doacoes_Recorrentes__c</reportType>
+    <scope>user</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>npe03__Recurring_Donation__c$Data_Primeira_Doacao__c</dateColumn>
+        <interval>INTERVAL_CURRENT</interval>
+    </timeFrameFilter>
+</Report>

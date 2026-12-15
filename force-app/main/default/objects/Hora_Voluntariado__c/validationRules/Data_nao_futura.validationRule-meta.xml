@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_nao_futura</fullName>
+    <active>true</active>
+    <description>Hora de voluntariado e registro do que ja aconteceu.</description>
+    <errorConditionFormula>Data__c &gt; TODAY()</errorConditionFormula>
+    <errorDisplayField>Data__c</errorDisplayField>
+    <errorMessage>A data não pode ser no futuro.</errorMessage>
+</ValidationRule>

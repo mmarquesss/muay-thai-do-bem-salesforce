@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sem_Padrinho</fullName>
+    <columns>NAME</columns>
+    <columns>Nucleo__c</columns>
+    <columns>Nivel_Trilha__c</columns>
+    <columns>Situacao_Escolar__c</columns>
+    <columns>Idade__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Ativo</value>
+    </filters>
+    <filters>
+        <field>Apadrinhado__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>Ativos sem padrinho</label>
+</ListView>

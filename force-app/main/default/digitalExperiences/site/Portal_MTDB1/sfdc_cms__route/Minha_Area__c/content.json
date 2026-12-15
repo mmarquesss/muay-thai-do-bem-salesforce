@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "Minha área",
+  "contentBody" : {
+    "activeViewId" : "minhaArea__c",
+    "configurationTags" : [ ],
+    "pageAccess" : "RequiresLogin",
+    "routeType" : "custom-minha-area",
+    "urlPrefix" : "minha-area"
+  },
+  "urlName" : "minha-area"
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Situacao_Profissional__c</fullName>
+    <description>Ocupacao atual do jovem. E o indicador de empregabilidade que o instituto leva para patrocinador e para edital.</description>
+    <label>Situação profissional</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Estudante</fullName>
+                <default>true</default>
+                <label>Só estuda</label>
+            </value>
+            <value>
+                <fullName>Estagio</fullName>
+                <default>false</default>
+                <label>Estágio ou aprendiz</label>
+            </value>
+            <value>
+                <fullName>Empregado_formal</fullName>
+                <default>false</default>
+                <label>Empregado formal</label>
+            </value>
+            <value>
+                <fullName>Autonomo</fullName>
+                <default>false</default>
+                <label>Autônomo</label>
+            </value>
+            <value>
+                <fullName>Sem_ocupacao</fullName>
+                <default>false</default>
+                <label>Sem ocupação</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

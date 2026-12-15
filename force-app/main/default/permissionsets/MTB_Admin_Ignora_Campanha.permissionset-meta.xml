@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>MTB_Ignora_Exigencia_Campanha</name>
+    </customPermissions>
+    <description>Somente o responsável pelo NPSP Health Check (titular + 1 reserva). Usado pela regra Exige_canal_de_captacao.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>MTB Admin - Ignora exigência de campanha</label>
+</PermissionSet>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo_Patrocinador__c</fullName>
+    <description>Tipo de patrocinador ou parceiro corporativo</description>
+    <label>Tipo de Patrocinador</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Patrocinador Ouro</fullName>
+                <default>false</default>
+                <label>Patrocinador Ouro</label>
+            </value>
+            <value>
+                <fullName>Patrocinador Prata</fullName>
+                <default>false</default>
+                <label>Patrocinador Prata</label>
+            </value>
+            <value>
+                <fullName>Patrocinador Bronze</fullName>
+                <default>false</default>
+                <label>Patrocinador Bronze</label>
+            </value>
+            <value>
+                <fullName>Parceiro Corporativo</fullName>
+                <default>false</default>
+                <label>Parceiro Corporativo</label>
+            </value>
+            <value>
+                <fullName>Parceiro ESG</fullName>
+                <default>false</default>
+                <label>Parceiro ESG</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

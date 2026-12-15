@@ -1,0 +1,54 @@
+<template>
+  <div class="inicio">
+    <header class="topo">
+      <img class="marca" src={icone} alt="" width="56" height="56" />
+      <div class="topo__texto">
+        <span class="sobretitulo">Instituto Muay Thai do Bem</span>
+        <h1>{saudacao}</h1>
+        <p>Tudo do Instituto num lugar só: acompanhamento, matrícula, chamada, cadastros, portal e configurações.</p>
+      </div>
+    </header>
+
+    <nav class="atalhos" aria-label="Atalhos">
+      <template for:each={atalhos} for:item="a">
+        <button key={a.aba} type="button" class="atalho" data-aba={a.aba} onclick={irPara}>
+          <lightning-icon icon-name={a.icone} size="small" alternative-text=""></lightning-icon>
+          <span><strong>{a.rotulo}</strong><small>{a.descricao}</small></span>
+        </button>
+      </template>
+    </nav>
+
+    <lightning-tabset class="abas" active-tab-value={aba}>
+      <lightning-tab label="Painéis" value="paineis" icon-name="utility:chart" onactive={ativar}>
+        <template lwc:if={mostrar.paineis}>
+          <lightning-tabset variant="scoped" active-tab-value={painel}>
+            <lightning-tab label="Início &amp; Impacto" value="impacto" onactive={ativarPainel}>
+              <template lwc:if={mostrarPainel.impacto}><c-inicio-impacto></c-inicio-impacto></template>
+            </lightning-tab>
+            <lightning-tab label="Jovens" value="jovens" onactive={ativarPainel}>
+              <template lwc:if={mostrarPainel.jovens}><c-painel-jovens></c-painel-jovens></template>
+            </lightning-tab>
+            <lightning-tab label="Captação" value="captacao" onactive={ativarPainel}>
+              <template lwc:if={mostrarPainel.captacao}><c-painel-captacao></c-painel-captacao></template>
+            </lightning-tab>
+          </lightning-tabset>
+        </template>
+      </lightning-tab>
+      <lightning-tab label="Matrícula" value="matricula" icon-name="utility:adduser" onactive={ativar}>
+        <template lwc:if={mostrar.matricula}><c-matricula-jovem></c-matricula-jovem></template>
+      </lightning-tab>
+      <lightning-tab label="Chamada" value="chamada" icon-name="utility:task" onactive={ativar}>
+        <template lwc:if={mostrar.chamada}><c-chamada-turma></c-chamada-turma></template>
+      </lightning-tab>
+      <lightning-tab label="Cadastros" value="cadastros" icon-name="utility:record_create" onactive={ativar}>
+        <template lwc:if={mostrar.cadastros}><div class="moldura"><c-mtdb-cadastros></c-mtdb-cadastros></div></template>
+      </lightning-tab>
+      <lightning-tab label="Histórias do portal" value="historias" icon-name="utility:news" onactive={ativar}>
+        <template lwc:if={mostrar.historias}><div class="moldura"><c-mtdb-historias></c-mtdb-historias></div></template>
+      </lightning-tab>
+      <lightning-tab label="Configurações" value="configuracoes" icon-name="utility:settings" onactive={ativar}>
+        <template lwc:if={mostrar.configuracoes}><div class="moldura"><c-mtdb-configuracoes></c-mtdb-configuracoes></div></template>
+      </lightning-tab>
+    </lightning-tabset>
+  </div>
+</template>

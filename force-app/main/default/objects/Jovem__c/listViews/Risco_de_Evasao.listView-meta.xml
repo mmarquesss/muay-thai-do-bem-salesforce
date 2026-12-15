@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Risco_de_Evasao</fullName>
+    <columns>NAME</columns>
+    <columns>Nucleo__c</columns>
+    <columns>Frequencia_Mensal__c</columns>
+    <columns>Responsavel_Familiar__c</columns>
+    <columns>Telefone_Responsavel__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Risco_Evasao__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Risco de evasão</label>
+</ListView>

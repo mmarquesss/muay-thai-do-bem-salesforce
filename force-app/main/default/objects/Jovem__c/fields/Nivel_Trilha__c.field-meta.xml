@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nivel_Trilha__c</fullName>
+    <description>Etapa do jovem na trilha de formacao CBMT. Contar quantos chegaram a Instrutor por ano e o indicador de que a formacao tecnica esta funcionando.</description>
+    <label>Nível na trilha</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Iniciante</fullName>
+                <default>true</default>
+                <label>Iniciante</label>
+            </value>
+            <value>
+                <fullName>Intermediario</fullName>
+                <default>false</default>
+                <label>Intermediário</label>
+            </value>
+            <value>
+                <fullName>Atleta</fullName>
+                <default>false</default>
+                <label>Atleta</label>
+            </value>
+            <value>
+                <fullName>Instrutor</fullName>
+                <default>false</default>
+                <label>Instrutor</label>
+            </value>
+            <value>
+                <fullName>Professor</fullName>
+                <default>false</default>
+                <label>Professor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,263 @@
+<template>
+  <div class="area">
+    <header class="topo">
+      <div class="conteudo topo__barra">
+        <a class="marca" href={urlPortal} aria-label="Instituto Muay Thai do Bem, voltar ao portal">
+          <img src={icone} alt="" width="40" height="40" />
+          <span class="marca__texto">Muay Thai <strong>do Bem</strong></span>
+        </a>
+        <nav class="topo__acoes" aria-label="Conta">
+          <a class="botao botao--leve" href={urlPortal}>Ver o portal</a>
+          <a class="botao botao--contorno" href={urlSair} data-id="sair">Sair</a>
+        </nav>
+      </div>
+    </header>
+
+    <template lwc:if={carregando}>
+      <div class="conteudo estado" role="status"><span class="girando" aria-hidden="true"></span>Carregando a sua área…</div>
+    </template>
+
+    <template lwc:elseif={erro}>
+      <div class="conteudo estado">
+        <div class="aviso" role="alert" data-id="erro">
+          <h1>Minha área</h1>
+          <p>{erro}</p>
+          <a class="botao botao--primario" href={urlPortal}>Voltar ao portal</a>
+        </div>
+      </div>
+    </template>
+
+    <template lwc:else>
+      <section class="boas-vindas">
+        <div class="conteudo">
+          <p class="sobretitulo">Minha área</p>
+          <h1 data-id="saudacao">Olá, {nome}!</h1>
+          <p class="boas-vindas__sub">Obrigado por caminhar com o Instituto. Aqui você acompanha o seu apoio e para onde vai cada contribuição.</p>
+        </div>
+      </section>
+
+      <div class="abas-faixa">
+        <div class="conteudo">
+          <div class="abas" role="tablist" aria-label="Seções da minha área" onkeydown={teclaAba}>
+            <template for:each={abas} for:item="a">
+              <button key={a.chave} type="button" role="tab" id={a.id} class={a.classe} data-aba={a.chave}
+                aria-selected={a.selecionada} aria-controls={a.painelId} tabindex={a.tabindex} onclick={trocarAba}>{a.rotulo}</button>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <main class="conteudo corpo">
+        <!-- Resumo -->
+        <template lwc:if={emResumo}>
+          <section id="painel-resumo" role="tabpanel" aria-labelledby="aba-resumo" data-id="painel-resumo">
+            <div class="numeros">
+              <div class="numero">
+                <span class="numero__rotulo">Doado em {anoAtual}</span>
+                <strong class="numero__valor">{doadoNoAno}</strong>
+                <span class="numero__legenda">Total desde o início: {doadoTotal}</span>
+              </div>
+              <div class="numero">
+                <span class="numero__rotulo">Doações mensais ativas</span>
+                <strong class="numero__valor">{qtdRecorrentes}</strong>
+                <span class="numero__legenda">apadrinhamento e doação recorrente</span>
+              </div>
+              <div class="numero">
+                <span class="numero__rotulo">Horas de voluntariado em {anoAtual}</span>
+                <strong class="numero__valor">{horasNoAno}</strong>
+                <span class="numero__legenda">
+                  <template lwc:if={temHorasPendentes}>+ {horasPendentesTexto} aguardando aprovação</template>
+                  <template lwc:else>horas aprovadas pela coordenação</template>
+                </span>
+              </div>
+            </div>
+
+            <div class="duas">
+              <div class="cartao">
+                <h2>Meus dados</h2>
+                <dl class="dados">
+                  <div><dt>E-mail</dt><dd>{dados.email}</dd></div>
+                  <div><dt>Celular</dt><dd>{dados.celular}</dd></div>
+                  <template lwc:if={dados.nucleo}><div><dt>Núcleo</dt><dd>{dados.nucleo}</dd></div></template>
+                  <div><dt>Uso dos dados (LGPD)</dt><dd>{consentimentoTexto}</dd></div>
+                </dl>
+                <p class="dica">Para corrigir um dado ou pedir a exclusão, fale com a equipe pelo formulário do portal.</p>
+              </div>
+              <div class="cartao">
+                <h2>Último comunicado</h2>
+                <template lwc:if={ultimoComunicado}>
+                  <p class="meta">{ultimoComunicado.dataTexto}</p>
+                  <h3>{ultimoComunicado.titulo}</h3>
+                  <p>{ultimoComunicado.resumo}</p>
+                  <a class="link" href="#comunicados" data-aba="comunicados" onclick={irParaAba}>Ver todos os comunicados</a>
+                </template>
+                <template lwc:else>
+                  <p class="vazio">Nenhum comunicado da equipe por enquanto.</p>
+                </template>
+              </div>
+            </div>
+          </section>
+        </template>
+
+        <!-- Doações -->
+        <template lwc:if={emDoacoes}>
+          <section id="painel-doacoes" role="tabpanel" aria-labelledby="aba-doacoes" data-id="painel-doacoes">
+            <h2>Doações mensais</h2>
+            <template lwc:if={temRecorrentes}>
+              <ul class="lista-cartoes">
+                <template for:each={recorrentes} for:item="r">
+                  <li key={r.id} class="cartao cartao--linha">
+                    <div>
+                      <strong class="destaque">{r.valorTexto}</strong>
+                      <span class="meta">{r.periodicidade} · próxima parcela {r.proximaTexto}</span>
+                    </div>
+                    <span class={r.classeSelo}>{r.situacao}</span>
+                  </li>
+                </template>
+              </ul>
+            </template>
+            <template lwc:else>
+              <p class="vazio">Você ainda não tem doação mensal. Que tal apadrinhar um jovem? Fale com a equipe.</p>
+            </template>
+
+            <h2>Histórico de doações</h2>
+            <template lwc:if={temDoacoes}>
+              <table class="tabela" data-id="doacoes">
+                <caption class="sr">Doações registradas pelo Instituto em seu nome</caption>
+                <thead>
+                  <tr><th scope="col">Data</th><th scope="col">Valor</th><th scope="col">Destino</th><th scope="col">Forma</th><th scope="col">Situação</th></tr>
+                </thead>
+                <tbody>
+                  <template for:each={doacoes} for:item="d">
+                    <tr key={d.id}>
+                      <td data-rotulo="Data">{d.dataTexto}</td>
+                      <td data-rotulo="Valor"><strong>{d.valorTexto}</strong></td>
+                      <td data-rotulo="Destino">{d.destino}</td>
+                      <td data-rotulo="Forma">{d.forma}</td>
+                      <td data-rotulo="Situação"><span class={d.classeSelo}>{d.situacao}</span></td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+              <p class="dica">Doação por Pix aparece aqui depois que a equipe confere o extrato.</p>
+            </template>
+            <template lwc:else>
+              <p class="vazio">Nenhuma doação registrada em seu nome ainda. Se você fez um Pix, avise a equipe pelo formulário para ela localizar.</p>
+            </template>
+
+            <div class="doar-novamente">
+              <c-mtdb-pix-copiar embutido titulo="Doar novamente" chave-pix={pixChave} url-qr-code={pixQr} instituicao={pixInstituicao}
+                tipo-chave={pixTipo} link-formulario={urlFormulario}></c-mtdb-pix-copiar>
+            </div>
+          </section>
+        </template>
+
+        <!-- Voluntariado -->
+        <template lwc:if={emVoluntariado}>
+          <section id="painel-voluntariado" role="tabpanel" aria-labelledby="aba-voluntariado" data-id="painel-voluntariado">
+            <div class="duas duas--larga">
+              <div class="cartao">
+                <h2>Registrar horas</h2>
+                <p class="dica">Registre cada dia de atividade (aula, evento, mentoria). A coordenação confere e aprova.</p>
+                <form class="horas" onsubmit={enviarHoras} data-id="form-horas">
+                  <label class="campo"><span>Data</span><input name="data" type="date" required max={hoje} /></label>
+                  <label class="campo"><span>Horas</span><input name="horas" type="number" min="0.5" max="12" step="0.5" required inputmode="decimal" /></label>
+                  <label class="campo campo--largo"><span>O que você fez (opcional)</span><input name="atividade" maxlength="255" placeholder="Ex.: aula de muay thai no núcleo Butantã" /></label>
+                  <button class="botao botao--primario enviar" type="submit" disabled={enviandoHoras}>{rotuloEnviarHoras}</button>
+                  <template lwc:if={erroHoras}><p class="erro" role="alert" data-id="erro-horas">{erroHoras}</p></template>
+                  <template lwc:if={sucessoHoras}><p class="sucesso" role="status" data-id="sucesso-horas">{sucessoHoras}</p></template>
+                </form>
+              </div>
+              <div>
+                <h2>Minhas horas</h2>
+                <template lwc:if={temHoras}>
+                  <table class="tabela" data-id="horas">
+                    <caption class="sr">Horas de voluntariado registradas</caption>
+                    <thead><tr><th scope="col">Data</th><th scope="col">Horas</th><th scope="col">Atividade</th><th scope="col">Situação</th></tr></thead>
+                    <tbody>
+                      <template for:each={horas} for:item="h">
+                        <tr key={h.id}>
+                          <td data-rotulo="Data">{h.dataTexto}</td>
+                          <td data-rotulo="Horas"><strong>{h.horasTexto}</strong></td>
+                          <td data-rotulo="Atividade">{h.atividade}</td>
+                          <td data-rotulo="Situação"><span class={h.classeSelo}>{h.situacao}</span></td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </template>
+                <template lwc:else>
+                  <p class="vazio">Nenhuma hora registrada ainda.</p>
+                </template>
+              </div>
+            </div>
+          </section>
+        </template>
+
+        <!-- Comunicados -->
+        <template lwc:if={emComunicados}>
+          <section id="painel-comunicados" role="tabpanel" aria-labelledby="aba-comunicados" data-id="painel-comunicados">
+            <h2>Comunicados da equipe</h2>
+            <template lwc:if={temComunicados}>
+              <div class="comunicados">
+                <template for:each={comunicados} for:item="c">
+                  <article key={c.id} class="cartao comunicado" aria-labelledby={c.idTitulo}>
+                    <template lwc:if={c.imagemUrl}>
+                      <img class="comunicado__imagem" src={c.imagemUrl} alt={c.textoAlternativo} loading="lazy" />
+                    </template>
+                    <p class="meta">{c.dataTexto}</p>
+                    <h3 id={c.idTitulo}>{c.titulo}</h3>
+                    <template lwc:if={c.resumo}><p>{c.resumo}</p></template>
+                    <template lwc:if={c.conteudo}><lightning-formatted-rich-text class="comunicado__texto" value={c.conteudo}></lightning-formatted-rich-text></template>
+                  </article>
+                </template>
+              </div>
+            </template>
+            <template lwc:else>
+              <p class="vazio">Nenhum comunicado da equipe por enquanto.</p>
+            </template>
+          </section>
+        </template>
+
+        <!-- Transparência -->
+        <template lwc:if={emTransparencia}>
+          <section id="painel-transparencia" role="tabpanel" aria-labelledby="aba-transparencia" data-id="painel-transparencia">
+            <h2>Transparência do Instituto</h2>
+            <p class="dica">Números agregados, sem dados pessoais. O caixa conta só o dinheiro que já entrou; materiais e serviços doados aparecem à parte.</p>
+            <template lwc:if={carregandoPainel}>
+              <div class="estado" role="status"><span class="girando" aria-hidden="true"></span>Carregando os números…</div>
+            </template>
+            <template lwc:if={erroPainel}><p class="erro" role="alert">{erroPainel}</p></template>
+            <template lwc:if={painel}>
+              <div class="kpis">
+                <template for:each={painel.kpis} for:item="k">
+                  <div key={k.chave} class={k.classe}>
+                    <span class="kpi__rotulo">{k.rotulo}</span>
+                    <strong class="kpi__valor">{k.valorTexto}</strong>
+                    <span class="kpi__legenda">{k.legenda}</span>
+                  </div>
+                </template>
+              </div>
+              <div class="graficos">
+                <template for:each={painel.graficos} for:item="g">
+                  <div key={g.chave} class="cartao">
+                    <c-mtdb-grafico-barras titulo={g.titulo} subtitulo={g.subtitulo} formato={g.formato} barras={g.barras}></c-mtdb-grafico-barras>
+                  </div>
+                </template>
+              </div>
+              <p class="dica">Atualizado em {geradoEmTexto}.</p>
+            </template>
+          </section>
+        </template>
+      </main>
+    </template>
+
+    <footer class="rodape">
+      <div class="conteudo rodape__conteudo">
+        <img src={icone} alt="" width="32" height="32" />
+        <p>Instituto Muay Thai do Bem · Esporte e educação para transformar trajetórias.</p>
+        <a class="link link--claro" href={urlPortal}>Voltar ao portal</a>
+      </div>
+    </footer>
+  </div>
+</template>

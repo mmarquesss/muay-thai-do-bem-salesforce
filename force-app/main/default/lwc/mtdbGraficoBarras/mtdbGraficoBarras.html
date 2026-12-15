@@ -1,0 +1,46 @@
+<template>
+  <figure class="grafico">
+    <figcaption class="cabeca">
+      <div>
+        <h3>{titulo}</h3>
+        <p class="sub">{subtitulo}</p>
+      </div>
+      <div class="acoes">
+        <button type="button" class="alternar" aria-pressed={ariaTabela} onclick={alternarTabela}>
+          {rotuloAlternar}
+        </button>
+        <template lwc:if={urlRelatorio}>
+          <a class="link" href={urlRelatorio}>Ver relatório</a>
+        </template>
+      </div>
+    </figcaption>
+
+    <template lwc:if={vazio}>
+      <p class="vazio">Sem dados para mostrar ainda.</p>
+    </template>
+    <template lwc:elseif={mostrarTabela}>
+      <table class="tabela">
+        <caption class="sr">{titulo}</caption>
+        <thead><tr><th scope="col">Categoria</th><th scope="col" class="num">Valor</th><th scope="col">Detalhe</th></tr></thead>
+        <tbody>
+          <template for:each={linhas} for:item="l">
+            <tr key={l.chave}><th scope="row">{l.rotulo}</th><td class="num">{l.valorTexto}</td><td>{l.detalhe}</td></tr>
+          </template>
+        </tbody>
+      </table>
+    </template>
+    <template lwc:else>
+      <ul class="barras" role="list">
+        <template for:each={linhas} for:item="l">
+          <li key={l.chave} class="linha" tabindex="0" title={l.dica} aria-label={l.dica}>
+            <span class="rotulo">{l.rotulo}</span>
+            <span class="trilho" aria-hidden="true">
+              <span class="barra" style={l.estilo}></span>
+            </span>
+            <span class="valor">{l.valorTexto}</span>
+          </li>
+        </template>
+      </ul>
+    </template>
+  </figure>
+</template>

@@ -1,0 +1,47 @@
+<template>
+  <section class="cartao" aria-labelledby="cfg-titulo">
+    <header class="cabeca">
+      <div>
+        <h2 id="cfg-titulo">Configurações gerais</h2>
+        <p class="sub">Valem para o CRM e o portal público assim que salvas.</p>
+      </div>
+      <template lwc:if={dados}>
+        <lightning-button variant="brand" label="Salvar configurações" onclick={salvar} disabled={bloqueado}></lightning-button>
+      </template>
+    </header>
+    <template lwc:if={somenteLeitura}>
+      <div class="alerta alerta--info" role="note">Só o admin interno do Instituto altera estas configurações. Você está vendo os valores em vigor.</div>
+    </template>
+    <template lwc:if={erro}><div class="alerta alerta--erro" role="alert">{erro}</div></template>
+    <template lwc:if={mensagem}><div class="alerta alerta--sucesso" role="status">{mensagem}</div></template>
+
+    <template lwc:if={dados}>
+      <fieldset class="grupo">
+        <legend>Doação por Pix (portal público)</legend>
+        <div class="grade">
+          <lightning-input label="Chave Pix" name="chavePix" value={dados.chavePix} onchange={mudar} disabled={somenteLeitura}
+            field-level-help="Conferida pela diretoria antes de publicar (risco de fraude)."></lightning-input>
+          <lightning-input label="Tipo da chave" name="tipoChavePix" value={dados.tipoChavePix} onchange={mudar} disabled={somenteLeitura}></lightning-input>
+          <lightning-input label="Instituição bancária" name="instituicaoPix" value={dados.instituicaoPix} onchange={mudar} disabled={somenteLeitura}></lightning-input>
+          <lightning-input type="url" label="URL da imagem do QR Code" name="urlQrCode" value={dados.urlQrCode} onchange={mudar} disabled={somenteLeitura}></lightning-input>
+        </div>
+      </fieldset>
+      <fieldset class="grupo">
+        <legend>Termo de consentimento LGPD</legend>
+        <div class="grade">
+          <lightning-input label="Versão do termo" name="versaoTermo" value={dados.versaoTermo} onchange={mudar} disabled={somenteLeitura}
+            field-level-help="Trocar a versão faz os próximos aceites registrarem a nova versão."></lightning-input>
+          <lightning-input type="email" label="E-mail de contato (LGPD)" name="emailContato" value={dados.emailContato} onchange={mudar} disabled={somenteLeitura}></lightning-input>
+        </div>
+        <lightning-textarea label="Texto exibido no formulário" name="textoTermo" value={dados.textoTermo} max-length="255" onchange={mudar} disabled={somenteLeitura}></lightning-textarea>
+      </fieldset>
+      <fieldset class="grupo">
+        <legend>Acompanhamento e metas</legend>
+        <div class="grade">
+          <lightning-input type="number" label="Faltas seguidas para alerta de evasão" name="limiarFaltas" min="1" max="20" value={dados.limiarFaltas} onchange={mudar} disabled={somenteLeitura}></lightning-input>
+          <lightning-input type="number" formatter="currency" step="1" label="Meta de arrecadação mensal (R$)" name="metaArrecadacaoMensal" value={dados.metaArrecadacaoMensal} onchange={mudar} disabled={somenteLeitura}></lightning-input>
+        </div>
+      </fieldset>
+    </template>
+  </section>
+</template>

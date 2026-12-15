@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Obrigatorio_Doador_PF</fullName>
+    <active>true</active>
+    <description>O Flow de relatorio trimestral envia e-mail ao padrinho; sem e-mail o envio falha silenciosamente.</description>
+    <errorConditionFormula>AND($RecordType.DeveloperName = &quot;Doador_PF&quot;, ISBLANK(Email))</errorConditionFormula>
+    <errorDisplayField>Email</errorDisplayField>
+    <errorMessage>Doador pessoa fisica precisa de e-mail para o relatorio trimestral de apadrinhamento.</errorMessage>
+</ValidationRule>

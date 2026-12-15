@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Autorizacao_Imagem__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Obrigatoria antes de usar foto do jovem em site, rede social ou material (ECA).</description>
+    <label>Autorização de uso de imagem</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

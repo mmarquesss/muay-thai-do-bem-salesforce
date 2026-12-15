@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Maior_e_melhor__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Marcado: superar a meta e bom (jovens, frequencia). Desmarcado: a meta e um teto a nao ultrapassar (evasao).</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Maior e melhor</label>
+    <type>Checkbox</type>
+</CustomField>

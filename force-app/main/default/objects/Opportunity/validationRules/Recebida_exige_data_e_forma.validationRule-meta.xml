@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recebida_exige_data_e_forma</fullName>
+    <active>true</active>
+    <description>Impede o relatorio de misturar promessa com caixa.</description>
+    <errorConditionFormula>AND(ISPICKVAL(StageName, &quot;Recebida&quot;), OR(ISBLANK(Data_Recebimento__c), ISPICKVAL(Forma_Recebimento__c, &quot;&quot;)))</errorConditionFormula>
+    <errorMessage>Para marcar como Recebida, informe a data de recebimento e a forma (Pix, transferência, dinheiro em evento...).</errorMessage>
+</ValidationRule>

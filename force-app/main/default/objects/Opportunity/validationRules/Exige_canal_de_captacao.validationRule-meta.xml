@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exige_canal_de_captacao</fullName>
+    <active>true</active>
+    <description>Vale só p/ RTs de doação; edital e patrocínio seguem como estavam. Isentos: parcelas de Doação recorrente (campanha vem da DR) e quem tem a permissão MTB_Ignora_Exigencia_Campanha (só resp. Health Check NPSP). Ajuste 27/11/2026.</description>
+    <errorConditionFormula>AND(
+  OR(
+    RecordType.DeveloperName = &quot;Doacao_Financeira&quot;,
+    RecordType.DeveloperName = &quot;Doacao_Material&quot;,
+    RecordType.DeveloperName = &quot;Doacao_Servico&quot;
+  ),
+  NOT(ISPICKVAL(StageName, &quot;Nao concretizada&quot;)),
+  ISBLANK(CampaignId),
+  ISBLANK(npe03__Recurring_Donation__c),
+  NOT($Permission.MTB_Ignora_Exigencia_Campanha)
+)</errorConditionFormula>
+    <errorDisplayField>CampaignId</errorDisplayField>
+    <errorMessage>Informe a campanha/canal de captação (portal, leilão, live, indicação). Sem isso o relatório por canal não fecha.</errorMessage>
+</ValidationRule>

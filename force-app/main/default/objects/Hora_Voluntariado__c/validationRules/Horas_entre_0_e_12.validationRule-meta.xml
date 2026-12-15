@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Horas_entre_0_e_12</fullName>
+    <active>true</active>
+    <description>Um registro e um dia de atividade: mais de 12 horas e quase sempre erro de digitacao.</description>
+    <errorConditionFormula>OR(Horas__c &lt;= 0, Horas__c &gt; 12)</errorConditionFormula>
+    <errorDisplayField>Horas__c</errorDisplayField>
+    <errorMessage>Informe entre 0,5 e 12 horas por dia de atividade.</errorMessage>
+</ValidationRule>

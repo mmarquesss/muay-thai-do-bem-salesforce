@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nucleo_Obrigatorio_Beneficiario</fullName>
+    <active>true</active>
+    <description>Jovem sem nucleo nao entra no rateio por GAU nem nos relatorios por nucleo.</description>
+    <errorConditionFormula>AND($RecordType.DeveloperName = &quot;Beneficiario_Jovem&quot;, ISBLANK(TEXT(Nucleo__c)))</errorConditionFormula>
+    <errorDisplayField>Nucleo__c</errorDisplayField>
+    <errorMessage>Informe o nucleo de atendimento do jovem.</errorMessage>
+</ValidationRule>

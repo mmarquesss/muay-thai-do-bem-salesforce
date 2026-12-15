@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo_de_Apoiador__c</fullName>
+    <label>Tipo de Apoiador</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pessoa Física</fullName>
+                <default>true</default>
+                <label>Pessoa Física</label>
+            </value>
+            <value>
+                <fullName>Empresa</fullName>
+                <default>false</default>
+                <label>Empresa</label>
+            </value>
+            <value>
+                <fullName>Órgão Público</fullName>
+                <default>false</default>
+                <label>Órgão Público</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

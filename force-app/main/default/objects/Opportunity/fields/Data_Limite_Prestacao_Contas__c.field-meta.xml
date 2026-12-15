@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Limite_Prestacao_Contas__c</fullName>
+    <description>Prazo legal de prestacao de contas do edital. Base de alerta no estagio Prestacao de Contas.</description>
+    <label>Data Limite da Prestacao de Contas</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Date</type>
+</CustomField>

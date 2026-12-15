@@ -1,0 +1,61 @@
+/*
+ * MTDB - CSS de marca do portal publico (MUA-81).
+ * REGRA: so variaveis/styling hooks e classes proprias .mtdb-*.
+ * PROIBIDO acoplar a classes internas da Salesforce (.slds-x-uid, .dsc-*): quebram em release.
+ * Paleta e tipografia aprovadas no Kyrios Design (design system MTDB).
+ */
+:root {
+  --mtdb-cor-primaria: #5cc8d9;
+  --mtdb-cor-destaque: #6e2f8e;
+  --mtdb-cor-cta: #f28c28;
+  --mtdb-cor-texto: #334155;
+  --mtdb-cor-titulo: #0b1120;
+  --mtdb-cor-fundo: #f8fafc;
+  --mtdb-foco: #145a8a;
+  --mtdb-raio: 12px;
+  --mtdb-fonte-corpo: "Lato", system-ui, -apple-system, sans-serif;
+  --mtdb-fonte-titulo: "Poppins", "Lato", system-ui, sans-serif;
+  --mtdb-espaco-secao: clamp(2rem, 6vw, 5rem);
+  --mtdb-hero-altura: clamp(320px, 55vh, 560px);
+  --mtdb-largura-max: 1200px;
+
+  /* styling hooks do SLDS/LWR apontando para a marca */
+  --dxp-g-brand: var(--mtdb-cor-primaria);
+  --dxp-g-brand-contrast: var(--mtdb-cor-titulo);
+  --dxp-g-root-contrast: var(--mtdb-cor-texto);
+  --dxp-s-link-text-color: var(--mtdb-cor-destaque);
+  --dxp-s-html-font-family: var(--mtdb-fonte-corpo);
+  --dxp-s-heading-font-family: var(--mtdb-fonte-titulo);
+}
+/*
+ * Alinhamento: as paginas do portal sao componentes de largura total
+ * (portalMtdb, portalAreaApoiador) que cuidam da propria largura e respiro.
+ * A secao do Builder entra sem padding e sem largura maxima; sem isto sobram
+ * 16px de faixa em volta e a pagina fica desalinhada. Definido no body para
+ * vencer os hooks declarados em :root pelas folhas da Salesforce.
+ */
+body {
+  --dxp-s-section-content-spacing-block-start: 0;
+  --dxp-s-section-content-spacing-block-end: 0;
+  --dxp-s-section-content-spacing-inline-start: 0;
+  --dxp-s-section-content-spacing-inline-end: 0;
+  --dxp-s-section-content-spacing-block-start-mobile: 0;
+  --dxp-s-section-content-spacing-block-end-mobile: 0;
+  --dxp-s-section-content-spacing-inline-start-mobile: 0;
+  --dxp-s-section-content-spacing-inline-end-mobile: 0;
+  --dxp-s-section-columns-max-width: none;
+  --dxp-s-section-columns-max-width-mobile: none;
+  --dxp-c-max-content-width: none;
+  margin: 0;
+}
+body { background: var(--mtdb-cor-fundo); color: var(--mtdb-cor-texto); font-family: var(--mtdb-fonte-corpo); }
+.mtdb-hero { min-height: var(--mtdb-hero-altura); display: flex; align-items: center; background-size: cover; background-position: center; position: relative; }
+.mtdb-hero::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); }
+.mtdb-hero__conteudo { position: relative; z-index: 1; max-width: var(--mtdb-largura-max); margin: 0 auto; padding: 0 1.25rem; color: #fff; }
+.mtdb-hero__titulo { font-family: var(--mtdb-fonte-titulo); font-size: clamp(1.75rem, 4.5vw, 3rem); line-height: 1.15; margin: 0 0 0.75rem; }
+.mtdb-cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: var(--mtdb-largura-max); margin: 0 auto; padding: var(--mtdb-espaco-secao) 1.25rem; }
+.mtdb-card { border-radius: var(--mtdb-raio); padding: 1.5rem; background: #fff; box-shadow: 0 2px 8px rgba(11, 17, 32, 0.1); border-top: 4px solid var(--mtdb-cor-primaria); }
+.mtdb-img-fluida { width: 100%; height: auto; display: block; border-radius: var(--mtdb-raio); }
+.mtdb-foco:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--mtdb-foco); outline-offset: 2px; }
+.mtdb-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,33 @@
+<template>
+  <section class="cartao" aria-labelledby="cad-titulo">
+    <header>
+      <h2 id="cad-titulo">Cadastros</h2>
+      <p class="sub">Escolha o que vai cadastrar. Para matricular um jovem, use a aba Matrícula.</p>
+    </header>
+    <template lwc:if={carregando}><lightning-spinner alternative-text="Carregando cadastros" size="small"></lightning-spinner></template>
+    <lightning-tabset variant="vertical" active-tab-value={ativa}>
+      <template for:each={disponiveis} for:item="c">
+        <lightning-tab key={c.chave} label={c.rotulo} value={c.chave} onactive={trocar}>
+          <div class="painel">
+            <p class="descricao">{c.descricao}</p>
+            <template lwc:if={c.ativo}>
+              <lightning-record-edit-form object-api-name={c.objeto} record-type-id={c.recordTypeId}
+                onsuccess={salvo} onerror={falhou} onsubmit={enviando} data-chave={c.chave}>
+                <lightning-messages></lightning-messages>
+                <div class="grade">
+                  <template for:each={c.campos} for:item="f">
+                    <lightning-input-field key={f} field-name={f}></lightning-input-field>
+                  </template>
+                </div>
+                <div class="rodape">
+                  <lightning-button label="Limpar" onclick={limpar} data-chave={c.chave}></lightning-button>
+                  <lightning-button type="submit" variant="brand" label="Salvar cadastro" disabled={salvando}></lightning-button>
+                </div>
+              </lightning-record-edit-form>
+            </template>
+          </div>
+        </lightning-tab>
+      </template>
+    </lightning-tabset>
+  </section>
+</template>

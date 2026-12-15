@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Especie_nao_soma_financeiro</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(OR(RecordType.DeveloperName = &quot;Doacao_Material&quot;, RecordType.DeveloperName = &quot;Doacao_Servico&quot;), NOT(ISBLANK(Amount)), Amount &lt;&gt; 0)</errorConditionFormula>
+    <errorDisplayField>Amount</errorDisplayField>
+    <errorMessage>Doação em material ou serviço não entra no valor financeiro. Use o campo &quot;Valor estimado (espécie)&quot;.</errorMessage>
+</ValidationRule>

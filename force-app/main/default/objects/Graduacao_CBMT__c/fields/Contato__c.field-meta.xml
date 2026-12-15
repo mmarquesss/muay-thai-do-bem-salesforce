@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contato__c</fullName>
+    <description>Jovem a quem a graduacao pertence. Master-Detail: o historico nao existe sem o jovem e herda a seguranca dele (dado de menor).</description>
+    <label>Jovem</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Graduacoes CBMT</relationshipLabel>
+    <relationshipName>Graduacoes_CBMT</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

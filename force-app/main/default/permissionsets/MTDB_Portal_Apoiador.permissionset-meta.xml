@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>PortalApoiadorController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>PortalApoioController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>PortalTransparenciaController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Voluntario e doador com login no portal (Minha area). Sem acesso direto a objetos: os dados saem das classes, sempre filtrados pelo contato do proprio usuario; a transparencia so devolve numeros agregados.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>MTDB — Portal Apoiador</label>
+</PermissionSet>

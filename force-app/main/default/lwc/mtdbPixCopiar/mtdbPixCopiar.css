@@ -1,0 +1,153 @@
+:host {
+  display: block;
+  color: #334155;
+  font-family: "Lato", system-ui, sans-serif;
+}
+/* Mesma largura e respiro do portal (portalMtdb .conteudo): alinha as faixas. */
+.pix {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.sobretitulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #e02126;
+}
+h2 {
+  font-family: "Poppins", "Lato", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #0b1120;
+  margin: 0.25rem 0;
+}
+h3 {
+  font-family: "Poppins", "Lato", sans-serif;
+  font-size: 1.125rem;
+  color: #0b1120;
+  margin: 0;
+}
+.subtitulo,
+.ajuda,
+.vazio {
+  color: #64748b;
+  margin: 0;
+}
+.alerta {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #f28c28;
+  background: #fef1e6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.alerta p {
+  margin: 0;
+}
+.grade {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cartao {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.qr {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+.dados {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pix--embutido {
+  max-width: none;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.dados dt {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+.dados dd {
+  margin: 0;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  overflow-wrap: anywhere;
+}
+.chave {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 1.05rem;
+  color: #0b1120;
+}
+.botao {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+}
+.botao--primario {
+  background: #e02126;
+  color: #fff;
+}
+.botao--primario:hover {
+  background: #b91c1c;
+}
+/* link: !important vence o "a:link" do tema LWR */
+.botao--secundario {
+  background: #fff !important;
+  color: #9a4a06 !important;
+  border-color: #f28c28;
+}
+.botao:focus-visible {
+  outline: 3px solid #145a8a;
+  outline-offset: 2px;
+}
+.status {
+  min-height: 1.25rem;
+  margin: 0;
+  color: #0b6b53;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .botao {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

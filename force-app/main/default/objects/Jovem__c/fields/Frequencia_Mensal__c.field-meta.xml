@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Frequencia_Mensal__c</fullName>
+    <description>Presenca do jovem no ultimo mes fechado, em porcentagem. Abaixo de setenta e cinco por cento o campo Risco de evasao acende sozinho.</description>
+    <label>Frequência do mês</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

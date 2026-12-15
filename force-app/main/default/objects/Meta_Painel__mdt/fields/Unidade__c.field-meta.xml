@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unidade__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Unidade</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Percentual</fullName>
+                <default>false</default>
+                <label>Percentual</label>
+            </value>
+            <value>
+                <fullName>Contagem</fullName>
+                <default>false</default>
+                <label>Contagem</label>
+            </value>
+            <value>
+                <fullName>Moeda</fullName>
+                <default>false</default>
+                <label>Moeda</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

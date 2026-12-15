@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Chave__c</fullName>
+    <description>Chave do indicador, igual ao DeveloperName do registro em Meta_Painel__mdt.</description>
+    <externalId>false</externalId>
+    <label>Chave do indicador</label>
+    <length>60</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
