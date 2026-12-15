@@ -25,7 +25,7 @@ Página sem login, com lances ao vivo (atualiza a cada 5 s), banner dos lotes pr
 
 - **Objetos:** `Leilao_Lote__c` e `Leilao_Lance__c` (separados do NPSP, para apagar até **07/01/2027** — LGPD)
 - **Apex:** `PortalLeilaoController` (painel e lance, com trava de concorrência) e `LeilaoAdmin` (limpar lances)
-- **Operação pela org:** app **MTDB** → guia **Lotes do Leilão** → botões **Abrir lances**, **Fechar lances** e **Limpar lances**; guia **Lances do Leilão** mostra quem deu lance
+- **Operação pela org:** app **MTDB** → guia **Lotes do Leilão** → botões **Abrir lances**, **Fechar lances**, **Encerrar lote**, **Reabrir lote** e **Limpar lances**; guia **Lances do Leilão** mostra quem deu lance
 - **Permissões:** `MTDB_Leilao` (equipe) e `MTDB_Leilao_Visitante` (visitante do site)
 
 ### CRM (NPSP)

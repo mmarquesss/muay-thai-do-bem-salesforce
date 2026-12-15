@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Encerrado__c</fullName>
+    <description>Lote arrematado: a página /leilao para de aceitar lances neste lote e mostra o maior lance como vencedor, mesmo com o leilão aberto para os outros lotes. Marcado pelos botões "Encerrar lote" e "Reabrir lote".</description>
+    <label>Lote encerrado</label>
+    <defaultValue>false</defaultValue>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

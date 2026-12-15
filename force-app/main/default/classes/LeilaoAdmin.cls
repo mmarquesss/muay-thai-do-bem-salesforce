@@ -30,6 +30,7 @@ public with sharing class LeilaoAdmin {
       l.Maior_Lance__c = null;
       l.Total_Lances__c = 0;
       l.Lider__c = null;
+      l.Encerrado__c = false;
     }
     update lotes;
   }

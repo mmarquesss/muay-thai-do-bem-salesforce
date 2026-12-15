@@ -7,6 +7,11 @@
     <description>Equipe interna: gerencia lotes e lances do leilão beneficente de 08/12/2026. Temporário (docs/planos/leilao.md).</description>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Leilao_Lote__c.Encerrado__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Leilao_Lote__c.Principal__c</field>
         <readable>true</readable>
     </fieldPermissions>

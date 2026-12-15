@@ -67,10 +67,13 @@
                   <p class="lote__rotulo">{l.rotuloValor}</p>
                   <p class="lote__valor">{l.valorTexto}</p>
                   <p class="lote__detalhe">{l.detalhe}</p>
-                  <template lwc:if={aberto}>
+                  <template lwc:if={l.aceitaLance}>
                     <button type="button" class={l.classeBotao} data-id={l.id} onclick={abrirLance}>
                       Dar lance a partir de {l.proximoTexto}
                     </button>
+                  </template>
+                  <template lwc:elseif={l.encerradoAoVivo}>
+                    <p class="lote__fim">Lances encerrados neste lote</p>
                   </template>
                 </li>
               </template>

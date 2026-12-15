@@ -7,7 +7,8 @@ private class LeilaoAdminTest {
       Lance_Minimo__c = 500,
       Maior_Lance__c = 700,
       Total_Lances__c = 2,
-      Lider__c = 'Ana'
+      Lider__c = 'Ana',
+      Encerrado__c = true
     );
     insert lote;
     insert new List<Leilao_Lance__c>{
@@ -32,12 +33,13 @@ private class LeilaoAdminTest {
 
     Assert.areEqual(0, [SELECT COUNT() FROM Leilao_Lance__c], 'Não pode sobrar lance.');
     Leilao_Lote__c depois = [
-      SELECT Maior_Lance__c, Total_Lances__c, Lider__c, Lance_Minimo__c
+      SELECT Maior_Lance__c, Total_Lances__c, Lider__c, Lance_Minimo__c, Encerrado__c
       FROM Leilao_Lote__c
       WHERE Id = :lote.Id
     ];
     Assert.isNull(depois.Maior_Lance__c);
     Assert.isNull(depois.Lider__c);
+    Assert.isFalse(depois.Encerrado__c, 'Lote encerrado volta a aceitar lances.');
     Assert.areEqual(0, depois.Total_Lances__c);
     Assert.areEqual(500, depois.Lance_Minimo__c, 'O lance mínimo do lote não muda.');
   }

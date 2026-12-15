@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reabrir_Este_Lote</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Reabrir lote</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/flow/MTDB_Leilao_Encerrar_Lote?acao=reabrir&amp;ids={!Leilao_Lote__c.Id}&amp;retURL=/{!Leilao_Lote__c.Id}</url>
+</WebLink>

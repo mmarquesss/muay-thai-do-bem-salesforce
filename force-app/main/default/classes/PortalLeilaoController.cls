@@ -31,6 +31,9 @@ public without sharing class PortalLeilaoController {
     public String descricao;
     @AuraEnabled
     public Boolean principal;
+    /** Lote ja arrematado: nao aceita mais lances, mesmo com o leilao aberto. */
+    @AuraEnabled
+    public Boolean encerrado;
     @AuraEnabled
     public Decimal lanceMinimo;
     @AuraEnabled
@@ -100,7 +103,8 @@ public without sharing class PortalLeilaoController {
         Maior_Lance__c,
         Total_Lances__c,
         Lider__c,
-        Principal__c
+        Principal__c,
+        Encerrado__c
       FROM Leilao_Lote__c
       WHERE Ativo__c = TRUE
       ORDER BY Ordem__c NULLS LAST, Name
@@ -111,6 +115,7 @@ public without sharing class PortalLeilaoController {
       item.nome = l.Name;
       item.descricao = l.Descricao__c;
       item.principal = l.Principal__c;
+      item.encerrado = l.Encerrado__c;
       item.lanceMinimo = l.Lance_Minimo__c;
       item.maiorLance = l.Maior_Lance__c;
       item.totalLances = l.Total_Lances__c == null
@@ -215,7 +220,13 @@ public without sharing class PortalLeilaoController {
 
     // Trava o lote: dois lances simultaneos sao comparados um de cada vez.
     List<Leilao_Lote__c> lotes = [
-      SELECT Id, Name, Lance_Minimo__c, Maior_Lance__c, Total_Lances__c
+      SELECT
+        Id,
+        Name,
+        Lance_Minimo__c,
+        Maior_Lance__c,
+        Total_Lances__c,
+        Encerrado__c
       FROM Leilao_Lote__c
       WHERE Id = :loteId AND Ativo__c = TRUE
       FOR UPDATE
@@ -224,6 +235,11 @@ public without sharing class PortalLeilaoController {
       return recusa('Este lote não está disponível.');
     }
     Leilao_Lote__c lote = lotes[0];
+    // Conferido com o lote travado: um lance que chega junto com o
+    // encerramento nao passa.
+    if (lote.Encerrado__c) {
+      return recusa('Este lote já foi encerrado e não recebe mais lances.');
+    }
 
     Decimal minimoAceito = proximoLance(lote, incrementoDe(config));
     if (valorLimpo < minimoAceito) {

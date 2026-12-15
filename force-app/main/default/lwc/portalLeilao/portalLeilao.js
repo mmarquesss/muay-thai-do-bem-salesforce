@@ -107,18 +107,22 @@ export default class PortalLeilao extends LightningElement {
       const temLance = l.maiorLance != null;
       const lidero = naFrente.has(l.id);
       const perdi = superados.has(l.id);
+      // Lote encerrado sozinho (Encerrado__c): se comporta como leilão fechado.
+      const encerrado = l.encerrado === true;
+      const fechado = !this.aberto || encerrado;
       let selo;
-      if (lidero) selo = this.aberto ? "Seu lance lidera" : "Você arrematou";
+      if (lidero) selo = fechado ? "Você arrematou" : "Seu lance lidera";
       else if (perdi) selo = "Seu lance foi superado";
+      else if (encerrado && this.aberto) selo = "Lote encerrado";
       let detalhe = "Seja a primeira pessoa a dar um lance";
       if (temLance) {
         const quantos = l.totalLances === 1 ? "1 lance" : `${l.totalLances} lances`;
         detalhe = l.lider ? `${l.lider} · ${quantos}` : quantos;
-      } else if (!this.aberto) {
+      } else if (fechado) {
         detalhe = "Sem lances";
       }
       let rotuloValor = "Lance mínimo";
-      if (temLance) rotuloValor = this.aberto ? "Maior lance" : "Arrematado por";
+      if (temLance) rotuloValor = fechado ? "Arrematado por" : "Maior lance";
       return {
         ...l,
         valorTexto: REAIS.format(temLance ? l.maiorLance : l.lanceMinimo),
@@ -126,9 +130,15 @@ export default class PortalLeilao extends LightningElement {
         rotuloValor,
         detalhe,
         selo,
+        aceitaLance: !fechado,
+        encerradoAoVivo: encerrado && this.aberto,
         classe: lidero ? "lote lote--meu" : "lote",
         classeBotao: l.principal ? "lote__botao lote__botao--principal" : "lote__botao",
-        classeSelo: lidero ? "lote__selo" : "lote__selo lote__selo--alerta",
+        classeSelo: lidero
+          ? "lote__selo"
+          : perdi
+            ? "lote__selo lote__selo--alerta"
+            : "lote__selo lote__selo--encerrado",
         resumo: temLance
           ? `Maior lance: ${REAIS.format(l.maiorLance)}`
           : `Lance mínimo: ${REAIS.format(l.lanceMinimo)}`
@@ -148,7 +158,10 @@ export default class PortalLeilao extends LightningElement {
       };
     }
 
-    if (!this.aberto && this.loteEscolhidoId) this.fecharLance();
+    // Fecha a janela de lance se o leilão ou o lote escolhido foi encerrado.
+    if (this.loteEscolhidoId && !this.loteEscolhido?.aceitaLance) {
+      this.fecharLance();
+    }
   }
 
   get temLotes() {

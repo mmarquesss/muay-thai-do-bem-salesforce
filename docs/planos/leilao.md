@@ -51,7 +51,7 @@ O público escaneia o QR Code projetado no telão, abre `/portal/leilao` no celu
 
 ### 2.2 Objetos e Configurações
 
-- **`Leilao_Lote__c`:** `Name`, `Descricao__c` (Text 255), `Lance_Minimo__c` (Currency), `Ordem__c` (Number 2,0), `Ativo__c` (Checkbox), `Maior_Lance__c` (Currency), `Total_Lances__c` (Number 5,0), `Lider__c` (Text 40 — primeiro nome), `Principal__c` (Checkbox — lote principal, botão verde e amarelo).
+- **`Leilao_Lote__c`:** `Name`, `Descricao__c` (Text 255), `Lance_Minimo__c` (Currency), `Ordem__c` (Number 2,0), `Ativo__c` (Checkbox), `Maior_Lance__c` (Currency), `Total_Lances__c` (Number 5,0), `Lider__c` (Text 40 — primeiro nome), `Principal__c` (Checkbox — lote principal, botão verde e amarelo), `Encerrado__c` (Checkbox — lote arrematado, não aceita mais lances).
 - **`Leilao_Lance__c` (Master-Detail -> `Leilao_Lote__c`):** `Valor__c`, `Nome__c`, `WhatsApp__c`, `Email__c`, `Consentimento_LGPD__c`, `Data_Consentimento__c`, `Versao_Termo__c`, `Codigo__c` (Text 36), `Superado__c` (Checkbox).
 - **`MTDB_Configuracao__c` (Custom Setting):**
   - `Leilao_Aberto__c` (Checkbox): interruptor ao vivo sem republicar o site.
@@ -66,7 +66,9 @@ O público escaneia o QR Code projetado no telão, abre `/portal/leilao` no celu
 | Guia **Lotes do Leilão** → exibição **Todos os lotes** | Lista os lotes com maior lance, líder e total | List view `Todos_os_Lotes` |
 | Botão **Abrir lances** | Abre o leilão (pede confirmação) | Flow `MTDB_Leilao_Abrir_Fechar` (`acao=abrir`) |
 | Botão **Fechar lances** | Encerra o leilão e mostra os vencedores na página | Flow `MTDB_Leilao_Abrir_Fechar` (`acao=fechar`) |
-| Botão **Limpar lances** | Apaga todos os lances e zera os lotes (exige digitar LIMPAR) | Flow `MTDB_Leilao_Limpar_Lances` → `LeilaoAdmin.limparLances` |
+| Botão **Encerrar lote** | Encerra só os lotes marcados na lista (ou o lote aberto): a página para de aceitar lances neles e mostra o maior lance como arrematado; os outros lotes seguem abertos | Flow `MTDB_Leilao_Encerrar_Lote` (`acao=encerrar`), grava `Encerrado__c` |
+| Botão **Reabrir lote** | Desfaz o encerramento dos lotes marcados; os lances são mantidos | Flow `MTDB_Leilao_Encerrar_Lote` (`acao=reabrir`) |
+| Botão **Limpar lances** | Apaga todos os lances, zera os lotes e reabre os encerrados (exige digitar LIMPAR) | Flow `MTDB_Leilao_Limpar_Lances` → `LeilaoAdmin.limparLances` |
 | Guia **Lances do Leilão** → **Todos os lances** | Quem deu lance: nome, WhatsApp, e-mail, valor e lote | List view `Todos_os_Lances` |
 | Registro do lote | Lista relacionada de lances, do maior para o menor | Layout `Layout de Lote do Leilão` |
 
@@ -115,6 +117,7 @@ Alternativas se os botões falharem: *Setup → Custom Settings → MTDB Configu
 - [x] **2.4b Operação pela org (07/12, deployado na `devmtdb`, falta teste pela tela):** guia **Lances do Leilão** (liberada no permission set `MTDB_Leilao`), exibições de lista **Todos os lotes** e **Todos os lances**, lista relacionada de lances no layout do lote e botões **Abrir lances** / **Fechar lances** na lista de Lotes do Leilão (flow de tela `MTDB_Leilao_Abrir_Fechar`, que grava `MTDB_Configuracao__c.Leilao_Aberto__c`). Zerar lances continua pelo script `scripts/apex/zerar-leilao.apex`.
 - [x] **2.4c Ajustes de 07/12 na página `/leilao` (deployados e republicados na `devmtdb`):** banner com a foto da bola e camisa do Cafu (`MTDB_Leilao_Banner`), efeito de destaque nos cartões de lote, campo `Leilao_Lote__c.Principal__c` (botão verde e amarelo; marcado em Bola e Camiseta autografadas, que passaram a ser os lotes 1 e 2) e seção **QR Code** depois dos lotes (`MTDB_Leilao_QRCode`, aponta para `https://institutoesportivoculturaleeducaci--devmtdb.sandbox.my.site.com/portal/leilao`; se o endereço do evento mudar, gerar outro). Leitura do QR validada por software; falta testar com celular.
 - [x] **2.4d Botão "Limpar lances" na lista de Lotes do Leilão (07/12, deployado na `devmtdb`):** flow de tela `MTDB_Leilao_Limpar_Lances` (mostra quantos lances existem, exige digitar LIMPAR) chamando a classe `LeilaoAdmin.limparLances` (com `LeilaoAdminTest`). Substitui o script `scripts/apex/zerar-leilao.apex` no dia a dia; o script continua como alternativa. Testado só pelos testes Apex; falta um clique real pela tela.
+- [x] **2.4f Encerrar lote por lote (07/12, deployado e republicado na `devmtdb`):** campo `Leilao_Lote__c.Encerrado__c`, botões **Encerrar lote** e **Reabrir lote** na lista (marcando os lotes) e no registro do lote, flow `MTDB_Leilao_Encerrar_Lote`. `PortalLeilaoController.darLance` recusa lance em lote encerrado (conferido com o lote travado) e a página mostra o selo "Lote encerrado" e "Arrematado por". **Abrir lances** não reabre lote encerrado; **Limpar lances** reabre todos. 14 testes Apex passando; página conferida no ar com um lote de teste. Falta o clique real nos botões pela tela.
 - [ ] **2.5 Subir vídeo do depoimento (assim que o arquivo chegar):** comprimir MP4 para até 5 MB, criar Static Resource `MTDB_Leilao_Video`, fazer deploy e preencher `/portal/sfsites/c/resource/MTDB_Leilao_Video` em `Leilao_URL_Video__c`.
 - [x] **2.4e Ajustes de 07/12 no portal principal (deployados e republicados na `devmtdb`):** banner novo (`MTDB_Portal_Banner`) no mesmo estilo do leilão, carrossel de fotos na seção Histórias (`portalFotos`, 42 fotos em `MTDB_Fotos_Historias`), frase de espera da linha do tempo removida (`portalTimeline`), cartões dos planos em ordem crescente de valor (`PortalApoioController`) e com o mesmo efeito de destaque dos lotes (`portalPlanos`).
 - [x] **2.6 Commit & Push (07/12):** tudo versionado em `feat/leilao-portal`, menos as fotos do portal (ver seção 6).
@@ -133,7 +136,8 @@ Alternativas se os botões falharem: *Setup → Custom Settings → MTDB Configu
 ### Fase 4 — Operação Ao Vivo (08/12 — Durante o Evento)
 - [ ] **4.1 Abrir lances:** clicar em **Abrir lances** ao exibir o QR Code.
 - [ ] **4.2 Telão ao vivo:** projetar `/portal/leilao` para acompanhamento dos lances pela plateia.
-- [ ] **4.3 Encerrar leilão:** clicar em **Fechar lances**; anunciar os vencedores na tela.
+- [ ] **4.3 Encerrar lote a lote:** quando sair o lance final de um lote, marcar o lote na lista e clicar em **Encerrar lote**.
+- [ ] **4.4 Encerrar leilão:** ao final, clicar em **Fechar lances**; anunciar os vencedores na tela.
 
 ---
 
@@ -141,7 +145,7 @@ Alternativas se os botões falharem: *Setup → Custom Settings → MTDB Configu
 - [ ] **5.1 Cobrança:** contatar vencedores via WhatsApp com o Pix oficial do Instituto (acionar 2o colocado registrado em `Leilao_Lance__c` se houver desistência).
 - [ ] **5.2 Registro no CRM (NPSP):** registrar `Contact` + `Opportunity` pagos na campanha ativa **`Leilão beneficente 2026`** (`7018800001YZxZGAA1`).
 - [ ] **5.3 Entregas:** criar `Task` por lote (Lotes 1, 2, 3, 4, 5 e 7) e incluir vencedores dos Lotes 6 e 8 no fluxo do Bolsa Aluno.
-- [ ] **5.4 Limpeza LGPD (até 07/01/2027):** exportar CSV temporário fora do Git, apagar `Leilao_Lance__c` e `Leilao_Lote__c`, remover entradas de `portalMtdb`, página `/leilao`, LWC `portalLeilao`, classes `PortalLeilaoController*` e `LeilaoAdmin*`, flows `MTDB_Leilao_*`, Permission Sets `MTDB_Leilao*`, guias, recursos estáticos `MTDB_Leilao_*` e campos `Leilao_*` de `MTDB_Configuracao__c`.
+- [ ] **5.4 Limpeza LGPD (até 07/01/2027):** exportar CSV temporário fora do Git, apagar `Leilao_Lance__c` e `Leilao_Lote__c`, remover entradas de `portalMtdb`, página `/leilao`, LWC `portalLeilao`, classes `PortalLeilaoController*` e `LeilaoAdmin*`, flows `MTDB_Leilao_*` (incluindo `MTDB_Leilao_Encerrar_Lote`), Permission Sets `MTDB_Leilao*`, guias, recursos estáticos `MTDB_Leilao_*` e campos `Leilao_*` de `MTDB_Configuracao__c`.
 
 ---
 

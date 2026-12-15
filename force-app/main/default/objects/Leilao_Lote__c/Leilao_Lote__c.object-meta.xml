@@ -14,6 +14,8 @@
     <searchLayouts>
         <listViewButtons>Abrir_Lances</listViewButtons>
         <listViewButtons>Fechar_Lances</listViewButtons>
+        <listViewButtons>Encerrar_Lote</listViewButtons>
+        <listViewButtons>Reabrir_Lote</listViewButtons>
         <listViewButtons>Limpar_Lances</listViewButtons>
     </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>

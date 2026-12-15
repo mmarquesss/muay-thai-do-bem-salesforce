@@ -14,6 +14,6 @@
 3. **Integridade do leilão:**
    - Objetos `Leilao_Lote__c` e `Leilao_Lance__c` devem permanecer desacoplados do NPSP para limpeza segura até `07/01/2027`.
    - Mudanças em LWC ou em Static Resource exigem `sf project deploy start` (só dos arquivos alterados, nunca a pasta `layouts` inteira) e republicação do site (`Portal_MTDB1`); alterações em registros (`Leilao_Lote__c`, `MTDB_Configuracao__c`) refletem ao vivo sem republicar.
-   - Abrir, fechar e limpar lances: botões da guia **Lotes do Leilão** (flows `MTDB_Leilao_Abrir_Fechar` e `MTDB_Leilao_Limpar_Lances`).
+   - Abrir, fechar e limpar lances, e encerrar ou reabrir um lote: botões da guia **Lotes do Leilão** (flows `MTDB_Leilao_Abrir_Fechar`, `MTDB_Leilao_Limpar_Lances` e `MTDB_Leilao_Encerrar_Lote`).
    - Sempre manter `docs/planos/leilao.md` atualizado conforme os itens forem concluídos.
 4. **Comunicação:** Seja direto, técnico e objetivo em português. Destaque riscos (como dados de teste, Pix de homologação ou limite de 5 MB para Static Resource de vídeo) antes de executar ações destrutivas ou de publicação.

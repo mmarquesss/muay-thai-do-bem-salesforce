@@ -215,6 +215,38 @@ private class PortalLeilaoControllerTest {
   }
 
   @IsTest
+  static void recusaLoteEncerradoEAceitaOsOutros() {
+    Leilao_Lote__c encerrado = preparar(true);
+    Assert.isTrue(lance(encerrado.Id, 500, 'Ana Souza', TEL_A).sucesso);
+    encerrado.Encerrado__c = true;
+    update encerrado;
+    Leilao_Lote__c outro = new Leilao_Lote__c(
+      Name = 'Aula particular',
+      Lance_Minimo__c = 300,
+      Ordem__c = 2
+    );
+    insert outro;
+
+    PortalLeilaoController.Resposta r = lance(
+      encerrado.Id,
+      900,
+      'Bia Lima',
+      TEL_B
+    );
+    Assert.isFalse(r.sucesso);
+    Assert.isTrue(r.mensagem.contains('encerrado'));
+    Assert.areEqual(500, recarregar(encerrado.Id).Maior_Lance__c);
+    Assert.isTrue(lance(outro.Id, 300, 'Bia Lima', TEL_B).sucesso);
+
+    Map<Id, Boolean> porLote = new Map<Id, Boolean>();
+    for (PortalLeilaoController.Lote l : PortalLeilaoController.painel(null).lotes) {
+      porLote.put(l.id, l.encerrado);
+    }
+    Assert.isTrue(porLote.get(encerrado.Id));
+    Assert.isFalse(porLote.get(outro.Id));
+  }
+
+  @IsTest
   static void recusaLoteInativo() {
     preparar(true);
     Leilao_Lote__c inativo = new Leilao_Lote__c(
