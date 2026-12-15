@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>62.0</apiVersion>
+  <decisions>
+    <name>Ja_Encerrada</name><label>Já está encerrada?</label><locationX>176</locationX><locationY>120</locationY>
+    <defaultConnector><targetReference>Tela_Cancelar</targetReference></defaultConnector>
+    <defaultConnectorLabel>Não</defaultConnectorLabel>
+    <rules><name>Encerrada</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>Buscar_Doacao.npsp__Status__c</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>Closed</stringValue></rightValue></conditions><connector><targetReference>Tela_Ja_Encerrada</targetReference></connector><label>Sim</label></rules>
+  </decisions>
+  <description>Encerra a doação recorrente com motivo obrigatório. Não apaga o registro.</description>
+  <dynamicChoiceSets><name>PCS_Motivo</name><dataType>Picklist</dataType><displayField xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/><object xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/><picklistField>npsp__ClosedReason__c</picklistField><picklistObject>npe03__Recurring_Donation__c</picklistObject></dynamicChoiceSets>
+  <environments>Default</environments>
+  <interviewLabel>MTDB Cancelar doação {!$Flow.CurrentDateTime}</interviewLabel>
+  <label>MTDB — Cancelar doação recorrente</label>
+  <processMetadataValues><name>BuilderType</name><value><stringValue>LightningFlowBuilder</stringValue></value></processMetadataValues>
+  <processType>Flow</processType>
+  <recordLookups>
+    <name>Buscar_Doacao</name><label>Buscar doação</label><locationX>176</locationX><locationY>20</locationY>
+    <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+    <connector><targetReference>Ja_Encerrada</targetReference></connector>
+    <filterLogic>and</filterLogic>
+    <filters><field>Id</field><operator>EqualTo</operator><value><elementReference>recordId</elementReference></value></filters>
+    <getFirstRecordOnly>true</getFirstRecordOnly>
+    <object>npe03__Recurring_Donation__c</object>
+    <storeOutputAutomatically>true</storeOutputAutomatically>
+  </recordLookups>
+  <recordUpdates>
+    <name>Encerrar_Doacao</name><label>Encerrar doação</label><locationX>176</locationX><locationY>340</locationY>
+    <connector><targetReference>Tela_Ok</targetReference></connector>
+    <faultConnector><targetReference>Tela_Erro</targetReference></faultConnector>
+    <filterLogic>and</filterLogic>
+    <filters><field>Id</field><operator>EqualTo</operator><value><elementReference>recordId</elementReference></value></filters>
+    <inputAssignments><field>npsp__ClosedReason__c</field><value><elementReference>Motivo</elementReference></value></inputAssignments>
+    <inputAssignments><field>npsp__Status__c</field><value><stringValue>Closed</stringValue></value></inputAssignments>
+    <object>npe03__Recurring_Donation__c</object>
+  </recordUpdates>
+  <screens>
+    <name>Tela_Cancelar</name><label>Cancelar doação</label><locationX>176</locationX><locationY>230</locationY>
+    <allowBack>false</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause>
+    <connector><targetReference>Encerrar_Doacao</targetReference></connector>
+    <fields><name>Aviso</name><fieldText>&lt;p&gt;Você vai encerrar a doação recorrente de {!Buscar_Doacao.npe03__Contact__r.Name}, no valor de {!Buscar_Doacao.npe03__Amount__c}.&lt;/p&gt;&lt;p&gt;Nenhuma parcela nova será criada, e as parcelas em aberto de hoje em diante serão encerradas. O histórico e os pagamentos recebidos são mantidos.&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields>
+    <fields><name>Motivo</name><choiceReferences>PCS_Motivo</choiceReferences><dataType>String</dataType><fieldText>Motivo do cancelamento</fieldText><fieldType>DropdownBox</fieldType><isRequired>true</isRequired></fields>
+    <fields><name>Confirmo</name><dataType>Boolean</dataType><defaultValue><booleanValue>false</booleanValue></defaultValue><fieldText>Confirmo o cancelamento desta doação</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired><validationRule><errorMessage>Marque a confirmação para cancelar a doação.</errorMessage><formulaExpression>{!Confirmo} = TRUE</formulaExpression></validationRule></fields>
+    <showFooter>true</showFooter><showHeader>true</showHeader>
+  </screens>
+  <screens>
+    <name>Tela_Erro</name><label>Doação não cancelada</label><locationX>440</locationX><locationY>440</locationY>
+    <allowBack>true</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause>
+    <fields><name>Msg_Erro</name><fieldText>A doação não foi cancelada. Motivo: {!$Flow.FaultMessage}</fieldText><fieldType>DisplayText</fieldType></fields>
+    <showFooter>true</showFooter><showHeader>true</showHeader>
+  </screens>
+  <screens>
+    <name>Tela_Ja_Encerrada</name><label>Doação já encerrada</label><locationX>440</locationX><locationY>230</locationY>
+    <allowBack>false</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause>
+    <fields><name>Msg_Ja</name><fieldText>Esta doação recorrente já está encerrada. Nada foi alterado.</fieldText><fieldType>DisplayText</fieldType></fields>
+    <showFooter>true</showFooter><showHeader>true</showHeader>
+  </screens>
+  <screens>
+    <name>Tela_Ok</name><label>Doação cancelada</label><locationX>176</locationX><locationY>450</locationY>
+    <allowBack>false</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause>
+    <fields><name>Msg_Ok</name><fieldText>Doação recorrente cancelada. Recarregue a página para ver o novo status.</fieldText><fieldType>DisplayText</fieldType></fields>
+    <showFooter>true</showFooter><showHeader>true</showHeader>
+  </screens>
+  <start><locationX>50</locationX><locationY>0</locationY><connector><targetReference>Buscar_Doacao</targetReference></connector></start>
+  <status>Active</status>
+  <variables><name>recordId</name><dataType>String</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>false</isOutput></variables>
+</Flow>

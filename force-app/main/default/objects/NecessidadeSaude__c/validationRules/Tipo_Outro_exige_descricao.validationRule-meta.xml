@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo_Outro_exige_descricao</fullName>
+    <active>true</active>
+    <description>Ao escolher o tipo Outro, obriga a especificar a necessidade de saúde na Descrição.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Tipo__c, "Outro"), ISBLANK(Descricao__c))</errorConditionFormula>
+    <errorDisplayField>Descricao__c</errorDisplayField>
+    <errorMessage>Especifique a necessidade de saúde no campo Descrição.</errorMessage>
+</ValidationRule>

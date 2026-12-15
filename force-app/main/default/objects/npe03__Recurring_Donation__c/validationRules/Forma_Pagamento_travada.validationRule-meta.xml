@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Forma_Pagamento_travada</fullName>
+    <active>true</active>
+    <description>Trava a forma de pagamento depois de preenchida. Exceção: permissão MTDB_Alterar_Forma_Pagamento.</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  ISCHANGED(npsp__PaymentMethod__c),
+  NOT(ISPICKVAL(PRIORVALUE(npsp__PaymentMethod__c), &quot;&quot;)),
+  NOT($Permission.MTDB_Alterar_Forma_Pagamento)
+)</errorConditionFormula>
+    <errorDisplayField>npsp__PaymentMethod__c</errorDisplayField>
+    <errorMessage>O método de pagamento já foi definido e está travado. Peça a alteração a quem tem a permissão especial.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pagamento_baixado_travado</fullName>
+    <active>true</active>
+    <description>Trava a forma de pagamento de um pagamento já baixado. Exceção: permissão MTDB_Alterar_Forma_Pagamento.</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  PRIORVALUE(npe01__Paid__c),
+  ISCHANGED(npe01__Payment_Method__c),
+  NOT(ISPICKVAL(PRIORVALUE(npe01__Payment_Method__c), &quot;&quot;)),
+  NOT($Permission.MTDB_Alterar_Forma_Pagamento)
+)</errorConditionFormula>
+    <errorDisplayField>npe01__Payment_Method__c</errorDisplayField>
+    <errorMessage>Este pagamento já foi baixado e o método está travado. Peça a alteração a quem tem a permissão especial.</errorMessage>
+</ValidationRule>

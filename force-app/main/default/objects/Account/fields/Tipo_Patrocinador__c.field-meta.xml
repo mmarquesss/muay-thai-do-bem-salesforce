@@ -11,28 +11,48 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
+                <fullName>Apoiador</fullName>
+                <default>false</default>
+                <label>Apoiador Corporativo (R$ 2.000/mês)</label>
+            </value>
+            <value>
+                <fullName>Parceiro</fullName>
+                <default>false</default>
+                <label>Parceiro de Núcleo (R$ 5.000/mês)</label>
+            </value>
+            <value>
+                <fullName>Master</fullName>
+                <default>false</default>
+                <label>Master (R$ 10.000/mês)</label>
+            </value>
+            <value>
                 <fullName>Patrocinador Ouro</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Patrocinador Ouro</label>
             </value>
             <value>
                 <fullName>Patrocinador Prata</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Patrocinador Prata</label>
             </value>
             <value>
                 <fullName>Patrocinador Bronze</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Patrocinador Bronze</label>
             </value>
             <value>
                 <fullName>Parceiro Corporativo</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Parceiro Corporativo</label>
             </value>
             <value>
                 <fullName>Parceiro ESG</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Parceiro ESG</label>
             </value>
         </valueSetDefinition>

@@ -4,7 +4,7 @@
         <field>npe03__Recurring_Donation__c$npe03__Amount__c</field>
     </columns>
     <columns>
-        <field>npe03__Recurring_Donation__c$Canal_Pagamento__c</field>
+        <field>npe03__Recurring_Donation__c$npsp__PaymentMethod__c</field>
     </columns>
     <filter>
         <criteriaItems>

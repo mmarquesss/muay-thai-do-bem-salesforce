@@ -28,6 +28,11 @@
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
+            <field>npsp__PaymentMethod__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
             <field>Data_Primeira_Doacao__c</field>
             <table>npe03__Recurring_Donation__c</table>
         </columns>

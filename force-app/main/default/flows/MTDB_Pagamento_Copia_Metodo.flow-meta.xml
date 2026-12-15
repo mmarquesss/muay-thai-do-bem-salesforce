@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>62.0</apiVersion>
+  <assignments>
+    <name>Copiar_Metodo</name><label>Copiar método da doação</label><locationX>50</locationX><locationY>395</locationY>
+    <assignmentItems><assignToReference>$Record.npe01__Payment_Method__c</assignToReference><operator>Assign</operator><value><elementReference>$Record.npe01__Opportunity__r.npe03__Recurring_Donation__r.npsp__PaymentMethod__c</elementReference></value></assignmentItems>
+  </assignments>
+  <decisions>
+    <name>Doacao_Tem_Metodo</name><label>A doação recorrente tem método?</label><locationX>182</locationX><locationY>287</locationY>
+    <defaultConnectorLabel>Não</defaultConnectorLabel>
+    <rules><name>Tem_Metodo</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>$Record.npe01__Opportunity__r.npe03__Recurring_Donation__r.npsp__PaymentMethod__c</leftValueReference><operator>IsNull</operator><rightValue><booleanValue>false</booleanValue></rightValue></conditions><connector><targetReference>Copiar_Metodo</targetReference></connector><label>Sim</label></rules>
+  </decisions>
+  <description>Ao criar um pagamento sem método, copia o método da doação recorrente. O NPSP não faz isso na primeira parcela.</description>
+  <environments>Default</environments>
+  <interviewLabel>MTDB Copia método {!$Flow.CurrentDateTime}</interviewLabel>
+  <label>MTDB — Copiar método para o pagamento</label>
+  <processMetadataValues><name>BuilderType</name><value><stringValue>LightningFlowBuilder</stringValue></value></processMetadataValues>
+  <processType>AutoLaunchedFlow</processType>
+  <start>
+    <locationX>50</locationX><locationY>0</locationY>
+    <connector><targetReference>Doacao_Tem_Metodo</targetReference></connector>
+    <filterLogic>and</filterLogic>
+    <filters><field>npe01__Payment_Method__c</field><operator>IsNull</operator><value><booleanValue>true</booleanValue></value></filters>
+    <object>npe01__OppPayment__c</object>
+    <recordTriggerType>Create</recordTriggerType>
+    <triggerType>RecordBeforeSave</triggerType>
+  </start>
+  <status>Active</status>
+</Flow>

@@ -585,6 +585,13 @@
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
+            <field>npsp__Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </filters>
+        <filters>
             <field>Faixa_Nivel__c</field>
             <operator>IsNull</operator>
             <value>

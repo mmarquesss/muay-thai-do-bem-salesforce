@@ -13,17 +13,17 @@
             <value>
                 <fullName>Apoiador</fullName>
                 <default>false</default>
-                <label>Apoiador (R$ 2.000/mes)</label>
+                <label>Apoiador Corporativo (R$ 2.000/mês)</label>
             </value>
             <value>
                 <fullName>Parceiro</fullName>
                 <default>false</default>
-                <label>Parceiro (R$ 5.000/mes)</label>
+                <label>Parceiro de Núcleo (R$ 5.000/mês)</label>
             </value>
             <value>
                 <fullName>Master</fullName>
                 <default>false</default>
-                <label>Master (R$ 10.000/mes)</label>
+                <label>Master (R$ 10.000/mês)</label>
             </value>
         </valueSetDefinition>
     </valueSet>

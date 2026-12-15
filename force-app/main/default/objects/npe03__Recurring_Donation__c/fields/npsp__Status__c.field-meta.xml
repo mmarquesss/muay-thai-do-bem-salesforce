@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>npsp__Status__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Indicates if this Recurring Donation is actively in use, temporarily suspended, or closed.</description>
+    <inlineHelpText>Indica se esta Doação recorrente está ativamente em uso, temporariamente suspensa ou fechada.</inlineHelpText>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Active</fullName>
+                <default>true</default>
+                <label>Ativa</label>
+            </value>
+            <value>
+                <fullName>Lapsed</fullName>
+                <default>false</default>
+                <label>Caducada</label>
+            </value>
+            <value>
+                <fullName>Closed</fullName>
+                <default>false</default>
+                <label>Encerrada</label>
+            </value>
+            <value>
+                <fullName>Paused</fullName>
+                <default>false</default>
+                <label>Pausada</label>
+            </value>
+            <value>
+                <fullName>Failing</fullName>
+                <default>false</default>
+                <label>Com falha no pagamento</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

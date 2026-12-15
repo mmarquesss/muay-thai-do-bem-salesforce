@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>MTDB_Alterar_Forma_Pagamento</name>
+    </customPermissions>
+    <description>Só para quem pode trocar a forma de pagamento já definida. Usado pelas regras Forma_Pagamento_travada e Pagamento_baixado_travado.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>MTDB Alterar Forma de Pagamento</label>
+</PermissionSet>

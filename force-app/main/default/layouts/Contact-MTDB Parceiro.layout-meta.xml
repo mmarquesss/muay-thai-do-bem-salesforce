@@ -59,13 +59,15 @@
     </platformActionList>
     <relatedLists>
         <fields>NAME</fields>
-        <fields>npe03__Contact__c</fields>
-        <fields>npe03__Organization__c</fields>
-        <fields>npe03__Date_Established__c</fields>
+        <fields>npe03__Amount__c</fields>
         <fields>npe03__Installment_Period__c</fields>
-        <fields>npe03__Installments__c</fields>
-        <fields>npe03__Total__c</fields>
-        <relatedList>npe03__Recurring_Donation__c.Jovem_Apadrinhado__c</relatedList>
+        <fields>npsp__Status__c</fields>
+        <fields>Jovem_Apadrinhado__c</fields>
+        <fields>npsp__StartDate__c</fields>
+        <fields>npe03__Next_Payment_Date__c</fields>
+        <relatedList>npe03__Recurring_Donation__c.npe03__Contact__c</relatedList>
+        <sortField>npsp__StartDate__c</sortField>
+        <sortOrder>Desc</sortOrder>
     </relatedLists>
     <relatedLists>
         <fields>CAMPAIGN.NAME</fields>
