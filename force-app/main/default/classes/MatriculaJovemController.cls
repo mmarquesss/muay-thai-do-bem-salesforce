@@ -85,6 +85,8 @@ public with sharing class MatriculaJovemController {
     @AuraEnabled
     public List<Opcao> situacoesEscolares = new List<Opcao>();
     @AuraEnabled
+    public List<Opcao> turmas = new List<Opcao>();
+    @AuraEnabled
     public String versaoTermo = ApoiadorService.VERSAO_TERMO;
   }
 
@@ -104,6 +106,13 @@ public with sharing class MatriculaJovemController {
     ) {
       if (p.isActive())
         o.situacoesEscolares.add(new Opcao(p.getLabel(), p.getValue()));
+    }
+    for (
+      Schema.PicklistEntry p : Matricula__c.Turma_Opcao__c.getDescribe()
+        .getPicklistValues()
+    ) {
+      if (p.isActive())
+        o.turmas.add(new Opcao(p.getLabel(), p.getValue()));
     }
     return o;
   }
@@ -215,7 +224,7 @@ public with sharing class MatriculaJovemController {
       Matricula__c m = new Matricula__c(
         Jovem__c = jovem.Id,
         Nucleo__c = d.nucleo,
-        Turma__c = d.turma,
+        Turma_Opcao__c = d.turma,
         Data_Inicio__c = d.dataInicio,
         Status__c = 'Ativa'
       );

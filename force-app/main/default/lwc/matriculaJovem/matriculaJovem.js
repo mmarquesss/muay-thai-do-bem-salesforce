@@ -15,6 +15,7 @@ export default class MatriculaJovem extends LightningElement {
   dados = vazio();
   opcoesNucleo = [];
   opcoesSituacao = [];
+  opcoesTurma = [];
   versaoTermo = "";
   responsavelEncontrado;
   abaAtiva = "jovem";
@@ -27,6 +28,7 @@ export default class MatriculaJovem extends LightningElement {
     if (data) {
       this.opcoesNucleo = data.nucleos;
       this.opcoesSituacao = data.situacoesEscolares;
+      this.opcoesTurma = data.turmas;
       this.versaoTermo = data.versaoTermo;
     } else if (error) {
       this.erro = this.mensagem(error);
@@ -100,8 +102,19 @@ export default class MatriculaJovem extends LightningElement {
         c,
         c ? "Termo aceito" : "Falta o aceite do termo",
         c ? "sucesso" : "aviso"
+      ),
+      etapa(
+        "Matrícula",
+        this.pctMatricula,
+        this.pctMatricula === 100
+          ? "Turma e data definidas"
+          : "Falta turma ou data",
+        this.pctMatricula === 100 ? "sucesso" : "info"
       )
     ];
+  }
+  get pctMatricula() {
+    return this.pct(["turma", "dataInicio"]);
   }
   get semConsentimento() {
     return !this.dados.consentimento;

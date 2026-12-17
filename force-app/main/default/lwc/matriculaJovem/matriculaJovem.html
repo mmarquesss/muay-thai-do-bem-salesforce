@@ -8,7 +8,6 @@
       </div>
       <div class="acoes">
         <span class={classeSelo}>{rotuloSelo}</span>
-        <lightning-button variant="brand" label="Ativar matrícula" onclick={ativar} disabled={bloqueado}></lightning-button>
       </div>
     </header>
 
@@ -89,11 +88,15 @@
         </lightning-tab>
         <lightning-tab label="Matrícula" value="matricula" onactive={trocarAba}>
           <div class="cartao grade">
-            <lightning-input label="Turma" name="turma" value={dados.turma} onchange={mudar} placeholder="Ex.: Turma A - 14h"></lightning-input>
+            <lightning-combobox label="Turma" name="turma" required options={opcoesTurma} value={dados.turma} onchange={mudar} placeholder="Escolha a turma"></lightning-combobox>
             <lightning-input type="date" label="Data de início" name="dataInicio" required value={dados.dataInicio} onchange={mudar}></lightning-input>
           </div>
         </lightning-tab>
       </lightning-tabset>
+      <footer class="rodape">
+        <p class="legenda">Confira as quatro etapas antes de ativar.</p>
+        <lightning-button variant="brand" label="Ativar matrícula" onclick={ativar} disabled={bloqueado}></lightning-button>
+      </footer>
     </template>
   </main>
 </template>

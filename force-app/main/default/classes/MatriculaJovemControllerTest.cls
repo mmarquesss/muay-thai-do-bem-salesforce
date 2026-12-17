@@ -18,6 +18,11 @@ private class MatriculaJovemControllerTest {
         return u;
     }
 
+    private static String turmaValida() {
+        return Matricula__c.Turma_Opcao__c.getDescribe()
+            .getPicklistValues()[0].getValue();
+    }
+
     static MatriculaJovemController.Dados dados() {
         MatriculaJovemController.Dados d = new MatriculaJovemController.Dados();
         d.jovemNome = 'Mariana';
@@ -26,7 +31,7 @@ private class MatriculaJovemControllerTest {
         d.jovemCpf = '52998224725';
         d.nucleo = 'Taboao da Serra';
         d.escola = 'EE Exemplo';
-        d.turma = 'Turma A - 14h';
+        d.turma = turmaValida();
         d.dataInicio = Date.today();
         d.responsavelNome = 'Rosangela';
         d.responsavelSobrenome = 'Teste Souza';
