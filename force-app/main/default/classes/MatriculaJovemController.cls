@@ -279,6 +279,8 @@ public with sharing class MatriculaJovemController {
       throw new MatriculaException('A data de nascimento está no futuro.');
     if (String.isBlank(d.nucleo))
       throw new MatriculaException('Escolha o núcleo.');
+    if (String.isBlank(d.turma))
+      throw new MatriculaException('Escolha a turma na aba Matrícula.');
     if (d.dataInicio == null)
       throw new MatriculaException('Informe a data de início da matrícula.');
     if (d.responsavelId == null && String.isBlank(d.responsavelSobrenome)) {

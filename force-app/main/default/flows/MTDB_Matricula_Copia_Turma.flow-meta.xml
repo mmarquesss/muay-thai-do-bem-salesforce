@@ -32,12 +32,7 @@
         <connector>
             <targetReference>Copia_Turma</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Turma_Opcao__c</field>
-            <operator>IsNull</operator>
-            <value><booleanValue>false</booleanValue></value>
-        </filters>
+        <filterFormula>OR(NOT(ISBLANK(TEXT({!$Record.Turma_Opcao__c}))), AND(NOT(ISNEW()), ISCHANGED({!$Record.Turma_Opcao__c})))</filterFormula>
         <object>Matricula__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>

@@ -108,4 +108,43 @@ private class MatriculaJovemControllerTest {
         MatriculaJovemController.Opcoes o = MatriculaJovemController.opcoes();
         Assert.isFalse(o.nucleos.isEmpty());
     }
+
+    @IsTest
+    static void semTurmaNaoMatricula() {
+        MatriculaJovemController.Dados d = dados();
+        d.turma = null;
+        try {
+            MatriculaJovemController.matricular(d);
+            Assert.fail('Deveria recusar sem turma.');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('turma'), e.getMessage());
+        }
+        Assert.areEqual(0, [SELECT COUNT() FROM Matricula__c]);
+    }
+
+    @IsTest
+    static void campoAntigoAcompanhaATurmaEscolhida() {
+        Id matriculaId = MatriculaJovemController.matricular(dados()).matriculaId;
+        Matricula__c m = [SELECT Turma__c FROM Matricula__c WHERE Id = :matriculaId];
+        Assert.areEqual(turmaValida(), m.Turma__c, 'A chamada usa Turma__c.');
+
+        m.Turma_Opcao__c = null;
+        update m;
+        Assert.isNull([SELECT Turma__c FROM Matricula__c WHERE Id = :matriculaId].Turma__c,
+            'Sem turma escolhida, a matricula sai da chamada.');
+    }
+
+    @IsTest
+    static void turmaGravadaSoNoCampoAntigoNaoSePerde() {
+        // Simula uma matricula antiga: so Turma__c preenchido.
+        Id matriculaId = MatriculaJovemController.matricular(dados()).matriculaId;
+        Id jovemId = [SELECT Jovem__c FROM Matricula__c WHERE Id = :matriculaId].Jovem__c;
+        delete new Matricula__c(Id = matriculaId);
+        Matricula__c m = new Matricula__c(Jovem__c = jovemId, Nucleo__c = 'Taboao da Serra', Turma__c = 'Turma antiga',
+            Data_Inicio__c = Date.today(), Status__c = 'Ativa');
+        insert m;
+        m.Observacoes__c = 'Edicao em outro campo';
+        update m;
+        Assert.areEqual('Turma antiga', [SELECT Turma__c FROM Matricula__c WHERE Id = :m.Id].Turma__c);
+    }
 }
