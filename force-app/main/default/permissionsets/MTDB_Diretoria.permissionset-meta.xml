@@ -39,6 +39,11 @@
     <description>Direcao executiva e conselho. Leitura ampla para relatorios e prestacao de contas, incluindo campos do jovem em LEITURA. Sem escrita: diretoria le indicador, nao opera cadastro.</description>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Account.Tipo_Patrocinador__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Account.CNPJ__c</field>
         <readable>true</readable>
     </fieldPermissions>

@@ -31,6 +31,11 @@
     <description>Captacao e relacionamento com doadores e parceiros. NAO recebe FLS dos campos sensiveis do jovem (CPF, frequencia, situacao escolar) - a ausencia aqui e deliberada, nao esquecimento.</description>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Account.Tipo_Patrocinador__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Account.CNPJ__c</field>
         <readable>true</readable>
     </fieldPermissions>
