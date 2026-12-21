@@ -34,7 +34,9 @@ export const CADASTROS = [
       "Email",
       "MobilePhone",
       "CPF__c",
-      "Nucleo__c"
+      "Nucleo__c",
+      "Areas_Atuacao__c",
+      "Nucleos_Atuacao__c"
     ]
   },
   {

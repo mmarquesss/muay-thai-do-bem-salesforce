@@ -5,6 +5,32 @@
     <description>Voluntario, instrutor ou conselheiro do Instituto.</description>
     <label>Voluntario</label>
     <picklistValues>
+        <picklist>Areas_Atuacao__c</picklist>
+        <values>
+            <fullName>Apoio em eventos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mentoria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professor convidado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Nucleos_Atuacao__c</picklist>
+        <values>
+            <fullName>Butanta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Taboao da Serra</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>BuyerAttributes</picklist>
         <values>
             <fullName>BusinessUser</fullName>
