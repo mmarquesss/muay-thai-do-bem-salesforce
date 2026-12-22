@@ -25,6 +25,7 @@
     <tabs>InicioImpacto</tabs>
     <tabs>Painel_Jovens</tabs>
     <tabs>Painel_Captacao</tabs>
+    <tabs>Gestao_Doacoes</tabs>
     <tabs>Matricula_de_Jovem</tabs>
     <tabs>Chamada_da_Turma</tabs>
     <tabs>standard-Contact</tabs>
@@ -77,6 +78,9 @@
         </mappings>
         <mappings>
             <tab>Painel_Captacao</tab>
+        </mappings>
+        <mappings>
+            <tab>Gestao_Doacoes</tab>
         </mappings>
         <mappings>
             <tab>Painel_Jovens</tab>

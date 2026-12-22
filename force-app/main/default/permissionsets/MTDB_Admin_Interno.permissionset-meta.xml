@@ -858,6 +858,10 @@
         <visible>true</visible>
     </recordTypeVisibilities>
     <tabSettings>
+        <tab>Gestao_Doacoes</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
         <tab>Chamada_da_Turma</tab>
         <visibility>Visible</visibility>
     </tabSettings>

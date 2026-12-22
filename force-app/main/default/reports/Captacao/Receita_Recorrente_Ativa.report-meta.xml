@@ -1,11 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1>
+        <backgroundColor2>#FFFFFF</backgroundColor2>
+        <backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartSummaries>
+            <aggregate>Sum</aggregate>
+            <axisBinding>y</axisBinding>
+            <column>CDF1</column>
+        </chartSummaries>
+        <chartType>HorizontalBar</chartType>
+        <enableHoverLabels>false</enableHoverLabels>
+        <expandOthers>true</expandOthers>
+        <groupingColumn>npe03__Recurring_Donation__c$Nivel_Apadrinhamento__c</groupingColumn>
+        <location>CHART_TOP</location>
+        <showAxisLabels>true</showAxisLabels>
+        <showPercentage>false</showPercentage>
+        <showTotal>false</showTotal>
+        <showValues>true</showValues>
+        <size>Medium</size>
+        <summaryAxisRange>Auto</summaryAxisRange>
+        <textColor>#000000</textColor>
+        <textSize>12</textSize>
+        <titleColor>#000000</titleColor>
+        <titleSize>18</titleSize>
+    </chart>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>CDF1</field>
+    </columns>
     <columns>
         <field>npe03__Recurring_Donation__c$npe03__Amount__c</field>
     </columns>
     <columns>
         <field>npe03__Recurring_Donation__c$npsp__PaymentMethod__c</field>
     </columns>
+    <customDetailFormulas>
+        <calculatedFormula>CASE(npe03__Recurring_Donation__c.npe03__Installment_Period__c, "Weekly", npe03__Recurring_Donation__c.npe03__Amount__c * 52 / 12, "1st and 15th", npe03__Recurring_Donation__c.npe03__Amount__c * 2, "Yearly", npe03__Recurring_Donation__c.npe03__Amount__c / 12, "Daily", npe03__Recurring_Donation__c.npe03__Amount__c * 365 / 12, npe03__Recurring_Donation__c.npe03__Amount__c) / BLANKVALUE(npe03__Recurring_Donation__c.npsp__InstallmentFrequency__c, 1)</calculatedFormula>
+        <dataType>Double</dataType>
+        <description>Valor convertido para o equivalente mensal.</description>
+        <developerName>CDF1</developerName>
+        <label>Valor mensal</label>
+        <scale>2</scale>
+    </customDetailFormulas>
     <filter>
         <criteriaItems>
             <column>npe03__Recurring_Donation__c$npsp__Status__c</column>
@@ -27,12 +64,12 @@
         <value>1</value>
     </params>
     <reportType>MTDB_Doacoes_Recorrentes__c</reportType>
-    <scope>user</scope>
+    <scope>organization</scope>
     <showDetails>false</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
     <timeFrameFilter>
         <dateColumn>npe03__Recurring_Donation__c$Data_Primeira_Doacao__c</dateColumn>
-        <interval>INTERVAL_CURRENT</interval>
+        <interval>INTERVAL_CUSTOM</interval>
     </timeFrameFilter>
 </Report>

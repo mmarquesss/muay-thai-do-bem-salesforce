@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MTDB_Canceladas</fullName>
+    <columns>NAME</columns>
+    <columns>npe03__Contact__c</columns>
+    <columns>npe03__Amount__c</columns>
+    <columns>npsp__ClosedReason__c</columns>
+    <columns>npsp__EndDate__c</columns>
+    <columns>Jovem_Apadrinhado__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>npsp__Status__c</field>
+        <operation>equals</operation>
+        <value>Closed</value>
+    </filters>
+    <label>Doações recorrentes canceladas</label>
+</ListView>

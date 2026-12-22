@@ -457,6 +457,10 @@
         <visible>true</visible>
     </recordTypeVisibilities>
     <tabSettings>
+        <tab>Gestao_Doacoes</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
         <tab>Historia__c</tab>
         <visibility>Visible</visibility>
     </tabSettings>

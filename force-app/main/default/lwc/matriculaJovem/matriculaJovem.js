@@ -122,12 +122,26 @@ export default class MatriculaJovem extends LightningElement {
   get bloqueado() {
     return this.salvando || !this.dados.consentimento || !!this.concluido;
   }
+  /** Só fica pronta com o termo aceito e todos os campos obrigatórios. */
+  get pronta() {
+    const d = this.dados;
+    return !!(
+      d.consentimento &&
+      d.jovemNome &&
+      d.jovemSobrenome &&
+      d.nascimento &&
+      d.nucleo &&
+      d.turma &&
+      d.dataInicio &&
+      (this.responsavelEncontrado || d.responsavelSobrenome)
+    );
+  }
   get rotuloSelo() {
     if (this.concluido) return "Ativa";
-    return this.dados.consentimento ? "Pronta para ativar" : "Rascunho";
+    return this.pronta ? "Pronta para ativar" : "Rascunho";
   }
   get classeSelo() {
-    return `selo ${this.concluido || this.dados.consentimento ? "selo--sucesso" : "selo--aviso"}`;
+    return `selo ${this.concluido || this.pronta ? "selo--sucesso" : "selo--aviso"}`;
   }
   get nomeCompletoJovem() {
     return `${this.dados.jovemNome || ""} ${this.dados.jovemSobrenome || ""}`.trim();

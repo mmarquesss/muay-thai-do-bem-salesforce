@@ -7,6 +7,16 @@
     <label>MTDB — Doacoes Recorrentes</label>
     <sections>
         <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>npe03__Installment_Period__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>npsp__InstallmentFrequency__c</field>
+            <table>npe03__Recurring_Donation__c</table>
+        </columns>
+        <columns>
             <checkedByDefault>true</checkedByDefault>
             <field>npe03__Amount__c</field>
             <table>npe03__Recurring_Donation__c</table>
